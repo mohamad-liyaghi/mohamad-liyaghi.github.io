@@ -1,152 +1,195 @@
-% رزومهٔ محمد لیاقی (فارسی)
-% ساخت: xelatex -interaction=nonstopmode cv-fa.tex   (به build.sh نگاه کنید)
-% رنگ‌ها و تایپوگرافی هم‌خانوادهٔ mohamad-liyaghi.ir است.
+% Mohamad Liyaghi, résumé (Persian)
+% Build: ./cv/build.sh fa   (see cv/README.md)
+%
+% Blocks between % ARTICLES:START/END and % STATS:START/END are written by
+% scripts/refresh-cv.ts (npm run cv:refresh). Do not edit them by hand.
 
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[a4paper,top=12mm,bottom=10mm,left=14mm,right=14mm]{geometry}
+\usepackage[a4paper,top=14mm,bottom=14mm,left=14mm,right=14mm]{geometry}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[hidelinks,unicode]{hyperref}
-\usepackage{xepersian}          % bidi را می‌آورد، پس باید آخرین بسته باشد
+\usepackage{xepersian}          % loads bidi, so it must come last
+
+% The site's host, in one place. scripts/refresh-cv.ts keeps it in step with
+% the site config; change it there, not here.
+\newcommand{\sitehost}{mohamad-liyaghi.ir}
+
+\hypersetup{
+  pdftitle    = {محمد لیاقی، رزومه},
+  pdfauthor   = {Mohamad Liyaghi},
+  pdfsubject  = {Software engineer, backend and AI},
+  pdfkeywords = {Python, Django, FastAPI, Go, LLM, RAG, PostgreSQL, Kubernetes},
+  pdflang     = {fa},
+}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
-% ---------------------------------------------------------------- قلم‌ها
+% ---------------------------------------------------------------- fonts
 \settextfont[Path=fonts/, BoldFont = Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
 \setlatintextfont[Path=fonts/, BoldFont = Archivo-SemiBold.ttf]{Archivo-Regular.ttf}
 \setdigitfont[Path=fonts/, BoldFont = Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
 \newfontfamily\metafont[Path=fonts/, BoldFont = JetBrainsMono-Medium.ttf]{JetBrainsMono-Regular.ttf}
+% Script=Arabic: without it fontspec skips Arabic shaping and letters do not join.
 \newfontfamily\displayfont[Path=fonts/, Script=Arabic, Language=Parsi, BoldFont = Vazirmatn-Bold.ttf]{Vazirmatn-Bold.ttf}
 
-% ---------------------------------------------------------------- رنگ‌ها
-\definecolor{ink}{HTML}{0D1B17}
-\definecolor{bodytext}{HTML}{33443D}
-\definecolor{muted}{HTML}{4C5F57}
-\definecolor{accent}{HTML}{466F00}
-\definecolor{hairline}{HTML}{D3DDD6}
+% A Latin run in the small monospaced face.
+\newcommand{\lrmeta}[1]{\lr{\metafont #1}}
+
+% ---------------------------------------------------------------- text layer
+% A half-space (ZWNJ, U+200C) used to vanish from the PDF's text layer: the
+% shaper swaps it for a zero-width space glyph, so copy, search and parsers saw
+% «نرم افزار» and never found «نرم‌افزار». Each ZWNJ is now set as the font's own
+% zero-width ZWNJ glyph, outside the shaper, so the PDF maps it back to U+200C.
+% Breaking the shaping run there changes no letter forms: ZWNJ stops joining.
+% (XeTeX's \XeTeXgenerateactualtext is not used: it writes right-to-left words
+% backwards. LuaLaTeX was tried as well, and extracted worse.)
+\begingroup
+  \catcode"200C=\active
+  \gdef^^^^200c{\XeTeXglyph\XeTeXcharglyph"200C\relax}
+\endgroup
+\AtBeginDocument{\catcode"200C=\active}
+
+% ---------------------------------------------------------------- colour
+\definecolor{ink}{HTML}{121614}
+\definecolor{bodytext}{HTML}{2B302D}
+\definecolor{muted}{HTML}{5A625D}
+\definecolor{accent}{HTML}{1F5C4E}
+\definecolor{hairline}{HTML}{CDD3CF}
 \color{bodytext}
 
-% ---------------------------------------------------------------- اجزا
+% ---------------------------------------------------------------- pieces
 \newcommand{\cvsection}[1]{%
-  \vspace{4pt}%
-  {\bfseries\fontsize{9}{11}\selectfont\color{accent}#1}\par
+  \vspace{6pt}%
+  {\displayfont\fontsize{9.6}{11}\selectfont\color{accent}#1}\par
   \vspace{2pt}{\color{hairline}\hrule height 0.6pt}\vspace{4.5pt}%
 }
 
 \newcommand{\meta}[1]{{\fontsize{8}{9.5}\selectfont\color{muted}#1}}
 
 \newcommand{\role}[4]{%
-  {\fontsize{11}{13}\selectfont\bfseries\color{ink}#1}\hfill\meta{#4}\par
-  \vspace{2pt}%
-  {\bfseries\color{accent}#2}{\color{muted}\ \textperiodcentered\ #3}\par
-  \vspace{4pt}%
+  {\fontsize{10.8}{13}\selectfont\bfseries\color{ink}#1}\hfill\meta{#4}\par
+  \vspace{1pt}%
+  {\bfseries\color{ink}#2}{\color{muted}\ \textperiodcentered\ #3}\par
+  \vspace{3pt}%
 }
 
 \newlist{cvbullets}{itemize}{1}
 \setlist[cvbullets]{
-  label       = {\color{accent}\rule[0.26em]{0.55em}{0.55pt}},
-  leftmargin  = 1.2em,
-  labelsep    = 0.6em,
-  itemsep     = 2.4pt,
+  label       = {\color{muted}\textbullet},
+  leftmargin  = 1.1em,
+  labelsep    = 0.55em,
+  itemsep     = 1.6pt,
   topsep      = 0pt,
   parsep      = 0pt,
 }
 
-\newcommand{\tech}[1]{\vspace{3pt}{\metafont\fontsize{7.4}{9.5}\selectfont\color{muted}\lr{#1}}\par}
+\newcommand{\tech}[1]{\vspace{3pt}{\fontsize{7.4}{9.5}\selectfont\color{muted}\lrmeta{#1}}\par}
 
+% Label on the start side, value beside it (flush right, as Persian reads).
 \newcommand{\skillrow}[2]{%
-  \begin{minipage}[t]{0.185\textwidth}\raggedleft\vspace{0pt}%
-    {\bfseries\fontsize{8.2}{10}\selectfont\color{muted}#1}%
+  \begin{minipage}[t]{0.17\textwidth}\vspace{0pt}%
+    {\bfseries\color{ink}#1}%
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.795\textwidth}\raggedright\vspace{0pt}#2\end{minipage}\par
-  \vspace{1.4pt}%
+  \begin{minipage}[t]{0.815\textwidth}\vspace{0pt}#2\end{minipage}\par
+  \vspace{1.2pt}%
 }
+% A value that is all Latin: one left-to-right run, still flush to the start side.
+\newcommand{\latinvalue}[1]{\lr{#1}}
 
-\newcommand{\project}[3]{{\bfseries\color{ink}\lr{#1}}\ {\fontsize{7.9}{9.5}\selectfont\color{muted}#2}\ \textemdash\ #3\par\vspace{1.4pt}}
+\newcommand{\project}[3]{{\bfseries\color{ink}\lr{#1}}\ \ {\fontsize{7.4}{9}\selectfont\color{muted}\lrmeta{#2}}\ \ #3\par\vspace{1.6pt}}
+
+% One post: the title (a Latin run) on the start side, the date on the end side.
+\newcommand{\article}[3]{{\color{ink}\href{#1}{#2}}\hfill\meta{#3}\par\vspace{1pt}}
 
 \newcommand{\link}[2]{\href{#1}{#2}}
 
-% ================================================================= سند
+% ================================================================= document
 \begin{document}
 \fontsize{9}{13.1}\selectfont
 
-{\displayfont\fontsize{27}{30}\selectfont\color{ink}محمد لیاقی}\par
-\vspace{4pt}
-{\color{accent}\rule{54pt}{1.4pt}}\par
-\vspace{7pt}
-{\fontsize{11}{13}\selectfont\bfseries\color{ink}مهندس نرم‌افزار، هوش مصنوعی}\par
-\vspace{6pt}
-{\metafont\fontsize{7.9}{10.5}\selectfont\color{muted}%
-  \lr{\link{mailto:liaghimohamad69@gmail.com}{liaghimohamad69@gmail.com}}\ \ \textbar\ \
-  \lr{\link{https://mohamad-liyaghi.ir}{mohamad-liyaghi.ir}}\par
-  \vspace{2.5pt}
-  \lr{\link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}}\ \ \textbar\ \
-  \lr{\link{https://www.linkedin.com/in/mohamad-liyaghi/}{linkedin.com/in/mohamad-liyaghi}}\ \ \textbar\ \
-  \lr{\link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}}}\par
+{\displayfont\fontsize{24}{28}\selectfont\color{ink}محمد لیاقی}\par
+\vspace{2pt}
+{\fontsize{11}{13}\selectfont\color{accent}مهندس نرم‌افزار (بک‌اند و هوش مصنوعی)}\par
+\vspace{5pt}
+{\fontsize{7.9}{10.5}\selectfont\color{muted}%
+  \lrmeta{\link{mailto:liaghimohamad69@gmail.com}{liaghimohamad69@gmail.com}}\ \ \textbar\ \
+  \lrmeta{\link{https://\sitehost}{\sitehost}}\par
+  \vspace{2pt}
+  \lrmeta{\link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}}\ \ \textbar\ \
+  \lrmeta{\link{https://www.linkedin.com/in/mohamad-liyaghi/}{linkedin.com/in/mohamad-liyaghi}}\ \ \textbar\ \
+  \lrmeta{\link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}}}\par
 
-\vspace{6pt}
+\vspace{2pt}
 
 \cvsection{خلاصه}
 
-مهندس نرم‌افزارم با پنج سال تجربهٔ \lr{Python}، بیشتر در بک‌اند، و تمام‌پشته هر جا کار لازم داشته باشد.
-در \lr{Zebracat}، شرکتی که با هوش مصنوعی ویدیو می‌سازد، کار می‌کنم و تقریباً هر هفته در \lr{Medium} دربارهٔ
-مهندسی هوش مصنوعی می‌نویسم: اینکه \lr{RAG}، پرامپت، ارزیابی و انتخاب مدل در محیط واقعی چطور از پس کار برمی‌آیند.
+مهندس نرم‌افزار با پنج سال تجربهٔ \lr{Python} (\lr{Django} و \lr{FastAPI})، کمی \lr{Go}، و آن‌قدر \lr{React} که یک قابلیت را
+از پایگاه داده تا مرورگر خودم تحویل بدهم. در حال حاضر در \lr{Zebracat} کار می‌کنم، شرکتی که با هوش مصنوعی ویدیو
+می‌سازد. بک‌اندهایم را متن‌باز منتشر می‌کنم و هر هفته در \lr{Medium} دربارهٔ مهندسی هوش مصنوعی می‌نویسم.
 
-\cvsection{تجربهٔ کاری}
+\cvsection{سوابق کاری}
 
-\role{مهندس نرم‌افزار، هوش مصنوعی}{\lr{Zebracat}}{پلتفرم ساخت ویدیو با هوش مصنوعی}{شهریور ۱۴۰۳ — اکنون · دورکاری}
+\role{مهندس نرم‌افزار (هوش مصنوعی)}{\lr{\link{https://www.zebracat.ai}{Zebracat}}}{پلتفرم ساخت ویدیو با هوش مصنوعی}{شهریور ۱۴۰۳ تا اکنون · دورکار}
 \begin{cvbullets}
-  \item قابلیت‌های محصول را از سر تا ته می‌سازم، از سرویس‌های بک‌اند تا وب‌اپی که کاربران هر روز با آن کار می‌کنند.
-  \item توانایی‌های تازهٔ هوش مصنوعی را به قابلیت‌هایی تبدیل می‌کنم که در برخورد با کاربر واقعی هم سرپا بمانند.
-  \item نیمهٔ کم‌سروصدای کار برایم مهم است: پایداری، رابط‌های روشن، و کدی که نفر بعدی بتواند تغییرش بدهد.
+  \item قابلیت‌های یک محصول ساخت ویدیو با هوش مصنوعی را در سرویس‌های بک‌اند، \lr{API} و وب‌اپلیکیشن آن می‌سازم.
+  \item ابزار خط فرمان متن‌باز \lr{Zebracat} را با \lr{Go} نوشتم (\lrmeta{\link{https://github.com/zebracatai/zebracat-cli}{github.com/zebracatai/zebracat-cli}}): ساخت، ویرایش، ترجمه و انتشار ویدیو از ترمینال یا \lr{CI}، با خروجی \lr{JSON} برای ایجنت‌های کدنویسی.
+  \item \lr{SDK}‌های رسمی \lr{Python} و \lr{TypeScript} را منتشر کردم (\lrmeta{zebracat} در \lr{PyPI} و \lrmeta{@zebracat/sdk} در \lr{npm}) که از روی مشخصات \lr{OpenAPI} همان \lr{API} ساخته می‌شوند.
+  \item مهارت‌های ایجنت و تنظیمات سرور \lr{MCP} را نوشتم تا \lr{Claude Code}، \lr{Cursor}، \lr{Codex} و \lr{Gemini CLI} بتوانند ویدیو طراحی کنند و بسازند.
 \end{cvbullets}
 
 \vspace{6pt}
 
-\role{توسعه‌دهندهٔ تمام‌پشته}{فریلنس}{محصولات وب و \lr{SaaS}}{خرداد ۱۴۰۰ — شهریور ۱۴۰۳ · دورکاری}
+\role{توسعه‌دهندهٔ فول‌استک}{فریلنس}{محصولات وب و \lr{SaaS}}{خرداد ۱۴۰۰ تا شهریور ۱۴۰۳ · دورکار}
 \begin{cvbullets}
-  \item محصول کارفرما را از مخزن خالی تا محیط عملیاتی بردم: مدل داده، \lr{API}، رابط کاربری، استقرار؛ و بعد هم برای پشتیبانی ماندم.
-  \item مسئول بخش‌هایی بودم که کارفرما به‌راحتی نمی‌تواند خودش بررسی کند: احراز هویت، کنترل دسترسی، و نحوهٔ نگهداری داده‌ها.
-  \item پروژه را با پایش و تست آماده تحویل دادم تا توسعه‌دهندهٔ بعدی کورکورانه شروع نکند.
+  \item محصول کارفرما را از مخزن خالی به محیط عملیاتی رساندم: مدل داده، \lr{API}، رابط کاربری و استقرار.
+  \item احراز هویت، کنترل دسترسی و نگهداری داده‌ها با من بود؛ بخش‌هایی که کارفرما خودش به‌راحتی نمی‌تواند بررسی کند.
+  \item هر پروژه را با تست و پایش تحویل دادم و بعد از انتشار هم برای پشتیبانی ماندم.
 \end{cvbullets}
 \tech{Django · DRF · FastAPI · React · PostgreSQL · Docker · Nginx}
 
-\cvsection{پروژه‌های متن‌باز منتخب}
+\cvsection{پروژه‌های متن‌باز}
 
-{\metafont\fontsize{7.6}{10}\selectfont\color{muted}%
-\lr{\link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}}} {\fontsize{8.4}{10}\selectfont\color{muted}— ۲۳۰ ستاره در ۲۴ مخزن عمومی}\par
-\vspace{4.5pt}
+{\fontsize{8}{10}\selectfont\color{muted}%
+% STATS:START
+۲۳۰ ستاره در ۲۴ مخزن عمومی
+% STATS:END
+\textperiodcentered\ {\fontsize{7.6}{10}\selectfont\lrmeta{\link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}}}}\par
+\vspace{4pt}
 
-\project{\link{https://github.com/mohamad-liyaghi/FoodAnywhere}{FoodAnywhere}}{۴۰ ستاره}{سفارش غذا: رستوران‌های نزدیک و سفارش تا آشپزخانه. جست‌وجوی \lr{PostGIS}، کارهای کند با \lr{Celery}، ردگیری از اول تا آخر.}
-\project{\link{https://github.com/mohamad-liyaghi/fast-commerce}{Fast Commerce}}{۲۲ ستاره}{\lr{API} فروشگاهی ناهمگام برای بار بالا، با مرزهای تمیز، کارهای پس‌زمینه، و تست‌هایی که جلوی استقرار خراب را می‌گیرند.}
-\project{\link{https://github.com/mohamad-liyaghi/AcademyMaster}{AcademyMaster}}{۲۱ ستاره}{دوره‌ها، ثبت‌نام‌ها و نقش‌های یک آموزشگاه، با کارهای زمان‌بندی‌شده.}
-\project{\link{https://github.com/mohamad-liyaghi/Tsuna-Streaming}{Tsuna}}{۱۶ ستاره}{پخش ویدیو و موسیقی، با پردازش سنگینِ بیرون از مسیر درخواست.}
-\project{\link{https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader}{Telegram to Rubika}}{۱۴ ستاره}{ابزار \lr{Go} برای انتقال مستقیم فایل تا ۲ گیگابایت میان دو پلتفرم، برای صرفه‌جویی در حجم \lr{VPN}.}
-\project{\link{https://github.com/mohamad-liyaghi/FastQuora}{FastQuora}}{۱۱ ستاره}{پرسش و پاسخ، با \lr{Elasticsearch} در مسیر جست‌وجو و ردگیری تا لایهٔ کش.}
-
-\cvsection{مهارت‌ها}
-
-\skillrow{زبان‌ها}{\lr{Python, Go, TypeScript, SQL, Bash}}
-\skillrow{بک‌اند}{\lr{Django, Django REST Framework, FastAPI, Celery, asyncio, REST, WebSockets}}
-\skillrow{هوش مصنوعی}{\lr{LLM APIs}، خروجی ساخت‌یافته، فراخوانی ابزار، \lr{RAG}، جست‌وجوی برداری، ارزیابی}
-\skillrow{داده}{\lr{PostgreSQL (PostGIS), Redis, Elasticsearch, MongoDB}}
-\skillrow{فرانت‌اند}{\lr{React, TypeScript, Tailwind CSS}}
-\skillrow{زیرساخت}{\lr{Docker, Kubernetes, GitHub Actions, AWS, Nginx}}
-\skillrow{پایداری}{\lr{OpenTelemetry, Prometheus, Grafana, Sentry, Pytest}}
+\project{\link{https://github.com/mohamad-liyaghi/FoodAnywhere}{FoodAnywhere}}{Python · Django}{بک‌اند سفارش غذا: جست‌وجوی رستوران‌های نزدیک با \lr{PostGIS}، پردازش سفارش با \lr{Celery}، \lr{tracing} با \lr{OpenTelemetry} و \lr{Jaeger}، و مانیفست‌های \lr{Kubernetes}.}
+\project{\link{https://github.com/mohamad-liyaghi/fast-commerce}{fast-commerce}}{Python · FastAPI}{\lr{API} فروشگاه با کارهای پس‌زمینه روی \lr{Celery}، \lr{Redis}، \lr{PostgreSQL}، و تست‌هایی که در \lr{CI} اجرا می‌شوند.}
+\project{\link{https://github.com/mohamad-liyaghi/FastQuora}{FastQuora}}{Python · FastAPI}{\lr{API} پرسش و پاسخ: جست‌وجو با \lr{Elasticsearch}، کش با \lr{Redis}، و \lr{tracing} با \lr{OpenTelemetry} و \lr{Jaeger}.}
+\project{\link{https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader}{telegram-to-rubika-uploader}}{Go}{فایل‌های تا ۲ گیگابایت را مستقیم از تلگرام به روبیکا می‌فرستد تا کسی یک فایل را دو بار آپلود نکند.}
+\project{\link{https://github.com/mohamad-liyaghi/web-orchestrator}{web-orchestrator}}{TypeScript}{سازی در مرورگر که با حرکت دست و صورت نواخته می‌شود (\lr{MediaPipe} و \lr{Tone.js}) و همه‌چیزش روی دستگاه خود کاربر اجرا می‌شود. نسخهٔ زنده: \lr{\link{https://\sitehost/web-orchestrator/}{\sitehost/web-orchestrator}}}
 
 \cvsection{نوشته‌ها}
 
-مجموعه‌ای دربارهٔ مهندسی هوش مصنوعی در \lr{Medium} (به انگلیسی)، تقریباً هر هفته یک نوشتهٔ تازه. تازه‌ترین‌ها:
-\lr{\link{https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209}{Stop Treating RAG and AI Agents Like Magic}} (آبان ۱۴۰۵)،
-\lr{\link{https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9}{Stop Treating Prompt Engineering Like Guesswork}} (آبان ۱۴۰۵).
-آرشیو کامل: \lr{\link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}}
+مجموعه‌ای هفتگی دربارهٔ مهندسی هوش مصنوعی در \lr{Medium}، به انگلیسی، از مهر ۱۴۰۵.
+همهٔ نوشته‌ها: \lr{\link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}}\par\vspace{3pt}
 
-\enlargethispage{2.6\baselineskip}
-\cvsection{تحصیلات و زبان}
+% ARTICLES:START
+\article{https://medium.com/@el_mohamad/stop-counting-training-examples-2341b33a56fd}{\lr{Stop Counting Training Examples}}{۱۴ آذر ۱۴۰۵}
+\article{https://medium.com/@el_mohamad/stop-fine-tuning-llms-before-you-know-what-failed-6e3a1eddb2f0}{\lr{Stop Fine-Tuning LLMs Before You Know What Failed}}{۷ آذر ۱۴۰۵}
+\article{https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209}{\lr{Stop Treating RAG and AI Agents Like Magic}}{۳۰ آبان ۱۴۰۵}
+\article{https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9}{\lr{Stop Treating Prompt Engineering Like Guesswork}}{۲۳ آبان ۱۴۰۵}
+% ARTICLES:END
 
-\skillrow{تحصیلات}{کارشناسی علوم کامپیوتر}
-\skillrow{زبان}{فارسی — زبان مادری \quad\textperiodcentered\quad انگلیسی — در حد کار حرفه‌ای}
+\cvsection{مهارت‌ها}
+
+\skillrow{زبان برنامه‌نویسی}{\latinvalue{Python, Go, TypeScript, SQL, Bash}}
+\skillrow{بک‌اند}{\latinvalue{Django, Django REST Framework, FastAPI, Celery, asyncio, REST APIs, WebSockets, Pytest}}
+\skillrow{هوش مصنوعی}{\latinvalue{LLM APIs, structured output, tool calling, RAG, vector search, evaluation, MCP}}
+\skillrow{داده}{\latinvalue{PostgreSQL, PostGIS, Redis, Elasticsearch, MongoDB}}
+\skillrow{زیرساخت}{\latinvalue{Docker, Kubernetes, GitHub Actions, AWS, Nginx, OpenTelemetry, Prometheus, Grafana, Sentry}}
+\skillrow{فرانت‌اند}{\latinvalue{React, Tailwind CSS}}
+
+\cvsection{تحصیلات}
+
+\skillrow{مدرک}{کارشناسی علوم کامپیوتر}
+\skillrow{زبان‌ها}{فارسی (زبان مادری)، انگلیسی (مسلط در محیط کاری)}
+\vspace{-1.2pt}
 
 \end{document}

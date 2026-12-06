@@ -1,18 +1,37 @@
-% Mohamad Liyaghi — résumé (English)
-% Build: xelatex -interaction=nonstopmode cv-en.tex   (see build.sh)
-% The palette matches the light theme of mohamad-liyaghi.ir: spruce ink, one olive accent.
+% Mohamad Liyaghi, résumé (English)
+% Build: ./cv/build.sh en   (see cv/README.md)
+%
+% Blocks between % ARTICLES:START/END and % STATS:START/END are written by
+% scripts/refresh-cv.ts (npm run cv:refresh). Do not edit them by hand.
 
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[a4paper,top=12mm,bottom=10mm,left=14mm,right=14mm]{geometry}
+\usepackage[a4paper,top=14mm,bottom=14mm,left=14mm,right=14mm]{geometry}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 
+% Each word carries its Unicode text in /ActualText, so extraction is exact.
+\XeTeXgenerateactualtext=1
+
+% The site's host, in one place. scripts/refresh-cv.ts keeps it in step with
+% the site config; change it there, not here.
+\newcommand{\sitehost}{mohamad-liyaghi.ir}
+
+\hypersetup{
+  pdftitle    = {Mohamad Liyaghi, résumé},
+  pdfauthor   = {Mohamad Liyaghi},
+  pdfsubject  = {Software engineer, backend and AI},
+  pdfkeywords = {Python, Django, FastAPI, Go, LLM, RAG, PostgreSQL, Kubernetes},
+  pdflang     = {en},
+}
+
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+% Product names are never broken across lines.
+\hyphenation{OpenAPI OpenTelemetry Elasticsearch PostgreSQL TypeScript MediaPipe Kubernetes WebSockets}
 
 % ---------------------------------------------------------------- type
 \defaultfontfeatures{Path=fonts/, Ligatures=TeX}
@@ -25,58 +44,63 @@
 \newfontfamily\metafont{JetBrainsMono-Regular.ttf}[BoldFont = JetBrainsMono-Medium.ttf]
 
 % ---------------------------------------------------------------- colour
-\definecolor{ink}{HTML}{0D1B17}
-\definecolor{bodytext}{HTML}{33443D}
-\definecolor{muted}{HTML}{4C5F57}
-\definecolor{accent}{HTML}{466F00}
-\definecolor{hairline}{HTML}{D3DDD6}
+% Near-black text and one accent, used only for the headline and section headings.
+\definecolor{ink}{HTML}{121614}
+\definecolor{bodytext}{HTML}{2B302D}
+\definecolor{muted}{HTML}{5A625D}
+\definecolor{accent}{HTML}{1F5C4E}
+\definecolor{hairline}{HTML}{CDD3CF}
 \color{bodytext}
 
 % ---------------------------------------------------------------- pieces
-% Section heading: letterspaced amber label over a hairline.
+% Section heading: plain words in sentence case over a hairline. No wide
+% tracking: anything above LetterSpace=10 extracts as single letters.
 \newcommand{\cvsection}[1]{%
-  \vspace{6pt}%
-  {\metafont\bfseries\fontsize{8}{10}\selectfont\color{accent}%
-   \addfontfeature{LetterSpace=18}\MakeUppercase{#1}}\par
-  \vspace{2.5pt}{\color{hairline}\hrule height 0.6pt}\vspace{5.5pt}%
+  \vspace{9pt}%
+  {\displayfont\fontsize{9.6}{11}\selectfont\color{accent}#1}\par
+  \vspace{2pt}{\color{hairline}\hrule height 0.6pt}\vspace{5pt}%
 }
 
-% Small uppercase meta, used for dates and locations.
-\newcommand{\meta}[1]{{\metafont\fontsize{7.8}{9}\selectfont\color{muted}%
+% Small uppercase meta, used for dates.
+\newcommand{\meta}[1]{{\metafont\fontsize{7.6}{9}\selectfont\color{muted}%
   \addfontfeature{LetterSpace=8}\MakeUppercase{#1}}}
 
 % Role header: title left, dates right; then organisation and context.
 \newcommand{\role}[4]{%
-  {\fontsize{11.5}{13}\selectfont\bfseries\color{ink}#1}\hfill\meta{#4}\par
-  \vspace{2pt}%
-  {\bfseries\color{accent}#2}{\color{muted}\ \textperiodcentered\ #3}\par
-  \vspace{5pt}%
+  {\fontsize{10.8}{13}\selectfont\bfseries\color{ink}#1}\hfill\meta{#4}\par
+  \vspace{1.5pt}%
+  {\bfseries\color{ink}#2}{\color{muted}\ \textperiodcentered\ #3}\par
+  \vspace{4pt}%
 }
 
 \newlist{cvbullets}{itemize}{1}
 \setlist[cvbullets]{
-  label       = {\color{accent}\rule[0.26em]{0.55em}{0.55pt}},
-  leftmargin  = 1.2em,
-  labelsep    = 0.6em,
-  itemsep     = 2.4pt,
+  label       = {\color{muted}\textbullet},
+  leftmargin  = 1.1em,
+  labelsep    = 0.55em,
+  itemsep     = 2pt,
   topsep      = 0pt,
   parsep      = 0pt,
 }
 
-% The technology line that closes each role.
+% The technology line that closes a role.
 \newcommand{\tech}[1]{\vspace{4pt}{\metafont\fontsize{7.6}{9.5}\selectfont\color{muted}#1}\par}
 
-% Two-column row used by Skills.
+% Two-column row used by Skills and Education.
 \newcommand{\skillrow}[2]{%
-  \begin{minipage}[t]{0.185\textwidth}\raggedright\vspace{0pt}%
-    {\metafont\bfseries\fontsize{7.8}{9.5}\selectfont\color{muted}%
-     \addfontfeature{LetterSpace=10}\MakeUppercase{#1}}%
+  \begin{minipage}[t]{0.17\textwidth}\raggedright\vspace{0pt}%
+    {\bfseries\color{ink}#1}%
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.795\textwidth}\raggedright\vspace{0pt}#2\end{minipage}\par
-  \vspace{2.4pt}%
+  \begin{minipage}[t]{0.815\textwidth}\raggedright\vspace{0pt}#2\end{minipage}\par
+  \vspace{2.2pt}%
 }
 
-\newcommand{\project}[3]{{\bfseries\color{ink}#1}\ {\metafont\fontsize{7.6}{9}\selectfont\color{muted}#2}\ \textemdash\ #3\par\vspace{2pt}}
+% Repository name, language tag, description.
+\newcommand{\project}[3]{{\bfseries\color{ink}#1}\ \ {\metafont\fontsize{7.6}{9}\selectfont\color{muted}#2}\ \ #3\par\vspace{2.6pt}}
+
+% One post: linked title on the start side, date on the end side.
+% Titles are capped at 72 characters by the generator, so one line always fits.
+\newcommand{\article}[3]{{\color{ink}\href{#1}{#2}}\hfill\meta{#3}\par\vspace{2pt}}
 
 \newcommand{\link}[2]{\href{#1}{#2}}
 
@@ -84,88 +108,87 @@
 \begin{document}
 \fontsize{9.2}{11.9}\selectfont
 
-{\displayfont\fontsize{26}{30}\selectfont\color{ink}Mohamad Liyaghi}\par
-\vspace{4pt}
-{\color{accent}\hrule height 1.4pt width 54pt}
-\vspace{7pt}
-{\fontsize{11}{13}\selectfont\bfseries\color{ink}Software Engineer, AI}\par
+{\displayfont\fontsize{24}{28}\selectfont\color{ink}Mohamad Liyaghi}\par
+\vspace{3pt}
+{\fontsize{11}{13}\selectfont\color{accent}Software Engineer, Backend and AI}\par
 \vspace{6pt}
 {\metafont\fontsize{7.9}{10.5}\selectfont\color{muted}%
   \link{mailto:liaghimohamad69@gmail.com}{liaghimohamad69@gmail.com}\ \ \textbar\ \
-  \link{https://mohamad-liyaghi.ir}{mohamad-liyaghi.ir}\par
-  \vspace{2.5pt}
+  \link{https://\sitehost}{\sitehost}\par
+  \vspace{2pt}
   \link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}\ \ \textbar\ \
   \link{https://www.linkedin.com/in/mohamad-liyaghi/}{linkedin.com/in/mohamad-liyaghi}\ \ \textbar\ \
   \link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}}\par
 
-\vspace{4pt}
+\vspace{2pt}
 
 \cvsection{Summary}
 
-Software engineer with five years of Python, mostly backend, full-stack when the work needs it. I work
-at Zebracat, an AI video generation company, and write most weeks on Medium about AI engineering: how
-RAG, prompts, evaluation and model choice hold up in production.
+Backend and AI engineer with five years of Python (Django, FastAPI), some Go, and enough React to take a
+feature from the database to the browser. Currently at Zebracat, an AI video generation company.
+Open-source backends on GitHub and a weekly Medium series on AI engineering.
 
 \cvsection{Experience}
 
-\role{Software Engineer, AI}{Zebracat}{AI video generation platform}{Sep 2024 \textendash\ Present \textperiodcentered\ Remote}
+\role{Software Engineer, AI}{\link{https://www.zebracat.ai}{Zebracat}}{AI video generation platform}{Sep 2024 \textendash\ Present \textperiodcentered\ Remote}
 \begin{cvbullets}
-  \item Ship product features end to end, from backend services to the web app people use every day.
-  \item Turn new AI capabilities into features that survive contact with real users.
-  \item Look after the boring half of the job: reliability, clear interfaces, and code the next person
-        can change.
+  \item Build features for an AI video generation product across backend services, APIs and the web app.
+  \item Wrote Zebracat's open-source CLI in Go (\link{https://github.com/zebracatai/zebracat-cli}{github.com/zebracatai/zebracat-cli}): make, edit, translate and publish videos from a terminal or CI, with JSON output for coding agents.
+  \item Published the official Python and TypeScript SDKs (\texttt{zebracat} on PyPI, \texttt{@zebracat/sdk} on npm), generated from the API's OpenAPI spec.
+  \item Wrote the agent skills and MCP server setup that let Claude Code, Cursor, Codex and Gemini CLI plan and make videos.
 \end{cvbullets}
 
-\vspace{8pt}
+\vspace{7pt}
 
 \role{Full-Stack Developer}{Freelance}{SaaS and consumer web products}{Jun 2021 \textendash\ Sep 2024 \textperiodcentered\ Remote}
 \begin{cvbullets}
-  \item Took client products from an empty repo to production: data model, API, interface, deploy.
-        Then stayed on for support.
-  \item Owned the parts a client can't easily check themselves: authentication, access control, and
-        how their data is stored.
-  \item Handed over with monitoring and tests already in place, so the next developer didn't start
-        blind.
+  \item Built client products from an empty repository to production: data model, API, interface and deployment.
+  \item Owned authentication, access control and data storage, the parts a client cannot easily review.
+  \item Handed over each project with tests and monitoring in place, then stayed on for support after launch.
 \end{cvbullets}
 \tech{Django \textperiodcentered\ DRF \textperiodcentered\ FastAPI \textperiodcentered\ React \textperiodcentered\ PostgreSQL \textperiodcentered\ Docker \textperiodcentered\ Nginx}
 
-\cvsection{Selected open source}
+\cvsection{Projects}
 
-{\metafont\fontsize{7.8}{10}\selectfont\color{muted}%
-230 stars across 24 public repositories \textperiodcentered\
-\link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}}\par
-\vspace{5.5pt}
+{\metafont\fontsize{7.6}{10}\selectfont\color{muted}%
+Open source \textperiodcentered\
+% STATS:START
+230 stars across 24 public repositories
+% STATS:END
+\textperiodcentered\ \link{https://github.com/mohamad-liyaghi}{github.com/mohamad-liyaghi}}\par
+\vspace{5pt}
 
-\project{\link{https://github.com/mohamad-liyaghi/FoodAnywhere}{FoodAnywhere}}{40 stars}{Food delivery: nearby restaurants and orders through the kitchen. PostGIS search, Celery for slow work, tracing end to end.}
-\project{\link{https://github.com/mohamad-liyaghi/fast-commerce}{Fast Commerce}}{22 stars}{Async store API built for throughput, with clean boundaries, background jobs, and tests that block a bad deploy.}
-\project{\link{https://github.com/mohamad-liyaghi/AcademyMaster}{AcademyMaster}}{21 stars}{Courses, enrolments and roles for a teaching academy, with scheduled jobs.}
-\project{\link{https://github.com/mohamad-liyaghi/Tsuna-Streaming}{Tsuna}}{16 stars}{Video and music streaming, with heavy processing kept off the request path.}
-\project{\link{https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader}{Telegram to Rubika}}{14 stars}{Go tool that moves files up to 2\,GB between the two platforms directly, saving VPN bandwidth.}
-\project{\link{https://github.com/mohamad-liyaghi/FastQuora}{FastQuora}}{11 stars}{Questions and answers, with Elasticsearch on the search path and tracing through the cache.}
+\project{\link{https://github.com/mohamad-liyaghi/FoodAnywhere}{FoodAnywhere}}{Python \textperiodcentered\ Django}{Food delivery backend: restaurant search on PostGIS, order jobs on Celery, tracing with OpenTelemetry and Jaeger, Kubernetes manifests.}
+\project{\link{https://github.com/mohamad-liyaghi/fast-commerce}{fast-commerce}}{Python \textperiodcentered\ FastAPI}{Store API with Celery background jobs, Redis, PostgreSQL and a test suite that runs in CI.}
+\project{\link{https://github.com/mohamad-liyaghi/FastQuora}{FastQuora}}{Python \textperiodcentered\ FastAPI}{Q\&A API: Elasticsearch for search, Redis for cache, OpenTelemetry and Jaeger for tracing.}
+\project{\link{https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader}{telegram-to-rubika-uploader}}{Go}{Sends files up to 2\,GB from Telegram straight to Rubika, so nobody uploads the same file twice.}
+\project{\link{https://github.com/mohamad-liyaghi/web-orchestrator}{web-orchestrator}}{TypeScript}{Browser instrument played by hand and face tracking (MediaPipe, Tone.js), all on device. Live at \link{https://\sitehost/web-orchestrator/}{\sitehost/web-orchestrator}.}
+
+\cvsection{Writing}
+
+A weekly series on AI engineering, on Medium since October 2026.
+All posts: \link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}\par\vspace{4pt}
+
+% ARTICLES:START
+\article{https://medium.com/@el_mohamad/stop-counting-training-examples-2341b33a56fd}{Stop Counting Training Examples}{Dec 5, 2026}
+\article{https://medium.com/@el_mohamad/stop-fine-tuning-llms-before-you-know-what-failed-6e3a1eddb2f0}{Stop Fine-Tuning LLMs Before You Know What Failed}{Nov 28, 2026}
+\article{https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209}{Stop Treating RAG and AI Agents Like Magic}{Nov 21, 2026}
+\article{https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9}{Stop Treating Prompt Engineering Like Guesswork}{Nov 14, 2026}
+% ARTICLES:END
 
 \cvsection{Skills}
 
 \skillrow{Languages}{Python, Go, TypeScript, SQL, Bash}
-\skillrow{Backend}{Django, Django REST Framework, FastAPI, Celery, asyncio, REST, WebSockets}
-\skillrow{AI}{LLM APIs, structured output, tool calling, RAG, vector search, evaluation}
-\skillrow{Data}{PostgreSQL (incl. PostGIS), Redis, Elasticsearch, MongoDB}
-\skillrow{Frontend}{React, TypeScript, Tailwind CSS}
-\skillrow{Infrastructure}{Docker, Kubernetes, GitHub Actions, AWS, Nginx}
-\skillrow{Reliability}{OpenTelemetry, Prometheus, Grafana, Sentry, Pytest}
+\skillrow{Backend}{Django, Django REST Framework, FastAPI, Celery, asyncio, REST APIs, WebSockets, Pytest}
+\skillrow{AI}{LLM APIs, structured output, tool calling, RAG, vector search, evaluation, MCP}
+\skillrow{Data}{PostgreSQL, PostGIS, Redis, Elasticsearch, MongoDB}
+\skillrow{Infrastructure}{Docker, Kubernetes, GitHub Actions, AWS, Nginx, OpenTelemetry, Prometheus, Grafana, Sentry}
+\skillrow{Frontend}{React, Tailwind CSS}
 
-\cvsection{Writing}
+\cvsection{Education}
 
-An AI engineering series on Medium, new posts most weeks. Recent:
-\link{https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209}{Stop Treating RAG and AI Agents Like Magic} (Nov 2026),
-\link{https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9}{Stop Treating Prompt Engineering Like Guesswork} (Nov 2026),
-\link{https://medium.com/@el_mohamad/stop-choosing-llms-by-leaderboard-scores-136ffd1dffec}{Stop Choosing LLMs by Leaderboard Scores} (Nov 2026).
-Archive: \link{https://medium.com/@el_mohamad}{medium.com/@el\_mohamad}
-
-\enlargethispage{1.5\baselineskip}
-\cvsection{Education \& languages}
-
-\skillrow{Education}{B.Sc. Computer Science}
-\skillrow{Languages}{Persian \textemdash\ native \quad\textperiodcentered\quad English \textemdash\ professional working proficiency}
-\vspace{-2.4pt}
+\skillrow{Degree}{B.Sc. Computer Science}
+\skillrow{Spoken languages}{Persian (native), English (professional)}
+\vspace{-2.2pt}
 
 \end{document}
