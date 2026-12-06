@@ -449,7 +449,7 @@ export function FeaturedProject({ p, filter }: { p: Project; filter?: string }) 
   const item = c.projects.items[p.slug as keyof typeof c.projects.items];
   return (
     <article className="card feat card--hover" data-reveal {...(filter ? { "data-filter-item": filter, "data-kind": p.kind } : {})}>
-      <a className="feat__img" href={to({ kind: "project", slug: p.slug })} tabIndex={-1} aria-hidden="true">
+      <a className="feat__img" href={to({ kind: "project", slug: p.slug })} tabIndex={-1} aria-hidden="true" data-px>
         <Art main={art(p.slug, "wide")} sizes="(max-width: 860px) 100vw, 700px" alt="" vt={`proj-${p.slug}`} />
       </a>
       <div className="feat__body">
@@ -489,7 +489,7 @@ export function ProjectCard({ p }: { p: Project }) {
   const item = c.projects.items[p.slug as keyof typeof c.projects.items];
   return (
     <a className="card proj" href={to({ kind: "project", slug: p.slug })} data-reveal data-kind={p.kind}>
-      <div className="proj__img">
+      <div className="proj__img" data-px>
         <ProjectVisual p={p} />
       </div>
       <div className="proj__body">
@@ -795,7 +795,7 @@ export function About({ n: num, title }: { n?: number; title?: { a: string; b: s
     <section className="sec wrap" id="about">
       <SecHead eyebrow={c.about.eyebrow} n={num} title={title ?? c.about.h2} />
       <div className="about">
-        <figure className="card portrait" data-reveal="clip">
+        <figure className="card portrait" data-reveal="clip" data-px>
           <img src="/portrait.webp" alt={c.about.portraitAlt} width="480" height="600" loading="lazy" decoding="async" />
           <figcaption>
             <b>{c.name}</b>

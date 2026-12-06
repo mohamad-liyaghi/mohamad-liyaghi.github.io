@@ -107,7 +107,7 @@ export function Work() {
         </div>
       </PageHead>
       <section className="sec sec--tight wrap" id="experience">
-        <h2 className="h3" data-reveal>
+        <h2 className="h3" data-split>
           {c.work.page.timelineH}
         </h2>
         <Timeline />
@@ -215,7 +215,7 @@ export function ProjectPage({ slug }: { slug: string }) {
         </div>
       </section>
       <section className="wrap pd__hero" data-reveal="clip">
-        <div className="pd__visual card">
+        <div className="pd__visual card" data-px>
           <Art
             main={art(p.slug, "banner")}
             phone={art(p.slug, "wide")}
@@ -255,7 +255,7 @@ export function ProjectPage({ slug }: { slug: string }) {
       </section>
       {p.diagram ? (
         <section className="sec sec--tight wrap">
-          <h2 className="h3" data-reveal>
+          <h2 className="h3" data-split>
             {c.projects.detail.architecture}
           </h2>
           <div className="card pd__dia" data-reveal>
@@ -265,7 +265,7 @@ export function ProjectPage({ slug }: { slug: string }) {
       ) : null}
       {shots.length ? (
         <section className="sec sec--tight wrap">
-          <h2 className="h3" data-reveal>
+          <h2 className="h3" data-split>
             {c.projects.detail.shots}
           </h2>
           <div className="shots shots--one">
@@ -481,7 +481,7 @@ export function ArticlePage({ slug }: { slug: string }) {
         ) : null}
       </nav>
       <section className="sec sec--tight wrap">
-        <h2 className="h3" data-reveal>
+        <h2 className="h3" data-split>
           {c.articles.detail.moreH}
         </h2>
         <div className="grid3 grid3--reel" data-stagger>
@@ -519,7 +519,7 @@ export function Contact() {
         </div>
       </section>
       <section className="sec sec--tight wrap">
-        <h2 className="h3" data-reveal>
+        <h2 className="h3" data-split>
           {c.contact.page.elsewhereH}
         </h2>
         <Socials />

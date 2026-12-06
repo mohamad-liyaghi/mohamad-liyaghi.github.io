@@ -147,9 +147,19 @@ if (doc.fonts?.ready) {
       with a lerp in one rAF loop; CSS does the rest.
       enter: 0 when its top meets the viewport bottom, 1 at the 35% line
       leave: 0 at rest, 1 when it has scrolled out at the top
-      pin:   for a tall track with a sticky child, 0 at its top, 1 at its end */
+      pin:   for a tall track with a sticky child, 0 at its top, 1 at its end
+      wall:  the contribution wall lights up column by column as it rises from
+             90% to 35% of the viewport (scrubbed, so scrolling back dims it)
+      px:    parallax, 0 as it enters at the bottom, 1 as it leaves at the top
+   The page-progress line in the nav runs on a CSS scroll(root) timeline where
+   there is one, with --sp on <html> as the fallback. */
 type Track = { el: HTMLElement; mode: string; p: number; t: number; steps: number; on: number };
-const tracks: Track[] = $("[data-scroll]").map((el) => ({ el, mode: el.dataset.scroll ?? "", p: 0, t: 0, steps: Number(el.dataset.steps) || 0, on: -1 }));
+const track = (el: HTMLElement, mode: string): Track => ({ el, mode, p: 0, t: 0, steps: Number(el.dataset.steps) || 0, on: -1 });
+const tracks: Track[] = $("[data-scroll]").map((el) => track(el, el.dataset.scroll ?? ""));
+// Parallax runs here, not on view() timelines: the art sits in overflow-hidden
+// cards, which are scroll containers and would pin a view() timeline to them.
+if (!RM) $("[data-px]").forEach((el) => tracks.push(track(el, "px")));
+const TIMELINES = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
 function measure() {
   const vh = innerHeight;
   for (const k of tracks) {
@@ -157,10 +167,18 @@ function measure() {
     let t: number;
     if (k.mode === "enter") t = (vh - r.top) / (vh * 0.65);
     else if (k.mode === "leave") t = -r.top / Math.max(1, r.height);
+    else if (k.mode === "wall") t = (vh * 0.9 - r.top) / (vh * 0.55);
+    else if (k.mode === "px") t = (vh - r.top) / (vh + r.height);
     else t = -r.top / Math.max(1, r.height - vh);
     k.t = Math.max(0, Math.min(1, t));
     if (RM && k.mode !== "pin") k.t = k.mode === "leave" ? 0 : 1;
   }
+}
+let sp = -1;
+function progress() {
+  if (TIMELINES) return;
+  const v = Math.round((scrollY / Math.max(1, root.scrollHeight - innerHeight)) * 1000) / 1000;
+  if (v !== sp) root.style.setProperty("--sp", String((sp = v)));
 }
 function paint(force = false) {
   let moving = false;
@@ -171,7 +189,8 @@ function paint(force = false) {
       k.p += d * 0.14;
       moving = true;
     } else k.p = k.t;
-    k.el.style.setProperty("--p", k.p.toFixed(4));
+    const v = k.p.toFixed(4);
+    if (v !== k.el.style.getPropertyValue("--p")) k.el.style.setProperty("--p", v);
     if (k.steps) {
       const idx = Math.min(k.steps - 1, Math.floor(k.t * k.steps));
       if (idx !== k.on) {
@@ -185,6 +204,7 @@ function paint(force = false) {
 let raf = 0;
 const loop = () => {
   raf = 0;
+  progress();
   if (paint()) raf = requestAnimationFrame(loop);
 };
 // At the very end of the page nothing can cross the 12% line any more.
@@ -201,6 +221,7 @@ addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll, { passive: true });
 measure();
 paint(true);
+progress();
 $("[data-step-go]").forEach((b) =>
   b.addEventListener("click", () => {
     const tr = b.closest<HTMLElement>('[data-scroll="pin"]');

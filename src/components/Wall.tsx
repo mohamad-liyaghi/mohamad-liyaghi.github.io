@@ -107,7 +107,7 @@ export function Wall() {
   );
 
   return (
-    <div className="wall" data-wall data-reveal style={{ "--cols": cols } as CSSProperties}>
+    <div className="wall" data-wall data-reveal data-scroll="wall" style={{ "--cols": cols } as CSSProperties}>
       <div className="wall__notes wall__notes--top" aria-hidden="true">
         {pins.filter((p) => p.place.top).map((p, k) => (
           <Pin key={p.id} p={p} k={k} />
@@ -125,6 +125,7 @@ export function Wall() {
         aria-label={c.activity.label(d(gh.start), d(gh.end), n(gh.total), n(ACTIVE_DAYS))}
       >
         {cells}
+        <span className="wall__scan" aria-hidden="true" />
       </div>
       <div className="wall__notes wall__notes--bot" aria-hidden="true">
         {pins.filter((p) => !p.place.top).map((p, k) => (
