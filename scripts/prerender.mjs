@@ -1,14 +1,16 @@
 /**
  * Last step of `npm run build`. Takes the shell Vite wrote (dist/index.html,
- * with the hashed script and stylesheet in it), renders every page with the
- * SSR bundle, and writes:
+ * with the hashed script and stylesheet in it), renders every page in every
+ * language with the SSR bundle, and writes:
  *
- *   dist/en/index.html   dist/fa/index.html   dist/index.html (= /en/ + redirect)
- *   dist/404.html        dist/sitemap.xml     dist/robots.txt   dist/CNAME
+ *   dist/<lang>/…/index.html for every page × 8 languages
+ *   dist/index.html (= /en/ plus the language redirect)   dist/404.html
+ *   dist/sitemap.xml   dist/robots.txt   dist/CNAME
  *
- * The stylesheet is inlined (it is small, and it is the only thing that would
- * block the first paint). Then it checks that no other known domain leaked
- * into the files this repo's site owns, and removes the SSR bundle.
+ * The stylesheet is inlined (it is the only thing that would block the first
+ * paint). Then it checks every page's title and description length, that no
+ * other known domain leaked into the files this repo owns, and removes the
+ * SSR bundle.
  */
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -29,7 +31,7 @@ const git = (cmd, fallback) => {
 
 const ssr = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
 
-const ctx = {
+const build = {
   sha: git("git rev-parse --short HEAD", "dev"),
   year: String(new Date().getFullYear()),
 };
@@ -44,19 +46,31 @@ const css = readFileSync(join(dist, cssLink[1]), "utf8").trim();
 shell = shell.replace(cssLink[0], () => `<style>${css}</style>`);
 rmSync(join(dist, cssLink[1]));
 
-const pages = [
-  ["en", "en/index.html"],
-  ["fa", "fa/index.html"],
-  ["root", "index.html"],
-  ["404", "404.html"],
-];
-for (const [page, file] of pages) {
-  const html = ssr.renderDocument(page, shell, ctx);
+const write = (file, html) => {
   const left = html.match(/data-ssr-attrs|<!--app-(head|body)-->/);
   if (left) throw new Error(`prerender: ${file} still has ${left[0]}`);
   mkdirSync(dirname(join(dist, file)), { recursive: true });
   writeFileSync(join(dist, file), html);
+};
+
+const problems = [];
+const titles = new Map();
+const pages = ssr.allPages();
+for (const { lang, route, path } of pages) {
+  const html = ssr.renderDocument({ lang, route }, shell, build);
+  write(`${path.slice(1)}index.html`, html);
+  const title = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, "&");
+  const desc = html.match(/<meta name="description" content="([^"]*)">/)[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+  if ([...title].length > 60) problems.push(`${path}: title is ${[...title].length} characters (max 60): ${title}`);
+  if ([...desc].length > 155) problems.push(`${path}: description is ${[...desc].length} characters (max 155)`);
+  if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) problems.push(`${path}: needs exactly one <h1>`);
+  const key = `${lang}:${title}`;
+  if (titles.has(key)) problems.push(`${path}: same title as ${titles.get(key)}`);
+  titles.set(key, path);
 }
+write("index.html", ssr.renderDocument("root", shell, build));
+write("404.html", ssr.renderDocument("404", shell, build));
+if (problems.length) throw new Error(`prerender: SEO checks failed\n  ${problems.join("\n  ")}`);
 
 writeFileSync(join(dist, "sitemap.xml"), ssr.sitemapXml(lastmod));
 writeFileSync(join(dist, "robots.txt"), ssr.robotsTxt());
@@ -91,4 +105,4 @@ for (const file of walk(dist).filter((f) => textual.test(f))) {
 }
 
 rmSync(ssrDir, { recursive: true, force: true });
-console.log(`prerender: ${pages.length} pages for ${ssr.ORIGIN} (build ${ctx.sha}, content ${lastmod})`);
+console.log(`prerender: ${pages.length + 2} pages for ${ssr.ORIGIN} (build ${build.sha}, content ${lastmod})`);

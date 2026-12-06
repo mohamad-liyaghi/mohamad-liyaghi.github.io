@@ -1,7 +1,12 @@
-import type { Lang } from "../data/profile";
-import { en } from "./en";
+import type { Lang } from "../i18n";
+import { ar } from "./ar";
+import { de } from "./de";
+import { en, type Copy } from "./en";
+import { es } from "./es";
 import { fa } from "./fa";
-import type { Copy } from "./types";
+import { fr } from "./fr";
+import { ru } from "./ru";
+import { tr } from "./tr";
 
-export const COPY: Record<Lang, Copy> = { en, fa };
+export const COPY: Record<Lang, Copy> = { en, fa, ar, tr, de, fr, es, ru };
 export type { Copy };

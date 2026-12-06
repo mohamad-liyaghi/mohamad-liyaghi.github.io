@@ -1,28 +1,29 @@
 <!doctype html>
 <!--
   The shell for every page. scripts/prerender.mjs fills the three placeholders
-  (the html attributes, the head and the body) for /en/, /fa/, / and 404.html,
-  and throws if one is missing. No domain appears here: it comes from
-  site.config.json.
+  (the html attributes, the head and the body) for every page in every
+  language, and throws if one is missing. No domain appears here: it comes
+  from site.config.json.
 -->
 <html data-ssr-attrs>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#07080c" />
     <!--
-      Theme before first paint: the stored choice, else the OS preference
-      (light when there is none). Without JavaScript the same tokens apply
-      through prefers-color-scheme in the stylesheet.
+      Theme before first paint: the stored choice, else dark (the site is dark
+      first). The js class turns on the entrance animations; without
+      JavaScript everything is simply shown.
     -->
     <script>
       (function () {
         var d = document.documentElement, t = null;
+        d.classList.add("js");
         try { t = localStorage.getItem("theme"); } catch (e) {}
-        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (t !== "light") t = "dark";
         d.setAttribute("data-theme", t);
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#0b2a1f" : "#f5f3ee");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#07080c" : "#f5f6fa");
       })();
     </script>
     <noscript><style>.needs-js{display:none!important}</style></noscript>

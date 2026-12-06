@@ -1,9 +1,9 @@
 # Mohamad Liyaghi's site
 
-My personal site, in English and Persian. Every essay I publish on Medium has a
-title that starts with "Stop", so the home page is that list: one large word
-pinned beside the titles, newest first. Work, open source code and contact
-follow as short sections on the same grid.
+My personal site, in eight languages: English, فارسی, العربية, Türkçe,
+Deutsch, Français, Español and Русский. Dark first, cobalt on near-black,
+with my real screens on a tilted stage, my GitHub year as a wall of lit
+windows, and a page for every project and article.
 
 The address is set in `site.config.json`.
 
@@ -16,104 +16,92 @@ npm run typecheck    # tsc --noEmit
 npm run build        # typecheck, client bundle, prerender → dist/
 npm run sync:medium  # merge new Medium posts into src/data/articles.json
 npm run articles     # sync:medium, then copy the newest posts into both résumés
+npm run sync:github  # refresh src/data/github.json (contribution calendar, stars)
 ```
 
 Node 22 or newer.
 
+## Pages
+
+Every page exists under `/en/ /fa/ /ar/ /tr/ /de/ /fr/ /es/ /ru/`; Persian
+and Arabic are right to left.
+
+| Path | What it is |
+|---|---|
+| `/<lang>/` | Home: hero stage, work, open source tools, projects, activity wall, articles, stack, about, contact |
+| `/<lang>/work/` | Experience timeline, the four public tools, stack, about, résumé downloads |
+| `/<lang>/projects/` and `/<lang>/projects/<slug>/` | Project index with a stack filter; a page per project with screenshots or an architecture drawing |
+| `/<lang>/articles/` and `/<lang>/articles/<slug>/` | The AI Engineering series chapter by chapter and every article; a page per article with a short summary and a link to Medium |
+| `/<lang>/contact/` | Email, social links, résumé |
+
+`/` is a copy of `/en/` that sends a visitor to the language they picked
+before, or to their browser's language. `404.html` is a real page.
+
 ## How it is built
 
-The browser gets static HTML. React 19 renders both pages at build time and is
-never sent to the visitor.
+The browser gets static HTML. React 19 renders every page at build time and
+is never sent to the visitor.
 
-- `src/components/` are plain functions of the copy and the data. They have no
-  state, effects or event handlers.
-- `src/entry-server.tsx` turns a page id into a full HTML document: `lang` and
-  `dir`, title, description, canonical, `hreflang`, Open Graph, JSON-LD and the
-  right font preload.
-- `scripts/prerender.mjs` runs after `vite build`. It writes `/en/`, `/fa/`, `/`
-  (a copy of `/en/` that sends Persian browsers on to `/fa/`) and `404.html`,
-  plus `sitemap.xml`, `robots.txt` and `CNAME`. It inlines the stylesheet and
-  fails the build if a placeholder is left over or another domain appears.
-- `src/client.ts` is the only script on the page, about 1.4 KB. It runs the
-  theme button and the Copy button and remembers the language you pick.
-  Without JavaScript both buttons are hidden and everything else works.
+- `src/routes.ts` lists every page; `src/i18n.ts` the languages.
+- `src/copy/<lang>.ts` holds every string a visitor reads, including each
+  page's `seo` title and description. `en.ts` is the source and the `Copy`
+  type is derived from it, so a missing key in any language fails the
+  typecheck.
+- `src/components/` are plain functions of the copy and the data.
+- `src/entry-server.tsx` turns a page into a full document: `lang` and `dir`,
+  title, description, canonical, `hreflang` for all eight languages plus
+  `x-default`, Open Graph per language (`/og/og-<lang>.png`), and JSON-LD
+  (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `BlogPosting`,
+  `SoftwareSourceCode`).
+- `scripts/prerender.mjs` runs after `vite build`. It writes every page, the
+  root redirect, `404.html`, `sitemap.xml` (every page × language with
+  alternates), `robots.txt` and `CNAME`, inlines the stylesheet, and fails the
+  build if a title is over 60 characters, a description over 155, a page has
+  more or less than one `<h1>`, or another domain appears.
+- `src/client.ts` is the only script (about 8 KB): the motion kit (word
+  reveals, scroll-triggered sections, count-ups, the scroll-driven stage and
+  pinned scene), the theme button, the language menu, the contribution wall's
+  tooltips and the index filters. Page transitions use the View Transitions
+  API from CSS. Under `prefers-reduced-motion` everything is static, and
+  without JavaScript every page still shows all its content.
 
-Dependencies are `react` and `react-dom`. Tailwind 4 supplies the reset; the
-rest of the styling is `src/styles.css`.
+## Data
 
-## Writing data
-
-`src/data/articles.json` is the archive the list is built from. It is
-committed, and the build never fetches anything, so a build of a given commit
-always produces the same page.
-
-`npm run sync:medium` (`scripts/sync-medium.ts`) fetches the Medium feed and
-merges it into the archive:
-
-- Posts are matched by the id at the end of their URL. A post that has dropped
-  out of the feed (it only holds the latest ten) stays in the archive. Nothing
-  is ever removed.
-- Every feed item is validated first. If the fetch fails or anything looks
-  wrong, the files are left untouched and the script still exits 0.
-- Covers for the three newest posts are saved to `public/covers/` as
-  `<id>-400.webp` and `<id>-800.webp`. Older covers are deleted.
-- A run that finds nothing new writes nothing, so a scheduled job can commit
-  only when `git status` shows a change.
+- `src/data/articles.json` is the Medium archive. The build never fetches, so
+  a build of a given commit always produces the same pages.
+  `npm run sync:medium` (`scripts/sync-medium.ts`) merges the feed into it:
+  posts are matched by id, nothing is removed, and covers for the three newest
+  posts go to `public/covers/`. Older covers are kept in `public/media/covers/`.
+  Covers are recoloured from spruce and lime to the site's cobalt with an SVG
+  colour matrix (`src/components/Icon.tsx`), so new ones match too.
+- `src/data/github.json` is the contribution calendar and repo stats behind
+  the activity wall and the numbers. `npm run sync:github` refreshes it.
+- `src/data/profile.ts` and `src/data/projects.ts` are the language-neutral
+  facts.
 
 ## How articles stay current
 
 Every Monday at 06:00 UTC `.github/workflows/articles.yml` runs
 `npm run articles`: the sync above, then `scripts/refresh-cv.ts`, which copies
-the four newest essays from the archive into both résumés (see
-`cv/README.md`). The archive is the only place the Medium feed lands, so the
-site, the résumés and the GitHub profile README (refreshed at 06:10 from this
-file) always list the same posts.
-
-If a résumé source changed, the job rebuilds both PDFs with XeLaTeX and fails
-before committing if either one grew past a page or lost the newest title.
-Then it commits as Mohamad Liyaghi (`Sync essays from Medium (YYYY-MM-DD)`),
-pushes to `main`, and deploys that commit by calling `deploy.yml` (a push made
-with the workflow's own token starts no other workflow). No change means no
-commit and no deploy. If Medium is unreachable the job changes nothing and
-still succeeds. Run it by hand from the Actions tab; tick "Deploy even if
-nothing changed" to redeploy anyway.
-
-The Persian page shows each essay as a Persian sentence that completes
-«دیگر», from `src/data/glosses.fa.json`, keyed by the same id. A new essay
-shows its English title on `/fa/` until someone adds its line there.
+the newest articles into both résumés (see `cv/README.md`). If anything
+changed it commits, pushes to `main` and deploys that commit. A new article
+gets its own page in all eight languages automatically; until someone writes
+its summary in `src/copy/*.ts`, the page shows the Medium subtitle.
 
 ## Design
 
-- Colours are taken from the essay covers. Light mode uses the paper and ink
-  half (`#f5f3ee`, `#0a1512`), dark mode the spruce half (`#0b2a1f`). Lime
-  (`#cff868`) only ever appears as the bar under the stem word, the Copy
-  button, text selection, and in dark mode the hover underline and focus ring.
-- Mona Sans runs from condensed width for display down to normal width for
-  reading. Persian is set in Vazirmatn, with its own sizes and line heights and
-  no letter-spacing. A small Vazirmatn subset supplies punctuation and digits
-  inside Persian lines.
-- The page follows the OS theme until you choose one, and the theme is applied
-  before the first paint.
-- There are no animations. The motion on the page is a 120 ms underline on
-  hover and smooth scrolling for the section links, and reduced motion turns
-  both off.
+- Palette: background `#07080c`, surfaces `#10131b`/`#171b26`, text
+  `#f3f5fa`, muted `#a3abbb`, cobalt `#3d5cff` with `#8fa3ff` for text on
+  dark. Light: `#f5f6fa`, white surfaces, text `#0b0d14`, cobalt `#2a48f5`.
+- Type: Geist and Geist Mono; Vazirmatn for Persian and Arabic; the Cyrillic
+  subset of Geist for Russian. Fonts are self-hosted per script
+  (`scripts/fonts/fetch.mjs`), so a page downloads only what it uses.
+- Icons: Lucide for the interface, Simple Icons for technology, inlined per
+  page from `src/components/icons.ts`.
+- Motion: ease `cubic-bezier(.22,1,.36,1)`, reveals of 20 px over 0.7 s when
+  12% inside the viewport, word masks with a 55 ms stagger. Only transform,
+  opacity and clip-path animate.
 
-Fonts are trimmed by `scripts/fonts/subset.mjs` (instructions at the top of
-the file). The social card and touch icon are rendered from
-`scripts/og/og.html`.
-
-## Layout
-
-```
-src/
-  components/    Page.tsx (every section), NotFound.tsx
-  copy/          en.ts, fa.ts: every string a visitor reads, punctuation included
-  data/          profile.ts (facts), articles.json (archive), glosses.fa.json
-  lib/           title splitting, Intl date formatting, image sizes
-  entry-server.tsx, client.ts, styles.css
-scripts/         prerender, Medium sync, font subsetting, social card source
-cv/              LaTeX résumés and their build script (see cv/README.md)
-public/          fonts, covers, icons, social card, résumé PDFs and pages
-```
+The social cards, favicon and touch icons are rendered from `scripts/og/`.
 
 © Mohamad Liyaghi
