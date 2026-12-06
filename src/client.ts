@@ -4,7 +4,7 @@
  *
  *  - theme button, language menu (remembers the choice), mobile menu, copy
  *  - word-split headings, reveal-on-enter, staggers, count-up numbers
- *  - scroll-linked progress (--p) for the hero stage, timeline and pinned scene
+ *  - scroll-linked progress (--p) for the hero, timeline and pinned scene
  *  - contribution wall tooltips and idle flicker; filters on index pages
  *
  * Under prefers-reduced-motion everything lands in its final state at once.
@@ -110,7 +110,8 @@ const seen = (el: HTMLElement) => {
 };
 const REVEAL = "[data-reveal],[data-split],[data-count]";
 if ("IntersectionObserver" in window && !RM) {
-  // A clip-path reveal hides its own box from the observer, so watch its parent.
+  // A clip-path reveal hides its own box from the observer, so watch its parent
+  // (data-reveal="clip", and ledes, which unveil behind a clip-path mask).
   const watch = new Map<Element, HTMLElement[]>();
   const io = new IntersectionObserver(
     (es) =>
@@ -123,7 +124,7 @@ if ("IntersectionObserver" in window && !RM) {
   );
   $(REVEAL).forEach((el) => {
     if (el.closest("[data-hero]")) return;
-    const t = /^clip/.test(el.dataset.reveal ?? "") ? el.parentElement! : el;
+    const t = /^clip/.test(el.dataset.reveal ?? "") || el.classList.contains("lede") ? el.parentElement! : el;
     if (!watch.has(t)) watch.set(t, []);
     watch.get(t)!.push(el);
     io.observe(t);
