@@ -68,8 +68,9 @@ export const fa: Copy = {
 
   proof: {
     label: "جاهایی که کارها عمومی است",
-    pypi: "zebracat در PyPI",
-    npm: "@zebracat/sdk در npm",
+    // The strip sets each item in <bdi>: the RLM makes it read right to left, the LRM keeps "@" on the left of the name.
+    pypi: "\u200Fzebracat در PyPI",
+    npm: "\u200F\u200E@zebracat/sdk در npm",
     releases: "نسخه‌های zebracat-cli",
   },
 
