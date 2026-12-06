@@ -16,6 +16,9 @@ import { LANGS, LANG_META, type Lang } from "./i18n";
 import { ARTICLES, articleBySlug } from "./lib/articles";
 import { allPages, pathOf, type Route } from "./routes";
 import { abs, HOST, ORIGIN } from "./site";
+import glossesFa from "./data/glosses.fa.json";
+
+const GLOSS_FA: Record<string, string> = glossesFa;
 
 export { HOST, ORIGIN, allPages };
 export type { Build };
@@ -73,7 +76,8 @@ function seoFor(lang: Lang, c: Copy, r: Route): Seo {
     }
     case "article": {
       const a = articleBySlug(r.slug)!;
-      const base = a.title.length + c.seo.articleSuffix.length <= 60 ? a.title + c.seo.articleSuffix : a.main.length + c.seo.articleSuffix.length <= 60 ? a.main + c.seo.articleSuffix : clip(a.main, 60);
+      const gloss = lang === "fa" ? GLOSS_FA[a.id] : undefined;
+      const base = gloss && gloss.length + c.seo.articleSuffix.length <= 60 ? gloss + c.seo.articleSuffix : a.title.length + c.seo.articleSuffix.length <= 60 ? a.title + c.seo.articleSuffix : a.main.length + c.seo.articleSuffix.length <= 60 ? a.main + c.seo.articleSuffix : clip(a.main, 60);
       const summary = (c.articles.summaries as Record<string, string | undefined>)[a.id] ?? a.dek;
       return {
         title: base,
