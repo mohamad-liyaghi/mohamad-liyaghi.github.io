@@ -603,8 +603,13 @@
   .project .linkrow {
     margin-top: 0.5rem;
   }
+  /* The facts are Latin and run LTR, but they line up with the page's start
+     edge, under the title: right on the Persian page. */
   .project .meta:lang(en) {
-    text-align: start;
+    text-align: left;
+  }
+  [dir="rtl"] .project .meta:lang(en) {
+    text-align: right;
   }
 
   /* Contact ------------------------------------------------------------- */
