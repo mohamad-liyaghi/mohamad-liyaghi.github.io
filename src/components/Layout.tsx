@@ -111,7 +111,7 @@ export function Nav() {
 }
 
 export function Footer() {
-  const { c, to, route, build, d, lang } = usePage();
+  const { c, to, route, build, d, lang, p } = usePage();
   return (
     <footer className="foot">
       <div className="foot__word" aria-hidden="true" data-reveal>
@@ -120,7 +120,7 @@ export function Footer() {
       <div className="wrap">
         <div className="foot__row">
           <p className="foot__meta">
-            <span>{c.footer.rights(build.year)}</span>
+            <span>{c.footer.rights(p(Number(build.year)))}</span>
             <span>{c.footer.synced(d(SYNCED_AT))}</span>
             <a href="https://github.com/mohamad-liyaghi/mohamad-liyaghi.github.io" rel="noopener" data-build={build.sha}>
               {c.footer.build(build.sha)}
