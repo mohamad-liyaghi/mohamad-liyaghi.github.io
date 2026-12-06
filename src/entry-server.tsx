@@ -10,6 +10,7 @@ import { COPY, type Copy } from "./copy";
 import { makeCtx, PageProvider, type Build } from "./components/ctx";
 import { resetIcons, spriteMarkup } from "./components/Icon";
 import { ArticlePage, Articles, Contact, Home, NotFound, ProjectPage, Projects, Work } from "./components/pages";
+import { art } from "./data/art";
 import { PROFILE } from "./data/profile";
 import { projectBySlug } from "./data/projects";
 import { LANGS, LANG_META, type Lang } from "./i18n";
@@ -190,13 +191,26 @@ function jsonLd(lang: Lang, c: Copy, r: Route, seo: Seo): string {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 }
 
+const stageMain = art("orchestrator", "stage");
+const stagePhone = art("orchestrator", "wide");
+
 function pageHead(lang: Lang, c: Copy, r: Route, root: boolean): string {
   const seo = seoFor(lang, c, r);
   const url = abs(pathOf(lang, r));
   const m = LANG_META[lang];
   const preloads = [preloadFont(FONT[m.script])];
   if (r.kind === "home")
-    preloads.push(`<link rel="preload" as="image" href="/media/orchestrator-1440.webp" imagesrcset="/media/orchestrator-800.webp 800w, /media/orchestrator-1440.webp 1440w" imagesizes="(max-width: 620px) 92vw, 760px" fetchpriority="high">`);
+    preloads.push(
+      `<link rel="preload" as="image" href="${stageMain.src}" imagesrcset="${stageMain.srcSet}" imagesizes="(max-width: 1280px) 58vw, 696px" media="(min-width: 621px)" fetchpriority="high">`,
+      `<link rel="preload" as="image" href="${stagePhone.src}" imagesrcset="${stagePhone.srcSet}" imagesizes="92vw" media="(max-width: 620px)" fetchpriority="high">`,
+    );
+  if (r.kind === "project") {
+    const banner = art(r.slug, "banner"), phone = art(r.slug, "wide");
+    preloads.push(
+      `<link rel="preload" as="image" href="${banner.src}" imagesrcset="${banner.srcSet}" imagesizes="(max-width: 1240px) 100vw, 1160px" media="(min-width: 621px)" fetchpriority="high">`,
+      `<link rel="preload" as="image" href="${phone.src}" imagesrcset="${phone.srcSet}" imagesizes="100vw" media="(max-width: 620px)" fetchpriority="high">`,
+    );
+  }
   return [
     root ? ROOT_REDIRECT : "",
     `<title>${esc(seo.title)}</title>`,

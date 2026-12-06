@@ -4,8 +4,8 @@
  * under projects.items[slug].
  */
 import type { IconName } from "../components/icons";
+import { ORCHESTRATOR_LIVE, type Source } from "./art";
 
-export type Shot = { src: string; wide?: string };
 /** A box-and-arrow drawing of the architecture, from the project's README. */
 export type Diagram = {
   nodes: { id: string; label: string; x: number; y: number; core?: boolean }[];
@@ -24,7 +24,8 @@ export type Project = {
   /** Used by the stack filter on the projects index. */
   kind: "typescript" | "django" | "fastapi";
   stack: { name: string; icon: IconName | null }[];
-  shots: Shot[];
+  /** Real screenshots worth showing as they are; the art for every project is in ./art. */
+  shots: Source[];
   diagram?: Diagram;
 };
 
@@ -46,7 +47,7 @@ export const PROJECTS: Project[] = [
       { name: "Tone.js", icon: "i-play" },
       { name: "On-device", icon: "i-shield-check" },
     ],
-    shots: [{ src: "/media/orchestrator-1440.webp", wide: "/media/orchestrator-800.webp" }],
+    shots: [ORCHESTRATOR_LIVE],
     diagram: {
       nodes: [n("cam", "Camera", 26, 110), n("track", "MediaPipe", 218, 110, true), n("notes", "Chords, notes", 410, 34), n("mouth", "Mouth = breath", 410, 110), n("audio", "Tone.js audio", 410, 186)],
       edges: ["M150 130 H211", "M342 130 H376 V54 H403", "M342 130 H403", "M342 130 H376 V206 H403"],
@@ -70,12 +71,7 @@ export const PROJECTS: Project[] = [
       { name: "Grafana", icon: "s-grafana" },
       { name: "OpenTelemetry", icon: "s-opentelemetry" },
     ],
-    shots: [
-      { src: "/media/foodanywhere-grafana-1400.webp", wide: "/media/foodanywhere-grafana-800.webp" },
-      { src: "/media/foodanywhere-metrics-1400.webp", wide: "/media/foodanywhere-metrics-800.webp" },
-      { src: "/media/foodanywhere-jaeger-1400.webp", wide: "/media/foodanywhere-jaeger-800.webp" },
-      { src: "/media/foodanywhere-loki-1400.webp", wide: "/media/foodanywhere-loki-800.webp" },
-    ],
+    shots: [],
     diagram: {
       nodes: [n("c", "Client", 26, 110), n("api", "Django API", 218, 110, true), n("db", "PostGIS", 410, 34), n("q", "Celery + Redis", 410, 110), n("obs", "Grafana, Jaeger", 410, 186)],
       edges: ["M150 130 H211", "M342 130 H376 V54 H403", "M342 130 H403", "M342 130 H376 V206 H403"],
@@ -166,11 +162,7 @@ export const PROJECTS: Project[] = [
       { name: "OpenTelemetry", icon: "s-opentelemetry" },
       { name: "GitHub Actions", icon: "s-githubactions" },
     ],
-    shots: [
-      { src: "/media/fastquora-jaeger-1400.webp" },
-      { src: "/media/fastquora-structure.webp" },
-      { src: "/media/fastquora-tests.webp" },
-    ],
+    shots: [],
     diagram: {
       nodes: [n("c", "Client", 26, 110), n("api", "FastAPI", 154, 110, true), n("es", "Elasticsearch", 282, 34), n("r", "Redis", 282, 110), n("db", "PostgreSQL", 410, 110), n("j", "Jaeger", 282, 186)],
       edges: ["M150 130 H147", "M278 130 H280 V54 H275", "M278 130 H275", "M406 130 H403", "M278 130 H280 V206 H275"],

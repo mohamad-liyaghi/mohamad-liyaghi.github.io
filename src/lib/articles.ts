@@ -1,8 +1,8 @@
 /**
  * The article archive (src/data/articles.json, written by the Medium sync)
  * shaped for the pages: a slug from the Medium URL, the AI Engineering series
- * chapter, and a cover from either the sync's /covers/ or the committed
- * archive in /media/covers/.
+ * chapter, and the real Medium cover the sync saved under /covers/ at 400,
+ * 800 and 1600 wide.
  */
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -23,7 +23,8 @@ export type Article = {
   date: string;
   minutes: number;
   dek: string;
-  cover: { src: string; thumb: string } | null;
+  /** 800w as src, 400w as thumb, and a srcset of every width on disk. */
+  cover: { src: string; thumb: string; srcSet: string } | null;
   /** 1-based chapter in the series, or null for earlier articles. */
   chapter: number | null;
   /** 1-based position in the whole archive, oldest first. */
@@ -32,11 +33,11 @@ export type Article = {
 
 const onDisk = (p: string) => existsSync(resolve(process.cwd(), "public", p.replace(/^\//, "")));
 
-function coverOf(id: string, image: string | null, thumb: string | null): Article["cover"] {
-  if (image && thumb && onDisk(image) && onDisk(thumb)) return { src: image, thumb };
-  const src = `/media/covers/${id}-800.webp`;
-  const t = `/media/covers/${id}-400.webp`;
-  return onDisk(src) && onDisk(t) ? { src, thumb: t } : null;
+function coverOf(image: string | null, thumb: string | null): Article["cover"] {
+  if (!image || !thumb || !onDisk(image) || !onDisk(thumb)) return null;
+  const big = image.replace(/-800\.webp$/, "-1600.webp");
+  const srcSet = [`${thumb} 400w`, `${image} 800w`, ...(onDisk(big) ? [`${big} 1600w`] : [])].join(", ");
+  return { src: image, thumb, srcSet };
 }
 
 const slugOf = (href: string, id: string) => {
@@ -61,7 +62,7 @@ export const ARTICLES: Article[] = oldestFirst
       date: a.date,
       minutes: a.minutes,
       dek: a.dek,
-      cover: coverOf(a.id, a.image, a.thumb),
+      cover: coverOf(a.image, a.thumb),
       chapter: ch >= 0 && ch < SERIES_LENGTH ? ch + 1 : null,
       number: i + 1,
     };

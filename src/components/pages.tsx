@@ -2,9 +2,9 @@
 import type { ReactNode } from "react";
 import glossesFa from "../data/glosses.fa.json";
 import { PROFILE, RESUME } from "../data/profile";
+import { art, artAlt } from "../data/art";
 import { PROJECTS, projectBySlug } from "../data/projects";
 import { ARTICLES, SERIES, SERIES_LENGTH, articleBySlug } from "../lib/articles";
-import { imageSize } from "../lib/image";
 import { usePage } from "./ctx";
 import { Icon } from "./Icon";
 import { Crumbs, Shell } from "./Layout";
@@ -33,7 +33,7 @@ import {
   Timeline,
   Tools,
 } from "./sections";
-import { Btn, Cover, Diagram, Img, SecHead, Split, Tag } from "./ui";
+import { Art, Btn, Cover, Diagram, SecHead, Split, Tag } from "./ui";
 
 const GLOSS_FA: Record<string, string> = glossesFa;
 
@@ -131,18 +131,18 @@ export function Projects() {
     <Shell>
       <PageHead crumbs={[{ label: c.nav.projects }]} eyebrow={c.projects.page.eyebrow} title={c.projects.page.h1} lede={c.projects.page.lede} />
       <section className="wrap sec--flush">
-        <FeaturedProject p={feat!} />
+        <FeaturedProject p={feat!} filter="projects" />
         <div className="filters needs-js" role="group" aria-label={c.projects.page.filterLabel} data-filter="projects" data-reveal>
           <button type="button" aria-pressed="true" data-f="all">
             {c.projects.page.all}
-            <span className="filters__n">{n(PROJECTS.length - 1)}</span>
+            <span className="filters__n">{n(PROJECTS.length)}</span>
           </button>
           {kinds
-            .filter((k) => rest.some((p) => p.kind === k))
+            .filter((k) => PROJECTS.some((p) => p.kind === k))
             .map((k) => (
               <button type="button" aria-pressed="false" data-f={k} key={k}>
                 {c.projects.page.kinds[k]}
-                <span className="filters__n">{n(rest.filter((p) => p.kind === k).length)}</span>
+                <span className="filters__n">{n(PROJECTS.filter((p) => p.kind === k).length)}</span>
               </button>
             ))}
         </div>
@@ -161,7 +161,7 @@ export function Projects() {
 }
 
 export function ProjectPage({ slug }: { slug: string }) {
-  const { c, to, p: plain } = usePage();
+  const { c, to, p: plain, lang } = usePage();
   const p = projectBySlug(slug)!;
   const item = c.projects.items[p.slug as keyof typeof c.projects.items];
   const idx = PROJECTS.indexOf(p);
@@ -216,15 +216,14 @@ export function ProjectPage({ slug }: { slug: string }) {
       </section>
       <section className="wrap pd__hero" data-reveal="clip">
         <div className="pd__visual card">
-          {p.slug === "orchestrator" ? (
-            <Img src="/media/orchestrator-1440.webp" srcSet="/media/orchestrator-800.webp 800w, /media/orchestrator-1440.webp 1440w" sizes="(max-width: 1240px) 100vw, 1160px" alt={shots[0]!.alt} eager vt={`proj-${p.slug}`} />
-          ) : shots[0] && p.slug !== "fastquora" ? (
-            <Img src={shots[0].src} srcSet={shots[0].wide ? `${shots[0].wide} 800w, ${shots[0].src} ${imageSize(shots[0].src).width}w` : undefined} sizes="(max-width: 1240px) 100vw, 1160px" alt={shots[0].alt} eager vt={`proj-${p.slug}`} />
-          ) : p.diagram ? (
-            <div className="dia__wrap dia__wrap--big" style={{ viewTransitionName: `proj-${p.slug}` }}>
-              <Diagram data={p.diagram} label={item.diagram} />
-            </div>
-          ) : null}
+          <Art
+            main={art(p.slug, "banner")}
+            phone={art(p.slug, "wide")}
+            sizes="(max-width: 1240px) 100vw, 1160px"
+            alt={artAlt(lang, p.slug)}
+            eager
+            vt={`proj-${p.slug}`}
+          />
         </div>
       </section>
       <section className="sec sec--tight wrap pd__body">
@@ -254,7 +253,7 @@ export function ProjectPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
-      {p.diagram && (p.slug === "orchestrator" || shots.length) ? (
+      {p.diagram ? (
         <section className="sec sec--tight wrap">
           <h2 className="h3" data-reveal>
             {c.projects.detail.architecture}
@@ -264,15 +263,15 @@ export function ProjectPage({ slug }: { slug: string }) {
           </div>
         </section>
       ) : null}
-      {shots.length > (p.slug === "fastquora" ? 0 : 1) ? (
+      {shots.length ? (
         <section className="sec sec--tight wrap">
           <h2 className="h3" data-reveal>
             {c.projects.detail.shots}
           </h2>
-          <div className="shots" data-stagger>
-            {shots.slice(p.slug === "fastquora" ? 0 : 1).map((s) => (
-              <figure className="card shot" key={s.src} data-reveal>
-                <Img src={s.src} alt={s.alt} />
+          <div className="shots shots--one">
+            {shots.map((s) => (
+              <figure className="card shot" key={s.src} data-reveal="clip">
+                <Art main={s} sizes="(max-width: 1240px) 100vw, 1160px" alt={s.alt} />
                 <figcaption>{s.alt}</figcaption>
               </figure>
             ))}

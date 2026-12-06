@@ -1,5 +1,6 @@
 /** Small building blocks shared by every page. */
 import type { CSSProperties, ReactNode } from "react";
+import type { Source } from "../data/art";
 import type { Diagram as DiagramData } from "../data/projects";
 import type { Article } from "../lib/articles";
 import { imageSize } from "../lib/image";
@@ -132,16 +133,59 @@ export function Img({
   );
 }
 
-/** A Medium cover, recoloured to the site palette; articles without one get a type-only cover. */
-export function Cover({ a, alt = "", eager, wide, vt }: { a: Article; alt?: string; eager?: boolean; wide?: boolean; vt?: boolean }) {
+/**
+ * One illustration or screenshot, cut to its slot: `main` everywhere, and
+ * `phone` (another crop of the same picture) at 620px and below.
+ */
+export function Art({
+  main,
+  phone,
+  alt,
+  sizes,
+  phoneSizes = "100vw",
+  eager,
+  className,
+  vt,
+}: {
+  main: Source;
+  phone?: Source;
+  alt: string;
+  sizes: string;
+  phoneSizes?: string;
+  eager?: boolean;
+  className?: string;
+  vt?: string;
+}) {
+  return (
+    <picture>
+      {phone ? <source media="(max-width: 620px)" srcSet={phone.srcSet} sizes={phoneSizes} width={phone.width} height={phone.height} /> : null}
+      <img
+        src={main.src}
+        srcSet={main.srcSet}
+        sizes={sizes}
+        width={main.width}
+        height={main.height}
+        alt={alt}
+        className={className}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        {...(eager ? { fetchPriority: "high" as const } : {})}
+        style={vt ? { viewTransitionName: vt } : undefined}
+      />
+    </picture>
+  );
+}
+
+/** A Medium cover exactly as published; articles without one get a type-only cover. */
+export function Cover({ a, alt = "", eager, wide, vt, sizes }: { a: Article; alt?: string; eager?: boolean; wide?: boolean; vt?: boolean; sizes?: string }) {
   const name = vt ? `cover-${a.id}` : undefined;
   if (a.cover) {
     return (
       <Img
         className="cover"
         src={wide ? a.cover.src : a.cover.thumb}
-        srcSet={`${a.cover.thumb} 400w, ${a.cover.src} 800w`}
-        sizes={wide ? "(max-width: 860px) 100vw, 640px" : "(max-width: 620px) 80vw, 360px"}
+        srcSet={a.cover.srcSet}
+        sizes={sizes ?? (wide ? "(max-width: 860px) 100vw, 640px" : "(max-width: 620px) 80vw, 360px")}
         alt={alt}
         eager={eager}
         vt={name}

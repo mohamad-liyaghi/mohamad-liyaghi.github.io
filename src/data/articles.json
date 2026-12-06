@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T11:03:04.779Z",
+  "fetchedAt": "2026-12-06T14:12:34.128Z",
   "source": "https://medium.com/feed/@el_mohamad",
   "items": [
     {
@@ -39,8 +39,8 @@
       "date": "2026-11-14",
       "minutes": 29,
       "dek": "Why better prompts are not about magic words, and how to design, test, version, and defend prompts in production AI systems.",
-      "image": null,
-      "thumb": null
+      "image": "/covers/777c617782c9-800.webp",
+      "thumb": "/covers/777c617782c9-400.webp"
     },
     {
       "id": "136ffd1dffec",
@@ -49,8 +49,8 @@
       "date": "2026-11-07",
       "minutes": 26,
       "dek": "Why the highest-ranked model is not necessarily the right model for your product, and how to build an evaluation process that measures what your users actually need.",
-      "image": null,
-      "thumb": null
+      "image": "/covers/136ffd1dffec-800.webp",
+      "thumb": "/covers/136ffd1dffec-400.webp"
     },
     {
       "id": "29408c043349",
@@ -59,8 +59,8 @@
       "date": "2026-11-01",
       "minutes": 19,
       "dek": "Perplexity, functional correctness, similarity metrics, AI judges, and pairwise rankings measure different things. Here is how they work, and where they can mislead you.",
-      "image": null,
-      "thumb": null
+      "image": "/covers/29408c043349-800.webp",
+      "thumb": "/covers/29408c043349-400.webp"
     },
     {
       "id": "d23b7bad6bf6",
@@ -69,8 +69,8 @@
       "date": "2026-10-24",
       "minutes": 20,
       "dek": "Why training data, model size, post-training, and sampling matter more than most developers realize.",
-      "image": null,
-      "thumb": null
+      "image": "/covers/d23b7bad6bf6-800.webp",
+      "thumb": "/covers/d23b7bad6bf6-400.webp"
     },
     {
       "id": "21b200d65fec",
@@ -79,8 +79,8 @@
       "date": "2026-10-17",
       "minutes": 17,
       "dek": "A working LLM demo is not a production AI product. Here is how foundation models, evaluation, adaptation, infrastructure, and product decisions fit together.",
-      "image": null,
-      "thumb": null
+      "image": "/covers/21b200d65fec-800.webp",
+      "thumb": "/covers/21b200d65fec-400.webp"
     },
     {
       "id": "fe52fd14ed22",

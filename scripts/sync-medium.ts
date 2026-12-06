@@ -11,9 +11,12 @@
  * - Validate before writing. If the fetch fails, the feed parses to nothing, or
  *   any item is malformed, the files are left alone and the script exits 0
  *   with a warning. A bad Monday never ships a shorter list.
- * - Covers are self-hosted for the newest three essays only (the page shows
- *   one), as public/covers/<id>-400.webp and <id>-800.webp. Older covers are
- *   deleted and their entries point at null.
+ * - Every article gets its real cover, exactly as published, self-hosted as
+ *   public/covers/<id>-{400,800,1600}.webp (cards, the home preview, the
+ *   article page at 2x). The image comes from the feed; an article that has
+ *   left the feed keeps the files it has, or, if it never had any, gets the
+ *   og:image of its Medium page when that page answers. An article with no
+ *   cover anywhere points at null and the site draws a type-only cover.
  * - Idempotent and deterministic: a run that finds nothing new writes nothing,
  *   so a scheduled job can commit only when `git status` shows a change.
  *
@@ -26,8 +29,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FEED_URL, readFeed, UA } from "./medium-feed.ts";
 
-const COVERED = 3;
-const COVER_WIDTHS = [400, 800] as const;
+const COVER_WIDTHS = [400, 800, 1600] as const;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ARCHIVE = join(root, "src/data/articles.json");
@@ -88,6 +90,22 @@ const serialise = (archive: Archive) =>
 
 const coverFile = (id: string, w: number) => `${id}-${w}.webp`;
 
+/**
+ * The Medium image id in a post page's og:image, for an article that has
+ * left the feed. Best effort: Medium often refuses scripted requests, and
+ * then the article simply keeps the type-only cover.
+ */
+async function ogCover(href: string): Promise<string | null> {
+  try {
+    const html = await (await get(href, 10_000, "text/html")).text();
+    const og = html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1] ?? html.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/)?.[1];
+    // Only a post image (miro, resize:fit), never an avatar or Medium's own card.
+    return og?.match(/^https:\/\/miro\.medium\.com\/v2\/resize:fit:\d+\/([0-9]\*[\w-]+\.(?:png|jpe?g|webp|gif))$/i)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function sync(): Promise<void> {
   const prev = JSON.parse(readFileSync(ARCHIVE, "utf8")) as Archive;
   if (!Array.isArray(prev.items)) throw new Error("archive has no items array");
@@ -118,15 +136,15 @@ async function sync(): Promise<void> {
   const items = [...merged.values()].sort(byDate);
   if (items.length < prev.items.length) throw new Error("merge produced a shorter list"); // cannot happen; guard anyway
 
-  // Covers: fetch what the newest three are missing, in memory first, so a
-  // failed download leaves the disk exactly as it was.
+  // Covers: fetch what each article is missing, in memory first, so a failed
+  // download leaves the disk exactly as it was.
   const covers = new Map(feed.map((f) => [f.id, f.cover]));
   const downloads = new Map<string, Buffer>();
   const keep = new Set<string>();
-  for (const item of items.slice(0, COVERED)) {
+  for (const item of items) {
     const files = COVER_WIDTHS.map((w) => coverFile(item.id, w));
     const onDisk = files.every((f) => existsSync(join(COVERS, f)));
-    const cover = covers.get(item.id);
+    const cover = onDisk ? null : covers.has(item.id) ? covers.get(item.id) : await ogCover(item.href);
     if (!onDisk && cover) {
       try {
         for (const w of COVER_WIDTHS) {
@@ -142,10 +160,6 @@ async function sync(): Promise<void> {
     if (have) files.forEach((f) => keep.add(f));
     item.thumb = have ? `/covers/${files[0]}` : null;
     item.image = have ? `/covers/${files[1]}` : null;
-  }
-  for (const item of items.slice(COVERED)) {
-    item.image = null;
-    item.thumb = null;
   }
 
   const stale = existsSync(COVERS) ? readdirSync(COVERS).filter((f) => f.endsWith(".webp") && !keep.has(f)) : [];

@@ -6,12 +6,13 @@
 import type { CSSProperties } from "react";
 import gh from "../data/github.json";
 import { PROFILE, RESUME, ROLES, SOCIALS, STACK, TOOLS, TOOL_PRS, UPSTREAM, type RoleId } from "../data/profile";
+import { art } from "../data/art";
 import { PROJECTS, type Project } from "../data/projects";
 import { ARTICLES, EARLIER, LATEST, SERIES, SERIES_LENGTH, TOTAL_MINUTES, type Article } from "../lib/articles";
 import { month, monthsBetween, today } from "../lib/format";
 import { usePage } from "./ctx";
 import { Icon } from "./Icon";
-import { Btn, Cover, Diagram, Eyebrow, Img, Meta, MetaItem, SecHead, Split, Tag, Win } from "./ui";
+import { Art, Btn, Cover, Eyebrow, Meta, MetaItem, SecHead, Split, Tag, Win } from "./ui";
 import { ACTIVE_DAYS, Wall } from "./Wall";
 
 const YEARS = Math.floor(monthsBetween(`${PROFILE.since}-06`, today().slice(0, 7)) / 12);
@@ -64,22 +65,14 @@ export function Hero() {
       <div className="stage" role="img" aria-label={c.hero.stageLabel}>
         <div className="stage__glow" />
         <div className="stage__rig">
-          <Win className="win--l" bar="FoodAnywhere · Grafana">
-            <img src="/media/foodanywhere-grafana-800.webp" alt="" width="800" height="473" fetchPriority="low" />
+          <Win className="win--l" bar="github.com/mohamad-liyaghi/FoodAnywhere">
+            <Art main={art("foodanywhere", "stage")} phone={art("foodanywhere", "wide")} sizes="(max-width: 1280px) 38vw, 456px" phoneSizes="52vw" alt="" />
           </Win>
           <Win className="win--r" bar="medium.com/@el_mohamad">
-            {latestCover ? <img className="cover" src={latestCover.thumb} alt="" width="400" height="225" style={{ objectPosition: "right top" }} /> : null}
+            {latestCover ? <img className="cover" src={latestCover.thumb} srcSet={latestCover.srcSet} sizes="(max-width: 620px) 48vw, 440px" alt="" width="400" height="225" loading="lazy" decoding="async" /> : null}
           </Win>
           <Win className="win--main" bar="elmohamad.dev/web-orchestrator">
-            <img
-              src="/media/orchestrator-1440.webp"
-              srcSet="/media/orchestrator-800.webp 800w, /media/orchestrator-1440.webp 1440w"
-              sizes="(max-width: 620px) 92vw, 760px"
-              alt=""
-              width="1440"
-              height="900"
-              fetchPriority="high"
-            />
+            <Art main={art("orchestrator", "stage")} phone={art("orchestrator", "wide")} sizes="(max-width: 1280px) 58vw, 696px" phoneSizes="92vw" alt="" eager />
           </Win>
           <div className="chip chip--1">
             <span className="chip__ic">
@@ -327,6 +320,9 @@ export function Tools({ n: num, title, id = "oss" }: { n?: number; title?: { a: 
                       <p>{tool.where}</p>
                     </div>
                   </div>
+                  <div className="viz__art">
+                    <Art main={art(tool.id, "band")} sizes="560px" alt="" />
+                  </div>
                   <div className="viz__body">
                     {tool.install.map((cmd) => (
                       <div className="cmd" key={cmd} dir="ltr">
@@ -444,33 +440,17 @@ export function StackIcons({ p }: { p: Project }) {
 }
 
 export function ProjectVisual({ p, eager }: { p: Project; eager?: boolean }) {
-  const { c } = usePage();
-  const item = c.projects.items[p.slug as keyof typeof c.projects.items];
-  const shot = p.shots[0];
-  if (shot && p.slug !== "fastquora") {
-    return (
-      <Img
-        src={shot.wide ?? shot.src}
-        alt={item.shots[0] ?? p.name}
-        eager={eager}
-        vt={`proj-${p.slug}`}
-      />
-    );
-  }
-  return p.diagram ? (
-    <div className="dia__wrap" style={{ viewTransitionName: `proj-${p.slug}` }}>
-      <Diagram data={p.diagram} label={item.diagram} />
-    </div>
-  ) : null;
+  return <Art main={art(p.slug, "card")} sizes="(max-width: 620px) 92vw, (max-width: 1020px) 46vw, 370px" alt="" eager={eager} vt={`proj-${p.slug}`} />;
 }
 
-export function FeaturedProject({ p }: { p: Project }) {
+/** `filter` names the index filter this card belongs to, so it hides and counts with the grid. */
+export function FeaturedProject({ p, filter }: { p: Project; filter?: string }) {
   const { c, to } = usePage();
   const item = c.projects.items[p.slug as keyof typeof c.projects.items];
   return (
-    <article className="card feat card--hover" data-reveal>
+    <article className="card feat card--hover" data-reveal {...(filter ? { "data-filter-item": filter, "data-kind": p.kind } : {})}>
       <a className="feat__img" href={to({ kind: "project", slug: p.slug })} tabIndex={-1} aria-hidden="true">
-        <Img src="/media/orchestrator-1440.webp" srcSet="/media/orchestrator-800.webp 800w, /media/orchestrator-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 700px" alt="" vt={`proj-${p.slug}`} />
+        <Art main={art(p.slug, "wide")} sizes="(max-width: 860px) 100vw, 700px" alt="" vt={`proj-${p.slug}`} />
       </a>
       <div className="feat__body">
         <div className="row">

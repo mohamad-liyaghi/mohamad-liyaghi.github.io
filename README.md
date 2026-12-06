@@ -70,10 +70,15 @@ is never sent to the visitor.
 - `src/data/articles.json` is the Medium archive. The build never fetches, so
   a build of a given commit always produces the same pages.
   `npm run sync:medium` (`scripts/sync-medium.ts`) merges the feed into it:
-  posts are matched by id, nothing is removed, and covers for the three newest
-  posts go to `public/covers/`. Older covers are kept in `public/media/covers/`.
-  Covers are recoloured from spruce and lime to the site's cobalt with an SVG
-  colour matrix (`src/components/Icon.tsx`), so new ones match too.
+  posts are matched by id, nothing is removed, and every post's real cover is
+  saved to `public/covers/<id>-{400,800,1600}.webp`, shown exactly as
+  published. A post with no cover gets a type-only cover drawn in CSS.
+- `public/img/` is the project and tool art: illustrations drawn with Nano
+  Banana Pro on fal.ai from one shared style prompt (`scripts/art/prompts.json`),
+  then cropped to each slot's exact shape at 1x and 2x. To redraw:
+  `FAL_KEY=… node scripts/art/generate.mjs <masters-dir> [slug…]`, then
+  `npm i --no-save sharp && node scripts/art/cut.mjs <masters-dir>`. The
+  masters stay out of the repo. Sizes and alt text are in `src/data/art.ts`.
 - `src/data/github.json` is the contribution calendar and repo stats behind
   the activity wall and the numbers. `npm run sync:github` refreshes it.
 - `src/data/profile.ts` and `src/data/projects.ts` are the language-neutral

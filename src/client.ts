@@ -339,7 +339,8 @@ $("[data-filter]").forEach((group) => {
     b.addEventListener("click", () => {
       const f = b.dataset.f;
       buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      Array.from(list.querySelectorAll<HTMLElement>("[data-kind]")).forEach((item) => {
+      const items = [...$(`[data-filter-item="${group.dataset.filter}"]`), ...$("[data-kind]", list)];
+      items.forEach((item) => {
         const show = f === "all" || item.dataset.kind === f;
         item.hidden = !show;
         if (show && !RM) {
