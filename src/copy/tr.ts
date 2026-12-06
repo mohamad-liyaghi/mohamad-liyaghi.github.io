@@ -50,21 +50,21 @@ export const tr: Copy = {
   hero: {
     pill: { before: "Yapay zekâ yazılım mühendisi ·", org: "Zebracat" },
     title1: "Backend ve yapay zekâ mühendisi.",
-    title2: "Hâlâ",
-    title2em: "her hafta",
-    title2end: " üretiyorum.",
+    title2: "Her hafta",
+    title2em: "yeni bir şey",
+    title2end: " yayında.",
     sub: {
       before: "Ben ",
       after:
-        ". Yapay zekâ ile video üreten bir ürün olan Zebracat’in backend’i ve yapay zekâ özellikleri üzerinde çalışıyorum, açık kaynak geliştirici araçlarının bakımını yapıyorum ve neredeyse her hafta, mühendislerin bırakması gereken bir alışkanlık üzerine bir makale yayınlıyorum.",
+        ". Yapay zekâ ile video üreten Zebracat’te backend ve yapay zekâ özellikleri üzerinde çalışıyorum; açık kaynak geliştirici araçlarının bakımı da bende. Neredeyse her hafta, mühendislerin bırakması gereken bir alışkanlık hakkında bir makale yayımlıyorum.",
     },
     ctaWork: "Deneyime göz at",
     ctaArticles: "Makaleleri oku",
-    note: (years: string) => `${years} yıldır Python ve Go`,
+    note: (years: string) => `${years} yıldır Python, biraz da Go`,
     resumePdf: "Özgeçmiş (PDF)",
     show: {
-      label: "Nereden başlamalı: ne yaptığım ve önce bakılacak işler",
-      featured: "Öne çıkan açık kaynak",
+      label: "Buradan başlayın: ne yapıyorum ve önce hangi işlere bakmalı",
+      featured: "Öne çıkan açık kaynak proje",
       doH: "Ne yapıyorum",
       do: {
         backend: { t: "Backend API’leri", d: "Python ve Go ile, Django ve FastAPI üzerinde servisler ve API’ler." },
@@ -76,14 +76,14 @@ export const tr: Copy = {
       contrib: (n: string) => `son bir yılda ${n} katkı`,
       latest: "Son makale",
       articles: (n: string) => `${n} makale yayımlandı`,
-      oss: "İşte açık kaynak",
-      ossH: "Zebracat’in herkese açık geliştirici araçları, kodlama ajanları için yapıldı",
+      oss: "Zebracat’te açık kaynak",
+      ossH: "Zebracat’in herkese açık geliştirici araçları: kodlama ajanları için yapıldı",
       prs: (opened: string, merged: string) => `${opened} pull request, ${merged} tanesi merge edildi`,
     },
   },
 
   stats: {
-    years: "yıldır yazılım geliştiriyor",
+    years: "yıllık yazılım deneyimi",
     stars: "GitHub yıldızı",
     repos: "açık depo",
     articles: "yayımlanmış makale",
@@ -93,18 +93,18 @@ export const tr: Copy = {
   work: {
     eyebrow: "Deneyim",
     h2: { a: "Beş yıl,", b: "iki dönem." },
-    lede: "Şimdi bir ürün şirketinde, öncesinde üç yıl müşteri projelerinde. İkisi de bana bir özelliği veri modelinden canlıya alınmasına kadar sahiplenmeyi öğretti.",
+    lede: "Önce üç yıl müşteri projeleri, şimdi bir ürün şirketi. İkisi de bana bir özelliği veri modelinden canlıya çıkışa kadar sahiplenmeyi öğretti.",
     roles: {
       zebracat: {
-        role: "Yazılım Mühendisi, Yapay Zekâ",
+        role: "Yazılım Mühendisi (Yapay Zekâ)",
         org: "Zebracat · Yapay zekâ ile video üretimi",
-        body: "Zebracat, yapay zekâ ile video üreten bir yazılım geliştiriyor. Ürünün backend’i ve yapay zekâ özellikleri üzerinde, bir özellik iki tarafı da gerektirdiğinde web uygulaması üzerinde çalışıyorum. Açık kaynak geliştirici araçlarını da ben yazdım ve bakımını yapıyorum.",
+        body: "Zebracat, yapay zekâ ile video üreten bir yazılım geliştiriyor. Ürünün backend’i ve yapay zekâ özellikleri üzerinde çalışıyorum; bir özellik iki tarafı da gerektirdiğinde web uygulamasına da giriyorum. Açık kaynak geliştirici araçlarını ben yazdım, bakımını da ben yapıyorum.",
         chips: ["Backend servisleri ve API’ler", "Yapay zekâ özellikleri", "Web uygulaması"],
       },
       freelance: {
         role: "Full-stack geliştirici",
-        org: "Serbest · SaaS ve tüketici web ürünleri",
-        body: "SaaS ve tüketici web ürünleri için müşteri projeleri; çoğunlukla React arkasında Django ya da FastAPI. Genellikle bir ürünü ilk commit’ten canlıya kadar götürdüm, kimlik doğrulama ve veri depolamayı üstlendim, sonra da bakımı için kaldım.",
+        org: "Serbest · SaaS ve web ürünleri",
+        body: "Müşteriler için SaaS ve web ürünleri geliştirdim; çoğunlukla React’in arkasında Django ya da FastAPI vardı. Bir ürünü genellikle ilk commit’ten canlıya kadar ben götürdüm, sonra bakımını da sürdürdüm. Kimlik doğrulama ve veri katmanı bendeydi.",
         chips: [],
       },
     },
@@ -120,33 +120,33 @@ export const tr: Copy = {
     page: {
       eyebrow: "Deneyim ve hakkımda",
       h1: { a: "Backend ve yapay zekâ mühendisi,", b: "beş yıllık deneyim." },
-      lede: "Python ve Go ile backend’ler yazıyor, yapay zekâ özelliklerini gerçek ürünlere bağlıyor ve çevresindeki açık kaynak araçları iyi durumda tutuyorum. Bu sayfa özgeçmişimin uzun hâli.",
+      lede: "Python ve Go ile backend yazıyor, yapay zekâ özelliklerini insanların kullandığı ürünlere ekliyorum. Çevrelerindeki açık kaynak araçların bakımını da ben yapıyorum. Bu sayfa özgeçmişimin uzun hâli.",
       timelineH: "Deneyim",
-      toolsH: { a: "İşte açık kaynak.", b: "Bakımını yaptığım dört açık araç." },
+      toolsH: { a: "Zebracat’te açık kaynak.", b: "Bakımını yaptığım dört açık araç." },
       toolsLede: "Zebracat’in geliştirici araçları GitHub’da herkese açık. Onları ben yazdım; her değişikliği inceleyip yayına alıyorum.",
-      stackH: { a: "Teknolojiler.", b: "İş ciddileşince başvurduklarım." },
-      aboutH: { a: "Hakkımda.", b: "Django ile başladım, zor kısımlar için kaldım." },
+      stackH: { a: "Teknolojiler.", b: "Canlıya iş çıkardığım araçlar." },
+      aboutH: { a: "Hakkımda.", b: "Django ile başladım; zor problemler beni bırakmadı." },
     },
   },
 
   oss: {
-    eyebrow: "İşte açık kaynak",
-    h2: { a: "Kodlama ajanları için yapıldı,", b: "onlarla birlikte yapıldı." },
-    lede: "Zebracat’in herkese açık geliştirici araçlarını ben yazdım ve bakımını yapıyorum; ilk kullanıcıları ajanlar: her CLI komutu JSON ile yanıt verebiliyor, iki SDK da API spesifikasyonundan üretiliyor ve skill’ler dört kodlama ajanına takılıyor.",
+    eyebrow: "Zebracat’te açık kaynak",
+    h2: { a: "Kodlama ajanları için yapıldı,", b: "hem de onlarla birlikte." },
+    lede: "Zebracat’in herkese açık geliştirici araçlarını ben yazdım, bakımını da ben yapıyorum. İlk kullanıcıları ajanlar: her CLI komutu JSON ile yanıt verebiliyor, iki SDK da API şemasından üretiliyor, skill’ler de dört kodlama ajanında çalışıyor.",
     proof: {
       releases: (_n: string) => "Haziran 2026’dan beri CLI sürümü",
       prs: (_n: string, merged: string) => `dört depoya pull request, ${merged} tanesi merge edildi`,
       agents: (_n: string) => "skill’lerin çalıştığı kodlama ajanı",
-      ops: (_n: string) => "üretilen her SDK’daki API işlemi",
+      ops: (_n: string) => "her SDK’daki API işlemi",
     },
     tools: {
       cli: {
         summary: "Terminalden, CI’dan ya da bir kodlama ajanının içinden video oluşturun, düzenleyin, çevirin ve yayımlayın. Her komut JSON ile yanıt verebilir.",
-        facts: ["Her komutta --json ve sabit çıkış kodları", "Script’ler ve ajanlar hiçbir zaman bir soruya takılmaz", "curl ya da npm ile kurulur ve her indirmeyi sürümün checksum’larıyla doğrular"],
+        facts: ["Her komutta --json ve sabit çıkış kodları", "Script’ler ve ajanlar hiçbir zaman bir soruda takılıp kalmaz", "curl ya da npm ile kurulur ve her indirmeyi sürümün checksum’larıyla doğrular"],
       },
       python: {
         summary: "API’nin OpenAPI şemasından üretilen ve PyPI’da yayımlanan resmî Python SDK’sı.",
-        facts: ["OpenAPI spesifikasyonundan, işlem işlem üretildi", "PyPI’da zebracat adıyla"],
+        facts: ["OpenAPI şemasından üretilir, işlem işlem", "PyPI’da zebracat adıyla"],
       },
       node: {
         summary: "Aynı şemadan üretilen ve npm’de yayımlanan resmî TypeScript ve Node SDK’sı.",
@@ -158,17 +158,17 @@ export const tr: Copy = {
       },
     },
     how: {
-      h: "Her gün kodlama ajanlarıyla geliştiriyorum.",
-      p: "Kodu ajanlar yazıyor. Spesifikasyonu, kontrolleri ve incelemeyi ben yazıyorum ve neyin yayına gireceğine ben karar veriyorum. Bunun nasıl işlediğini de yazıyorum; yani alışkanlıklar da herkese açık.",
-      upstream: "Upstream: MCP sunucusu, ajanların baktığı yerlerde",
+      h: "Her gün kodlama ajanlarıyla çalışıyorum.",
+      p: "Kodu ajanlar yazıyor. Spesifikasyonu ve kontrolleri ben yazıyorum, çıkan kodu ben inceliyorum, neyin yayına gireceğine de ben karar veriyorum. Bu çalışma biçimini makalelerimde de anlatıyorum.",
+      upstream: "Upstream: MCP sunucusunu ajanların baktığı listelere ekleyen pull request’ler",
       read: "Nasıl çalıştığımı anlatan iki makale",
     },
   },
 
   projects: {
     eyebrow: "Projeler",
-    h2: { a: "Nasıl çalıştıklarını anlamak için", b: "yaptığım şeyler." },
-    lede: "Arama, arka plan işleri ve izleme içeren backend’ler ve elle çalınan bir enstrüman. Hepsi açık kaynak.",
+    h2: { a: "Nasıl çalıştığını anlamak için", b: "kendim yaptım." },
+    lede: "Arama, arka plan işleri ve izleme içeren backend’ler, bir de elle çalınan bir enstrüman. Hepsi açık kaynak.",
     play: "Tarayıcıda çal",
     details: "Nasıl çalışıyor",
     all: "Tüm projeler",
@@ -205,7 +205,7 @@ export const tr: Copy = {
       foodanywhere: {
         tagline: "İzleme ve panolarla bir yemek siparişi backend’i",
         summary:
-          "Bir yemek siparişi backend’i. PostGIS müşteriye yakın restoranları bulur, Celery yavaş işleri yürütür; depoda Kubernetes için Jaeger izleri ve Grafana panoları hazır gelir.",
+          "Bir yemek siparişi backend’i. PostGIS müşteriye yakın restoranları bulur, Celery yavaş işleri yürütür. Depoda Kubernetes için Jaeger izleri ve Grafana panoları da var.",
         body: [
           "Satıcılar restoran kaydeder ve menülerini yönetir; müşteriler yakınlarındaki restoranları bulur, sepeti doldurur ve sipariş verir. Uygulama kullanıcılar, aktif oturumlar, konumlar, restoranlar, ürünler, sepetler, siparişler ve işlemler olarak bölünmüştür.",
           "Docker ve Kubernetes üzerinde çalışır. Node Exporter, Promtail ve Loki Grafana’yı besler, OpenTelemetry izleri Jaeger’a gider; böylece bir isteğin neden yavaş olduğunu görebilirsiniz.",
@@ -232,7 +232,7 @@ export const tr: Copy = {
       "fast-commerce": {
         tagline: "FastAPI ile bir pazaryeri API’si",
         summary:
-          "Satıcıların ürün listelediği, müşterilerin sipariş verip ödeme yaptığı bir pazaryeri API’si. Veri için SQLAlchemy ve Alembic, arka plan işleri için Celery ve Redis.",
+          "Satıcıların ürün listelediği, müşterilerin sipariş verip ödeme yaptığı bir pazaryeri API’si. Veriyi SQLAlchemy ve Alembic, arka plan işlerini Celery ve Redis yürütür.",
         body: [
           "Kullanıcılar kayıt olur ve satıcı olmak için başvurabilir. Onaylanan satıcılar ürün ekler, müşteriler sipariş verip öder. Her bölüm (kimlik doğrulama, kullanıcılar, satıcılar, ürünler, siparişler, ödemeler) ayrı bir modüldür.",
           "Backend, PostgreSQL üzerinde SQLAlchemy ve Alembic ile FastAPI kullanır; arka plan işleri için Celery ve Redis vardır, Docker ya da Kubernetes ile çalışır. Aynı depoda bir React önyüzü de bulunur.",
@@ -254,7 +254,7 @@ export const tr: Copy = {
       academymaster: {
         tagline: "Django REST ile bir eğitim kurumu yönetim API’si",
         summary:
-          "Bir eğitim kurumu yönetim API’si: kurslar, eğitmenler, kayıtlar ve öğrenci etkinliği, role göre erişim seviyeleriyle. Arama için Elasticsearch, zamanlanmış işler için Celery.",
+          "Bir eğitim kurumunu yönetmek için API. Kursları, eğitmenleri, kayıtları ve öğrenci etkinliğini yönetir; her rolün kendi erişim seviyesi vardır. Aramayı Elasticsearch, zamanlanmış işleri Celery yapar.",
         body: [
           "AcademyMaster bir eğitim kurumunun kurslarını, eğitmenlerini, kayıtlarını ve öğrenci etkinliğini yönetir; yöneticiler, eğitmenler ve öğrenciler için farklı erişim seviyeleri vardır.",
           "PostgreSQL üzerinde Django ve Django REST Framework ile yazıldı; zamanlanmış işler için Redis, Celery ve Celery beat, arama için Elasticsearch kullanır, hepsi Docker içinde.",
@@ -276,7 +276,7 @@ export const tr: Copy = {
       "tsuna-streaming": {
         tagline: "Video ve müzik için bir yayın backend’i",
         summary:
-          "Video ve müzik için bir yayın backend’i: yöneticili ve yetkili kanallar, premium hesaplar, önbellekte tutulup veritabanıyla eşitlenen izlenme ve oy sayaçları.",
+          "Video ve müzik için bir yayın backend’i. Kanal sahipleri kendi yetkileri olan yöneticiler ekler, premium hesapların limitleri daha yüksektir. İzlenme ve oy sayıları önce önbellekte tutulur, sonra veritabanıyla eşitlenir.",
         body: [
           "Kullanıcılar kanal açar, video ve müzik yükler, kanalları takip eder, oy verir ve yorum yapar. Kanal sahipleri belirli yetkilerle yönetici ekleyebilir; premium hesaplar daha fazla kanal ve daha büyük yükleme hakkı alır.",
           "İzlenmeler ve oylar önce Redis’te sayılır, Celery bunları düzenli aralıklarla PostgreSQL’e eşitler; böylece çok izlenen içerik veritabanını yormaz.",
@@ -386,7 +386,7 @@ export const tr: Copy = {
     page: {
       eyebrow: "Makaleler",
       h1: { a: "Yapay zekâ mühendisliği üzerine makaleler", b: "ve bırakılması gereken alışkanlıklar." },
-      lede: "Medium’da İngilizce yazıyorum, neredeyse her hafta. Her başlık “Stop” ile başlar: her makale mühendislerin alışkanlıkla yaptığı bir şeyi ele alır ve yerine ne yapılacağını gösterir.",
+      lede: "Neredeyse her hafta Medium’da, İngilizce yazıyorum. Her başlık “Stop” ile başlıyor, çünkü her makale mühendislerin alışkanlıkla yaptığı bir şeyi ve onun yerine benim ne yaptığımı anlatıyor.",
       filterLabel: "Göster",
       filters: { all: "Tümü", series: "AI Engineering serisi", earlier: "Önceki" },
       chaptersH: "Seri, bölüm bölüm",
@@ -409,45 +409,45 @@ export const tr: Copy = {
     },
     summaries: {
       "2341b33a56fd":
-        "10.000 çözülmüş destek kaydıyla eğitilmiş bir iade asistanı, hiç gönderilmeyecek parayı hâlâ vaat ediyor. Verinizde eksik olan durumları bulmanın, daha fazla etiketten önce anlaşmazlıkları toplamanın ve ihtiyaç duyduğunuz çeşitliliği üretmenin yolu.",
+        "10.000 çözülmüş destek kaydıyla eğitilmiş bir iade asistanı, hiç gönderilmeyecek parayı hâlâ vaat ediyor. Makale kapsama üzerine: verinizde eksik olan durumları bulmak, yeni etiket eklemeden önce anlaşmazlıkları toplamak ve eksik kalan çeşitliliği üretmek.",
       "6e3a1eddb2f0":
-        "Fine-tuning’den önce başarısız olan isteği okuyun. Modelin gerçekte ne öğrenmesi gerektiği, GPU’nuza sığan bir modelin neden yine de belleği tükettiği, LoRA’nın neyi eğittiği ve ilk yapılması gereken deney.",
+        "Fine-tuning’den önce başarısız olan isteği okuyun. Makale modelin neyi öğrenmesi gerektiğini belirliyor, GPU’nuza sığan bir modelin neden yine de belleği tükettiğini ve LoRA’nın neyi eğittiğini açıklıyor, sonra ilk yapılacak deneyi seçiyor.",
       "0882a234d209":
-        "Bir LLM’i belgelerinize bağlamak işin başlangıcı, sistemin kendisi değil. İndeksleme ve sorgulama, anahtar kelime ve anlamsal arama, chunking, reranking ve sorgu yeniden yazımı üzerine uzun bir rehber; araçların, planlamanın ve belleğin RAG’i nasıl bir ajana dönüştürdüğü.",
+        "Bir LLM’i belgelerinize bağlamak yalnızca başlangıç. Bu uzun rehber indeksleme ve sorgulamayı, anahtar kelime ve anlamsal aramayı, chunking’i, reranking’i ve sorgu yeniden yazımını ele alıyor. Araçların, planlamanın ve belleğin RAG’i nasıl bir ajana dönüştürdüğünü de gösteriyor.",
       "777c617782c9":
-        "İyi prompt’lar sihirli kelimelerden çıkmaz. Bağlam içi öğrenme, sistem prompt’ları ve bağlam uzunluğu gerçekte nasıl davranır, açık talimatlar neden zekice hilelerden iyidir ve prompt’lar canlı ortamda nasıl sürümlenir, test edilir ve korunur.",
+        "İyi prompt’lar sihirli kelimelerden çıkmaz. Bağlam içi öğrenmenin, sistem prompt’larının ve bağlam uzunluğunun nasıl davrandığını, açık bir talimatın neden zekice bir hileden iyi olduğunu anlatıyorum. Makale canlı ortamı da kapsıyor: prompt’ları sürümlemek, test etmek ve korumak.",
       "136ffd1dffec":
-        "Sıralamada birinci olan model ürününüz için yine de yanlış olabilir. Doğruluk, güvenlik, talimatlara uyum, maliyet ve gecikmeyi ölçen bir değerlendirme hunisi kurmak; API, açık ağırlıklı model ya da kendi sunucunuz arasında ne zaman seçim yapacağınız.",
+        "Sıralamada birinci olan model, ürününüz için yine de yanlış seçim olabilir. Makale doğruluğu, güvenliği, talimatlara uyumu, maliyeti ve gecikmeyi ölçen bir değerlendirme hunisi kuruyor; API’nin, açık ağırlıklı modelin ya da kendi sunucunuzun ne zaman uygun olduğunu da anlatıyor.",
       "29408c043349":
-        "Perplexity, pass@k, benzerlik skorları, yapay zekâ hakemleri ve ikili sıralamalar her biri farklı bir şeyi ölçer. Her birinin size ne söylediği, nerede yanılttığı ve en cilalı cevabın neden her zaman doğru cevap olmadığı.",
-      "d23b7bad6bf6":
-        "Aynı prompt, farklı cevap. Eğitim verisi, model boyutu, eğitim sonrası aşama ve örnekleme bir LLM’in ne yazacağını neden belirler; temperature, top-k ve top-p gerçekte neyi değiştirir.",
+        "Perplexity, pass@k, benzerlik skorları, yapay zekâ hakemleri ve ikili sıralamalar ayrı ayrı şeyler ölçer. Her birinin size ne söylediğini ve nerede yanılttığını anlatıyorum. En cilalı cevap her zaman doğru cevap değildir.",
+      d23b7bad6bf6:
+        "Aynı prompt, farklı cevap. Bir LLM’in ne yazacağını eğitim verisi, model boyutu, eğitim sonrası aşama ve örnekleme belirler. Makale bunları tek tek açıklıyor; temperature, top-k ve top-p’nin neyi değiştirdiğini de.",
       "21b200d65fec":
-        "On soruya cevap veren bir demo ürün değildir. Temel modeller, değerlendirme, prompt’lar, RAG, fine-tuning ve altyapı nasıl bir araya gelir ve neden son %10 işin büyük kısmıdır.",
+        "On soruya cevap veren bir demo ürün değildir. Makale temel modellerin, değerlendirmenin, prompt’ların, RAG’in, fine-tuning’in ve altyapının nasıl bir araya geldiğini ve son %10’un neden işin büyük kısmı olduğunu gösteriyor.",
       fe52fd14ed22:
-        "Workers artık bir sunucunun önündeki basit script’ler değil. Binding’ler ve service binding’ler Cloudflare’i nasıl bir uygulama platformuna dönüştürür, edge’de çalıştırmak ne zaman işleri yavaşlatır ve canlıya çıkmadan önce bir kontrol listesi.",
+        "Workers eskiden bir sunucunun önünde duran script’lerdi. Binding’ler ve service binding’lerle Cloudflare artık üzerine bütün bir uygulama kurabileceğiniz bir platform. Makale edge’de çalıştırmanın ne zaman işleri yavaşlattığını da anlatıyor ve canlıya çıkmadan önce bakılacak bir kontrol listesi veriyor.",
       f95653b9c3ff:
-        "Gelir, mühendislerin de okuyabileceği bir sistemdir. Daha fazla özellik neden daha fazla para demek değildir, aktivasyon ve hatalar rakamlarda nasıl görünür ve göz önünde tutulması gereken dört metrik.",
+        "Mühendisler geliri de başka herhangi bir sistem gibi okuyabilir. Daha fazla özellik daha fazla para demek değildir. Makale aktivasyonun ve hataların rakamlarda nerede göründüğünü gösteriyor ve göz önünde tutulacak dört metrik seçiyor.",
       "9fb50db04d74":
         "Kodun çoğunu kodlama ajanları yazdığında mühendisin işi incelemeye, yön vermeye ve karar vermeye kayar. Kendi ekibinizin en yavaş adımı olmamak üzerine kısa bir yazı.",
       "4f65530837b7":
-        "Kodlama ajanlarıyla seyirci gibi değil, mühendis gibi çalışmak için on beş alışkanlık: bağlam vermek, sınır koymak, çıktıyı kontrol etmek ve kod tabanını sahiplenmeye devam etmek.",
+        "Kodlama ajanlarıyla seyirci gibi değil, mühendis gibi çalışmak için on beş alışkanlık. Bağlam vermeyi, sınır koymayı, çıktıyı kontrol etmeyi ve kod tabanını elinizde tutmayı kapsıyor.",
       "3891150cbc97":
-        "Açık modeller varsayılan olarak bir alt basamak değildir. Model yönlendirme nasıl çalışır, daha küçük bir açık model ne zaman doğru seçimdir ve her istek ona uyan modele nasıl gönderilir.",
+        "Açık model, varsayılan olarak bir alt basamak değildir. Makale model yönlendirmenin nasıl çalıştığını ve daha küçük bir açık modelin ne zaman doğru seçim olduğunu anlatıyor; böylece her istek kendisine uyan modele gider.",
       c7a5240723cb:
-        "Embedding’ler metni bir vektör uzayına yerleştirir; onu anlamaz. Benzerlik gerçekte neyi ölçer, neden öngörülebilir biçimlerde yanılır ve vektör aramasını körü körüne güvenmeden nasıl kullanırsınız.",
+        "Embedding’ler metni bir vektör uzayına yerleştirir ama onu anlamaz. Makale benzerliğin neyi ölçtüğünü ve neden öngörülebilir biçimlerde yanıldığını açıklıyor; böylece vektör aramasını körü körüne güvenmeden kullanabilirsiniz.",
     },
   },
 
   stack: {
     eyebrow: "Teknolojiler",
-    h2: { a: "İş ciddileşince", b: "başvurduklarım." },
+    h2: { a: "Canlıya iş çıkardığım", b: "teknolojiler." },
     groups: { languages: "Diller", backend: "Backend", ai: "Yapay zekâ", data: "Veri", infra: "Altyapı", frontend: "Önyüz" },
   },
 
   about: {
     eyebrow: "Hakkımda",
-    h2: { a: "Django ile başladım.", b: "Zor kısımlar için kaldım." },
+    h2: { a: "Django ile başladım.", b: "Zor problemler beni bırakmadı." },
     bio: {
       a: "Django ile başladım, üç yıl serbest çalıştım ve 2024’te Zebracat’e katıldım. ",
       b: "Beş yıldır Python yazıyorum; çoğunlukla arka plan işleri, arama ve bir şeyin neden bozulduğunu bulmaya yetecek kadar izleme içeren Django ve FastAPI servisleri. Biraz da Go.",
@@ -456,8 +456,8 @@ export const tr: Copy = {
     now: "Chip Huyen’in AI Engineering kitabını haftada bir bölüm okuyor ve her bölüm için bir makale yazıyorum.",
     facts: [
       { b: "Bilgisayar Bilimleri lisansı", s: "Eğitim" },
-      { b: "Farsça, İngilizce", s: "Konuştuğu diller" },
-      { b: "Python, Go, TypeScript", s: "Yazdığı diller" },
+      { b: "Farsça, İngilizce", s: "Konuştuğum diller" },
+      { b: "Python, Go, TypeScript", s: "Yazdığım diller" },
     ],
     portraitAlt: "Mohamad Liyaghi’nin portresi",
     caption: "Yazılım mühendisi · Backend ve yapay zekâ",
@@ -500,7 +500,7 @@ export const tr: Copy = {
     work: {
       title: "Deneyim ve özgeçmiş · Mohamad Liyaghi, backend geliştirici",
       description:
-        "Python ve Go ile beş yıllık backend deneyimi: Zebracat’te yapay zekâ özellikleri, açık kaynak CLI ve SDK’lar, üç yıl Django ve FastAPI müşteri projeleri.",
+        "Çoğu Python ile beş yıllık backend deneyimi: Zebracat’te yapay zekâ özellikleri, açık kaynak CLI ve SDK’lar, üç yıl Django ve FastAPI müşteri projeleri.",
     },
     projects: {
       title: "Açık kaynak Django ve FastAPI projeleri · Mohamad Liyaghi",
@@ -521,7 +521,7 @@ export const tr: Copy = {
     articleSuffix: " · Mohamad Liyaghi",
     articleDescription: (summary: string) => summary,
     ogImageAlt: "Backend ve yapay zekâ mühendisi Mohamad Liyaghi: başlık ve yanında çalışmalarından üç pencere.",
-    jobTitle: "Yazılım Mühendisi, Yapay Zekâ",
+    jobTitle: "Yazılım Mühendisi (Yapay Zekâ)",
     personDescription: "Python ve Go ile çalışan backend ve yapay zekâ mühendisi. Zebracat’te Yazılım Mühendisi (Yapay Zekâ).",
   },
 };

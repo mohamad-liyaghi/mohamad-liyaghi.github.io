@@ -51,17 +51,17 @@ export const es: Copy = {
   hero: {
     pill: { before: "Ingeniero de software de IA en", org: "Zebracat" },
     title1: "Ingeniero backend y de IA.",
-    title2: "Sigo lanzando algo",
-    title2em: "cada semana",
+    title2: "Cada semana,",
+    title2em: "algo nuevo",
     title2end: ".",
     sub: {
       before: "Soy ",
       after:
-        ". Trabajo en el backend y las funciones de IA de Zebracat, un producto de vídeo con IA, mantengo sus herramientas de código abierto para desarrolladores y publico casi cada semana un artículo sobre un hábito que los ingenieros deberían dejar.",
+        ". En Zebracat, un producto de vídeo con IA, trabajo en el backend y en las funciones de IA, y mantengo sus herramientas de código abierto para desarrolladores. Casi todas las semanas publico además un artículo sobre un hábito que los ingenieros deberían dejar.",
     },
     ctaWork: "Ver la trayectoria",
     ctaArticles: "Leer los artículos",
-    note: (years: string) => `${years} años de Python y Go`,
+    note: (years: string) => `${years} años de Python, algo de Go`,
     resumePdf: "CV (PDF)",
     show: {
       label: "Por dónde empezar: qué hago y qué trabajo ver primero",
@@ -70,14 +70,14 @@ export const es: Copy = {
       do: {
         backend: { t: "APIs de backend", d: "Servicios y APIs en Python y Go, con Django y FastAPI." },
         ai: { t: "Funciones de IA", d: "Funciones con LLM que aguantan en producción: recuperación (RAG), llamadas a herramientas, salida estructurada y evaluación." },
-        data: { t: "Búsqueda, tareas y datos", d: "PostgreSQL, Redis y Elasticsearch, con Celery para el trabajo lento." },
+        data: { t: "Búsqueda, tareas y datos", d: "PostgreSQL, Redis y Elasticsearch, y Celery para las tareas lentas." },
         ship: { t: "Ponerlo en producción", d: "Docker, Kubernetes y CI, con trazas y paneles para verlo funcionar." },
       },
       stars: (stars: string, repos: string) => `${pl(stars, "# estrella", "# estrellas")} en ${pl(repos, "# repositorio", "# repositorios")}`,
       contrib: (n: string) => `${pl(n, "# contribución", "# contribuciones")} en el último año`,
       latest: "Último artículo",
       articles: (n: string) => pl(n, "# artículo publicado", "# artículos publicados"),
-      oss: "Código abierto en el trabajo",
+      oss: "Código abierto en Zebracat",
       ossH: "Las herramientas públicas de Zebracat para desarrolladores, hechas para agentes de código",
       prs: (opened: string, merged: string) => `${pl(opened, "# pull request", "# pull requests")}, ${merged} fusionadas`,
     },
@@ -94,7 +94,7 @@ export const es: Copy = {
   work: {
     eyebrow: "Trayectoria",
     h2: { a: "Cinco años,", b: "dos etapas." },
-    lede: "Ahora una empresa de producto; antes, tres años de proyectos para clientes. Las dos me enseñaron a hacerme cargo de una función desde el modelo de datos hasta el despliegue.",
+    lede: "Tres años de proyectos para clientes y después una empresa de producto. Las dos etapas me enseñaron a hacerme cargo de una función desde el modelo de datos hasta el despliegue.",
     roles: {
       zebracat: {
         role: "Ingeniero de software de IA",
@@ -104,8 +104,8 @@ export const es: Copy = {
       },
       freelance: {
         role: "Desarrollador full stack",
-        org: "Freelance · productos SaaS y web de consumo",
-        body: "Proyectos para clientes en productos SaaS y web de consumo, sobre todo Django o FastAPI detrás de React. Solía llevar un producto del primer commit a producción, me encargaba de la autenticación y el almacenamiento de datos, y después me quedaba a mantenerlo.",
+        org: "Freelance · productos SaaS y web",
+        body: "Desarrollé productos SaaS y web para clientes, sobre todo con Django o FastAPI detrás de React. Solía llevar un producto del primer commit a producción y después me quedaba a mantenerlo. La autenticación y el almacenamiento de datos corrían de mi cuenta.",
         chips: [],
       },
     },
@@ -121,19 +121,19 @@ export const es: Copy = {
     page: {
       eyebrow: "Trayectoria y perfil",
       h1: { a: "Ingeniero backend y de IA,", b: "con cinco años de experiencia." },
-      lede: "Construyo backends en Python y Go, integro funciones de IA en productos reales y mantengo en buen estado las herramientas de código abierto que los rodean. Esta página es la versión larga de mi CV.",
+      lede: "Escribo backends en Python y Go y llevo funciones de IA a productos que la gente usa. También mantengo las herramientas de código abierto que los rodean. Esta página es la versión larga de mi CV.",
       timelineH: "Experiencia",
-      toolsH: { a: "Código abierto en el trabajo.", b: "Cuatro herramientas públicas que mantengo." },
+      toolsH: { a: "Código abierto en Zebracat.", b: "Cuatro herramientas públicas que mantengo." },
       toolsLede: "Las herramientas para desarrolladores de Zebracat son públicas en GitHub. Las escribí yo y reviso y publico cada cambio.",
       stackH: { a: "Stack.", b: "Lo que uso cuando el trabajo va en serio." },
-      aboutH: { a: "Sobre mí.", b: "Empecé con Django y me quedé por las partes difíciles." },
+      aboutH: { a: "Sobre mí.", b: "Empecé con Django y me quedé por los problemas difíciles." },
     },
   },
 
   oss: {
-    eyebrow: "Código abierto en el trabajo",
-    h2: { a: "Hechas para agentes de código,", b: "y construidas con ellos." },
-    lede: "Escribí y mantengo las herramientas públicas de Zebracat para desarrolladores, y sus primeros usuarios son agentes: cada comando de la CLI puede responder en JSON, los dos SDK se generan a partir de la especificación de la API y las skills se conectan a cuatro agentes de código.",
+    eyebrow: "Código abierto en Zebracat",
+    h2: { a: "Hechas para agentes de código,", b: "y hechas con ellos." },
+    lede: "Escribí y mantengo las herramientas públicas de Zebracat para desarrolladores. Sus primeros usuarios son agentes: cada comando de la CLI puede responder en JSON, los dos SDK se generan a partir de la especificación de la API y las skills funcionan en cuatro agentes de código.",
     proof: {
       releases: (n: string) => pl(n, "versión de la CLI desde junio de 2026", "versiones de la CLI desde junio de 2026"),
       prs: (n: string, merged: string) => `${pl(n, "pull request", "pull requests")} a los cuatro repositorios, ${merged} fusionadas`,
@@ -143,7 +143,7 @@ export const es: Copy = {
     tools: {
       cli: {
         summary: "Crea, edita, traduce y publica vídeos desde una terminal, desde CI o desde dentro de un agente de código. Cada comando puede responder en JSON.",
-        facts: ["--json en cada comando, con códigos de salida estables", "Los scripts y los agentes nunca se topan con una pregunta", "Se instala con curl o npm y comprueba cada descarga con las sumas de verificación de la versión"],
+        facts: ["--json en cada comando, con códigos de salida estables", "Los scripts y los agentes nunca se quedan esperando una respuesta", "Se instala con curl o npm y comprueba cada descarga con las sumas de verificación de la versión"],
       },
       python: {
         summary: "El SDK oficial de Python, generado a partir de la especificación OpenAPI de la API y publicado en PyPI.",
@@ -159,9 +159,9 @@ export const es: Copy = {
       },
     },
     how: {
-      h: "Construyo con agentes de código todos los días.",
-      p: "Los agentes escriben el código. Yo escribo la especificación, las comprobaciones y la revisión, y decido qué se publica. También escribo sobre cómo funciona, así que los hábitos también son públicos.",
-      upstream: "Upstream: el servidor MCP, listado donde buscan los agentes",
+      h: "Trabajo con agentes de código todos los días.",
+      p: "Los agentes escriben el código. Yo escribo la especificación y las comprobaciones, reviso lo que entregan y decido qué se publica. También escribo artículos sobre esta forma de trabajar.",
+      upstream: "Upstream: pull requests para listar el servidor MCP donde buscan los agentes",
       read: "Dos artículos sobre cómo trabajo",
     },
   },
@@ -206,7 +206,7 @@ export const es: Copy = {
       foodanywhere: {
         tagline: "Un backend de comida a domicilio con trazas y paneles",
         summary:
-          "Un backend de comida a domicilio. PostGIS encuentra restaurantes cerca del cliente, Celery ejecuta las tareas lentas y el repositorio incluye trazas de Jaeger y paneles de Grafana para Kubernetes.",
+          "Un backend de comida a domicilio. PostGIS encuentra restaurantes cerca del cliente y Celery ejecuta las tareas lentas. El repositorio incluye además trazas de Jaeger y paneles de Grafana para Kubernetes.",
         body: [
           "Los vendedores registran restaurantes y gestionan sus menús; los clientes encuentran restaurantes cercanos, llenan el carrito y hacen el pedido. La aplicación se divide en usuarios, sesiones activas, ubicaciones, restaurantes, productos, carritos, pedidos y transacciones.",
           "Funciona con Docker y Kubernetes. Node Exporter, Promtail y Loki alimentan Grafana, y las trazas de OpenTelemetry van a Jaeger, así puedes ver por qué una petición fue lenta.",
@@ -233,7 +233,7 @@ export const es: Copy = {
       "fast-commerce": {
         tagline: "Una API de marketplace en FastAPI",
         summary:
-          "Una API de marketplace donde los vendedores publican productos y los clientes piden y pagan. SQLAlchemy y Alembic para los datos, Celery y Redis para el trabajo en segundo plano.",
+          "Una API de marketplace donde los vendedores publican productos y los clientes piden y pagan. SQLAlchemy y Alembic se ocupan de los datos; Celery y Redis, del trabajo en segundo plano.",
         body: [
           "Los usuarios se registran y pueden solicitar ser vendedores. Los vendedores aprobados añaden productos, y los clientes hacen pedidos y los pagan. Cada parte (autenticación, usuarios, vendedores, productos, pedidos, pagos) es su propio módulo.",
           "El backend usa FastAPI con SQLAlchemy y Alembic sobre PostgreSQL, Celery y Redis para el trabajo en segundo plano, y se ejecuta con Docker o Kubernetes. En el mismo repositorio hay un frontend en React.",
@@ -255,7 +255,7 @@ export const es: Copy = {
       academymaster: {
         tagline: "Una API de gestión académica en Django REST",
         summary:
-          "Una API de gestión académica: cursos, profesores, matrículas y actividad de los alumnos, con permisos según el rol. Elasticsearch para la búsqueda y Celery para las tareas programadas.",
+          "Una API para gestionar una academia. Lleva los cursos, los profesores, las matrículas y la actividad de los alumnos, y cada rol tiene sus propios permisos. Elasticsearch se encarga de la búsqueda y Celery de las tareas programadas.",
         body: [
           "AcademyMaster gestiona los cursos, profesores, matrículas y la actividad de los alumnos de un centro educativo, con distintos niveles de acceso para administradores, profesores y alumnos.",
           "Está hecho con Django y Django REST Framework sobre PostgreSQL, con Redis, Celery y Celery beat para las tareas programadas y Elasticsearch para la búsqueda, todo en Docker.",
@@ -277,7 +277,7 @@ export const es: Copy = {
       "tsuna-streaming": {
         tagline: "Un backend de streaming de vídeo y música",
         summary:
-          "Un backend de streaming de vídeo y música: canales con administradores y permisos, cuentas premium y contadores de visitas y votos que viven en la caché y se sincronizan con la base de datos.",
+          "Un backend de streaming de vídeo y música. Los dueños de los canales añaden administradores con sus propios permisos, y las cuentas premium tienen límites más altos. Los contadores de visitas y votos se guardan en la caché antes de sincronizarse con la base de datos.",
         body: [
           "Los usuarios crean canales, suben vídeos y música, siguen canales, votan y comentan. Los dueños de un canal pueden añadir administradores con permisos concretos, y las cuentas premium tienen más canales y archivos más grandes.",
           "Las visitas y los votos se cuentan primero en Redis y Celery los sincroniza con PostgreSQL de forma periódica, para que el contenido popular no sature la base de datos.",
@@ -387,7 +387,7 @@ export const es: Copy = {
     page: {
       eyebrow: "Artículos",
       h1: { a: "Artículos sobre ingeniería de IA", b: "y los hábitos que conviene dejar." },
-      lede: "Escribo en inglés en Medium, casi todas las semanas. Todos los títulos empiezan por «Stop»: cada artículo toma algo que los ingenieros hacen por inercia y muestra qué hacer en su lugar.",
+      lede: "Escribo en Medium casi todas las semanas, en inglés. Todos los títulos empiezan por «Stop» porque cada artículo trata de algo que los ingenieros hacen por inercia, y de lo que hago yo en su lugar.",
       filterLabel: "Mostrar",
       filters: { all: "Todos", series: "Serie AI Engineering", earlier: "Anteriores" },
       chaptersH: "La serie, capítulo a capítulo",
@@ -410,33 +410,33 @@ export const es: Copy = {
     },
     summaries: {
       "2341b33a56fd":
-        "Un asistente de reembolsos entrenado con 10.000 tickets resueltos sigue prometiendo dinero que nunca llega. Cómo encontrar los casos que faltan en tus datos, reunir los desacuerdos antes de añadir más etiquetas y generar la variedad que necesitas.",
+        "Un asistente de reembolsos entrenado con 10.000 tickets resueltos sigue prometiendo dinero que nunca llega. El artículo va de cobertura: encontrar los casos que faltan en tus datos, reunir los desacuerdos antes de añadir más etiquetas y generar la variedad que te falta.",
       "6e3a1eddb2f0":
-        "Antes de hacer fine-tuning, lee la petición que falló. Qué debe aprender de verdad el modelo, por qué un modelo que cabe en tu GPU puede quedarse sin memoria, qué entrena LoRA y cuál es el primer experimento que vale la pena.",
+        "Antes de hacer fine-tuning, lee la petición que falló. El artículo aclara qué tiene que aprender el modelo, explica por qué un modelo que cabe en tu GPU puede quedarse sin memoria y qué entrena LoRA, y elige el primer experimento.",
       "0882a234d209":
-        "Conectar un LLM a tus documentos es el principio, no el sistema. Una guía larga sobre indexación y consultas, búsqueda por palabras clave frente a semántica, chunking, reranking y reescritura de consultas, y cómo las herramientas, la planificación y la memoria convierten un RAG en un agente.",
+        "Conectar un LLM a tus documentos es solo el principio. Esta guía larga cubre la indexación y las consultas, la búsqueda por palabras clave y la semántica, el chunking, el reranking y la reescritura de consultas. También muestra cómo las herramientas, la planificación y la memoria convierten un RAG en un agente.",
       "777c617782c9":
-        "Los buenos prompts no salen de palabras mágicas. Cómo se comportan de verdad el aprendizaje en contexto, los prompts de sistema y la longitud del contexto, por qué las instrucciones claras ganan a los trucos ingeniosos y cómo versionar, probar y proteger los prompts en producción.",
+        "Los buenos prompts no salen de palabras mágicas. Repaso cómo se comportan el aprendizaje en contexto, los prompts de sistema y la longitud del contexto, y por qué una instrucción clara gana a un truco ingenioso. El artículo cubre también los prompts en producción: versionarlos, probarlos y defenderlos.",
       "136ffd1dffec":
-        "El mejor modelo de un ranking puede ser el equivocado para tu producto. Cómo montar un embudo de evaluación que mida veracidad, seguridad, cumplimiento de instrucciones, coste y latencia, y cuándo elegir una API, pesos abiertos o alojamiento propio.",
+        "El primer modelo de una clasificación puede ser el equivocado para tu producto. El artículo construye un embudo de evaluación que comprueba la veracidad, la seguridad, el seguimiento de instrucciones, el coste y la latencia, y explica cuándo conviene una API, pesos abiertos o alojamiento propio.",
       "29408c043349":
-        "Perplejidad, pass@k, puntuaciones de similitud, jueces de IA y rankings por pares miden cosas distintas. Qué te dice cada uno, dónde te engaña y por qué la respuesta más pulida no siempre es la correcta.",
-      "d23b7bad6bf6":
-        "Mismo prompt, respuesta distinta. Por qué los datos de entrenamiento, el tamaño del modelo, el post-entrenamiento y el muestreo deciden lo que escribe un LLM, y qué cambian de verdad la temperatura, top-k y top-p.",
+        "Perplejidad, pass@k, puntuaciones de similitud, jueces de IA y rankings por pares miden cosas distintas. De cada métrica explico qué te dice y dónde te engaña. La respuesta más pulida no siempre es la correcta.",
+      d23b7bad6bf6:
+        "Mismo prompt, respuesta distinta. Los datos de entrenamiento, el tamaño del modelo, el posentrenamiento y el muestreo deciden lo que escribe un LLM. El artículo explica cada uno, y qué cambian temperature, top-k y top-p.",
       "21b200d65fec":
-        "Una demo que responde diez preguntas no es un producto. Cómo encajan los modelos fundacionales, la evaluación, los prompts, RAG, el fine-tuning y la infraestructura, y por qué el último 10 % es la mayor parte del trabajo.",
+        "Una demo que responde diez preguntas no es un producto. El artículo muestra cómo encajan los modelos fundacionales, la evaluación, los prompts, RAG, el fine-tuning y la infraestructura, y por qué el último 10 % es la mayor parte del trabajo.",
       fe52fd14ed22:
-        "Los Workers ya no son solo scripts delante de un servidor. Cómo los bindings y los service bindings convierten Cloudflare en una plataforma de aplicaciones, cuándo ejecutar en el edge lo hace todo más lento, y una checklist antes de producción.",
+        "Los Workers eran scripts delante de un servidor. Con los bindings y los service bindings, Cloudflare es ahora una plataforma sobre la que se puede construir una aplicación entera. El artículo explica también cuándo ejecutar en el edge hace las cosas más lentas, e incluye una lista de comprobación antes de producción.",
       f95653b9c3ff:
-        "Los ingresos son un sistema que los ingenieros también pueden leer. Por qué más funciones no significan más dinero, cómo se ven la activación y los errores en las cifras, y las cuatro métricas que conviene tener a la vista.",
+        "Un ingeniero puede leer los ingresos como cualquier otro sistema. Más funciones no significan más dinero. El artículo muestra dónde aparecen la activación y los errores en los números y elige cuatro métricas que conviene tener a la vista.",
       "9fb50db04d74":
         "Cuando los agentes de programación escriben la mayor parte del código, el trabajo del ingeniero pasa a ser revisar, dirigir y decidir. Un texto breve sobre cómo no convertirte en el paso más lento de tu propio equipo.",
       "4f65530837b7":
-        "Quince hábitos para trabajar con agentes de programación como ingeniero y no como espectador: cómo darles contexto, poner límites, revisar el resultado y seguir siendo dueño del código.",
+        "Quince hábitos para trabajar con agentes de programación como ingeniero y no como espectador. Tratan de dar contexto, poner límites, comprobar el resultado y seguir siendo dueño del código.",
       "3891150cbc97":
-        "Los modelos abiertos no son un paso atrás por defecto. Cómo funciona el enrutamiento de modelos, cuándo un modelo abierto más pequeño es la elección correcta y cómo enviar cada petición al modelo que le corresponde.",
+        "Un modelo abierto no es un paso atrás por defecto. El artículo explica cómo funciona el enrutamiento de modelos y cuándo un modelo abierto más pequeño es la opción correcta, para que cada petición vaya al modelo que le corresponde.",
       c7a5240723cb:
-        "Los embeddings colocan el texto en un espacio vectorial; no lo entienden. Qué mide de verdad la similitud, por qué falla de formas predecibles y cómo usar la búsqueda vectorial sin fiarse de ella a ciegas.",
+        "Los embeddings colocan el texto en un espacio vectorial. No lo entienden. El artículo explica qué mide la similitud y por qué falla de formas previsibles, para que uses la búsqueda vectorial sin fiarte a ciegas.",
     },
   },
 
@@ -448,7 +448,7 @@ export const es: Copy = {
 
   about: {
     eyebrow: "Sobre mí",
-    h2: { a: "Empecé con Django.", b: "Me quedé por las partes difíciles." },
+    h2: { a: "Empecé con Django.", b: "Me quedé por los problemas difíciles." },
     bio: {
       a: "Empecé con Django, trabajé tres años como freelance y entré en Zebracat en 2024. ",
       b: "Llevo cinco años escribiendo Python, sobre todo servicios en Django y FastAPI con tareas en segundo plano, búsqueda y suficientes trazas para averiguar por qué algo se rompió. También algo de Go.",
@@ -501,7 +501,7 @@ export const es: Copy = {
     work: {
       title: "Trayectoria y CV · Mohamad Liyaghi, ingeniero backend",
       description:
-        "Cinco años de desarrollo backend en Python y Go: IA en Zebracat, su CLI y SDK de código abierto, y tres años de proyectos con Django y FastAPI.",
+        "Cinco años de desarrollo backend, sobre todo en Python: IA en Zebracat, su CLI y SDK de código abierto, y tres años de proyectos con Django y FastAPI.",
     },
     projects: {
       title: "Proyectos open source con Django y FastAPI · Mohamad Liyaghi",
