@@ -107,6 +107,11 @@ its summary in `src/copy/*.ts`, the page shows the Medium subtitle.
   12% inside the viewport, word masks with a 55 ms stagger. Only transform,
   opacity and clip-path animate.
 
-The social cards, favicon and touch icons are rendered from `scripts/og/`.
+The mark is a butterfly built from four arcs: quarter-circle forewings that
+meet like an M over two tapered hindwings. `scripts/og/mark.js` holds its
+paths (a master hinted for 32 px and a cut for 16 px) and renders the
+favicon, the app icons and the share cards from them
+(`node scripts/og/build.mjs`); `src/components/Mark.tsx` draws the same
+paths in the nav.
 
 © Mohamad Liyaghi

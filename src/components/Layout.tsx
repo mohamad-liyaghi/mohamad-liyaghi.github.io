@@ -6,6 +6,7 @@ import { SYNCED_AT } from "../lib/articles";
 import { pathOf, type Route } from "../routes";
 import { usePage } from "./ctx";
 import { Icon } from "./Icon";
+import { Mark } from "./Mark";
 
 type NavKey = "work" | "projects" | "articles" | "contact";
 const NAV: NavKey[] = ["work", "projects", "articles", "contact"];
@@ -65,9 +66,7 @@ export function Nav() {
     <header className="nav">
       <div className="nav__bar">
         <a className="brand" href={to({ kind: "home" })}{...(route.kind === "home" ? { "aria-current": "page" as const } : {})}>
-          <span className="brand__mark" aria-hidden="true">
-            ML
-          </span>
+          <Mark className="brand__mark" />
           <span>{c.name}</span>
         </a>
         <nav className="nav__links" aria-label={c.nav.label}>
