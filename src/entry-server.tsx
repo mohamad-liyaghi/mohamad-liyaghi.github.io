@@ -33,6 +33,18 @@ const FONT: Record<"latin" | "arabic" | "cyrillic", string> = {
   arabic: "/fonts/vazirmatn-arabic.woff2",
   cyrillic: "/fonts/geist-cyrillic.woff2",
 };
+/**
+ * Fonts a page preloads: its own script first, plus Latin wherever product
+ * names and code sit inside Arabic or Cyrillic text, and Latin Extended for
+ * Turkish (ğ, ş, İ), so no line repaints in a fallback face.
+ */
+const preloadsFor = (lang: Lang) => {
+  const m = LANG_META[lang];
+  const files = [FONT[m.script]];
+  if (m.script !== "latin") files.push(FONT.latin);
+  if (lang === "tr") files.push("/fonts/geist-latin-ext.woff2");
+  return files.map(preloadFont);
+};
 const preloadFont = (href: string) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`;
 
 const ICONS = [
@@ -198,7 +210,7 @@ function pageHead(lang: Lang, c: Copy, r: Route, root: boolean): string {
   const seo = seoFor(lang, c, r);
   const url = abs(pathOf(lang, r));
   const m = LANG_META[lang];
-  const preloads = [preloadFont(FONT[m.script])];
+  const preloads = preloadsFor(lang);
   if (r.kind === "home")
     preloads.push(
       `<link rel="preload" as="image" href="${stageMain.src}" imagesrcset="${stageMain.srcSet}" imagesizes="(max-width: 1280px) 58vw, 696px" media="(min-width: 621px)" fetchpriority="high">`,
