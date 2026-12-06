@@ -1,7 +1,8 @@
 /**
- * Reading the Medium feed: shared by scripts/sync-medium.ts (the archive the
- * site is built from) and scripts/refresh-cv.ts (the résumés). Pure functions,
- * no I/O. No XML library: the feed is small and regular.
+ * Reading the Medium feed, for scripts/sync-medium.ts. This is the only place
+ * the feed is parsed: everything else (the site, the résumés, the profile
+ * README) reads the archive that script writes, src/data/articles.json.
+ * Pure functions, no I/O. No XML library: the feed is small and regular.
  */
 
 export const FEED_URL = "https://medium.com/feed/@el_mohamad";
@@ -102,9 +103,4 @@ export function readFeed(xml: string): { items: FeedItem[]; problems: string[] }
     });
   });
   return { items, problems };
-}
-
-/** The valid items, newest first. Malformed items are dropped. */
-export function parseFeed(xml: string): FeedItem[] {
-  return readFeed(xml).items.sort((a, b) => b.date.localeCompare(a.date));
 }

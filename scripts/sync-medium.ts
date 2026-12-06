@@ -16,6 +16,10 @@
  *   deleted and their entries point at null.
  * - Idempotent and deterministic: a run that finds nothing new writes nothing,
  *   so a scheduled job can commit only when `git status` shows a change.
+ *
+ * MEDIUM_FEED=<file or URL> reads another feed (a saved copy, for a dry run).
+ * `npm run articles` runs this and then scripts/refresh-cv.ts, which copies
+ * the newest posts from the archive into both résumés.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -88,7 +92,10 @@ async function sync(): Promise<void> {
   const prev = JSON.parse(readFileSync(ARCHIVE, "utf8")) as Archive;
   if (!Array.isArray(prev.items)) throw new Error("archive has no items array");
 
-  const xml = await (await get(FEED_URL, 15_000, "application/rss+xml, application/xml;q=0.9, */*;q=0.8")).text();
+  const source = process.env.MEDIUM_FEED || FEED_URL;
+  const xml = /^https?:\/\//.test(source)
+    ? await (await get(source, 15_000, "application/rss+xml, application/xml;q=0.9, */*;q=0.8")).text()
+    : readFileSync(source, "utf8");
   const { items: feed, problems } = readFeed(xml);
   if (problems.length > 0) throw new Error(`the feed failed validation: ${problems.join("; ")}`);
   if (feed.length === 0) throw new Error("the feed parsed to zero posts");
@@ -113,17 +120,17 @@ async function sync(): Promise<void> {
 
   // Covers: fetch what the newest three are missing, in memory first, so a
   // failed download leaves the disk exactly as it was.
-  const sources = new Map(feed.map((f) => [f.id, f.cover]));
+  const covers = new Map(feed.map((f) => [f.id, f.cover]));
   const downloads = new Map<string, Buffer>();
   const keep = new Set<string>();
   for (const item of items.slice(0, COVERED)) {
     const files = COVER_WIDTHS.map((w) => coverFile(item.id, w));
     const onDisk = files.every((f) => existsSync(join(COVERS, f)));
-    const source = sources.get(item.id);
-    if (!onDisk && source) {
+    const cover = covers.get(item.id);
+    if (!onDisk && cover) {
       try {
         for (const w of COVER_WIDTHS) {
-          const res = await get(`https://miro.medium.com/v2/resize:fit:${w}/format:webp/${source}`, 15_000, "image/webp");
+          const res = await get(`https://miro.medium.com/v2/resize:fit:${w}/format:webp/${cover}`, 15_000, "image/webp");
           downloads.set(coverFile(item.id, w), Buffer.from(await res.arrayBuffer()));
         }
       } catch (err) {

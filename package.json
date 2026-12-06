@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
-    "cv:refresh": "node scripts/refresh-cv.ts",
+    "articles": "npm run --silent sync:medium && npm run --silent cv:refresh",
+    "cv:refresh": "node --experimental-strip-types --no-warnings scripts/refresh-cv.ts",
     "sync:medium": "node --experimental-strip-types --no-warnings scripts/sync-medium.ts"
   },
   "dependencies": {
