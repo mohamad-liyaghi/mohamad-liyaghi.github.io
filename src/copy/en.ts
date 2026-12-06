@@ -72,7 +72,7 @@ export const en = {
       doH: "What I do",
       do: {
         backend: { t: "Backend APIs", d: "Services and APIs in Python and Go, built with Django and FastAPI." },
-        ai: { t: "AI features", d: "LLM features that hold up in production: retrieval, tool calling, structured output and evaluation." },
+        ai: { t: "AI features", d: "LLM features that hold up in production, with retrieval, tool calling, structured output and evaluation." },
         data: { t: "Search, jobs and data", d: "PostgreSQL, Redis and Elasticsearch, with Celery running the slow work." },
         ship: { t: "Shipping it", d: "Docker, Kubernetes and CI, with tracing and dashboards to watch it run." },
       },
@@ -136,7 +136,7 @@ export const en = {
   oss: {
     eyebrow: "Open source at work",
     h2: { a: "Built for coding agents,", b: "and built with them." } as Two,
-    lede: "I wrote and maintain Zebracat’s public developer tools, and their first users are agents: every CLI command can answer in JSON, both SDKs are generated from the API spec, and the skills plug into four coding agents.",
+    lede: "I wrote and maintain Zebracat’s public developer tools, and agents are their first users. Every CLI command can answer in JSON, both SDKs are generated from the API spec, and the skills plug into four coding agents.",
     proof: {
       releases: (_n: string) => "CLI releases since June 2026",
       prs: (_n: string, merged: string) => `pull requests to the four repos, ${merged} merged`,
