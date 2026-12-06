@@ -4,4 +4,6 @@ Fonts in this folder are used under the SIL Open Font License 1.1
 mona-sans-*.woff2    Mona Sans, Copyright (c) 2023 GitHub, Inc.
 vazirmatn-*.woff2    Vazirmatn, Copyright (c) 2015 The Vazirmatn Project Authors
 
-Files are the unicode-range subsets distributed by Google Fonts.
+The files are unicode-range subsets. mona-sans-latin.woff2 is further limited
+to width 75-100 and weight 400-900, and vazirmatn-punct.woff2 holds only ASCII
+punctuation, digits and guillemets. Both were cut by scripts/fonts/subset.mjs.

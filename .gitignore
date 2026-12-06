@@ -11,3 +11,4 @@ cv/*.aux
 cv/*.log
 cv/*.out
 cv/*.pdf
+.ssr

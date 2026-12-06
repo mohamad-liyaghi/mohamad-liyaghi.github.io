@@ -1,153 +1,35 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<!--
+  The shell for every page. scripts/prerender.mjs fills the three placeholders
+  (the html attributes, the head and the body) for /en/, /fa/, / and 404.html,
+  and throws if one is missing. No domain appears here: it comes from
+  site.config.json.
+-->
+<html data-ssr-attrs>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="author" content="Mohamad Liyaghi" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0c1714" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href="https://mohamad-liyaghi.ir/en/" />
-
-    <title>Mohamad Liyaghi, software engineer</title>
-    <meta
-      name="description"
-      content="Mohamad Liyaghi is a software engineer at Zebracat, an AI video generation company. Backend and AI in Python, open-source Django and FastAPI projects, and weekly essays on AI engineering."
-    />
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Mohamad Liyaghi" />
-    <meta property="og:url" content="https://mohamad-liyaghi.ir/en/" />
-    <meta property="og:title" content="Mohamad Liyaghi, software engineer" />
-    <meta
-      property="og:description"
-      content="Mohamad Liyaghi is a software engineer at Zebracat, an AI video generation company. Backend and AI in Python, open-source Django and FastAPI projects, and weekly essays on AI engineering."
-    />
-    <meta property="og:image" content="https://mohamad-liyaghi.ir/og-cover.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mohamad Liyaghi, software engineer" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="fa_IR" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mohamad Liyaghi, software engineer" />
-    <meta
-      name="twitter:description"
-      content="Mohamad Liyaghi is a software engineer at Zebracat, an AI video generation company. Backend and AI in Python, open-source Django and FastAPI projects, and weekly essays on AI engineering."
-    />
-    <meta name="twitter:image" content="https://mohamad-liyaghi.ir/og-cover.png" />
-
-    <link rel="alternate" hreflang="en" href="https://mohamad-liyaghi.ir/en/" />
-    <link rel="alternate" hreflang="fa" href="https://mohamad-liyaghi.ir/fa/" />
-    <link rel="alternate" hreflang="x-default" href="https://mohamad-liyaghi.ir/en/" />
-
-    <!-- Self-hosted, so no third-party CSS blocks the first paint. -->
-    <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-
-    <!-- Restore the deep-linked path after the GitHub Pages 404 bounce. -->
-    <script>
-      (function () {
-        try {
-          var r = sessionStorage.redirect;
-          delete sessionStorage.redirect;
-          if (r && r !== location.href) history.replaceState(null, "", r);
-        } catch (e) {}
-      })();
-    </script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f3ee" />
     <!--
-      Settle theme and language before first paint, so neither flashes.
-      Theme: the visitor's stored choice, else the OS preference, else dark.
+      Theme before first paint: the stored choice, else the OS preference
+      (light when there is none). Without JavaScript the same tokens apply
+      through prefers-color-scheme in the stylesheet.
     -->
     <script>
       (function () {
-        var d = document.documentElement;
-        var stored = null;
-        try {
-          stored = localStorage.getItem("theme");
-        } catch (e) {}
-        var t =
-          stored === "light" || stored === "dark"
-            ? stored
-            : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         d.setAttribute("data-theme", t);
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", t === "dark" ? "#0c1714" : "#eff3ee");
-
-        var seg = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
-        var l = seg === "fa" || seg === "en" ? seg : null;
-        if (!l) {
-          try {
-            l = localStorage.getItem("lang");
-          } catch (e) {}
-        }
-        if (l !== "fa" && l !== "en") {
-          l = (navigator.language || "en").toLowerCase().indexOf("fa") === 0 ? "fa" : "en";
-        }
-        d.setAttribute("lang", l);
-        d.setAttribute("dir", l === "fa" ? "rtl" : "ltr");
-        if (l === "fa") {
-          var f = document.createElement("link");
-          f.rel = "preload";
-          f.as = "font";
-          f.type = "font/woff2";
-          f.crossOrigin = "anonymous";
-          f.href = "/fonts/vazirmatn-arabic.woff2";
-          document.head.appendChild(f);
-        }
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#0b2a1f" : "#f5f3ee");
       })();
     </script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mohamad Liyaghi",
-        "alternateName": "محمد لیاقی",
-        "url": "https://mohamad-liyaghi.ir/en/",
-        "image": "https://mohamad-liyaghi.ir/portrait.jpg",
-        "description": "Software engineer working on backend systems and AI features in Python. Writes weekly about AI engineering.",
-        "jobTitle": "Software Engineer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Zebracat",
-          "url": "https://www.zebracat.ai"
-        },
-        "email": "mailto:liaghimohamad69@gmail.com",
-        "knowsLanguage": ["fa", "en"],
-        "knowsAbout": [
-          "Software Engineering",
-          "Backend Development",
-          "AI Engineering",
-          "Large Language Models",
-          "Python",
-          "Django",
-          "FastAPI",
-          "Go"
-        ],
-        "sameAs": [
-          "https://github.com/mohamad-liyaghi",
-          "https://www.linkedin.com/in/mohamad-liyaghi/",
-          "https://medium.com/@el_mohamad",
-          "https://t.me/El_mohamad"
-        ]
-      }
-    </script>
+    <noscript><style>.needs-js{display:none!important}</style></noscript>
+    <!--app-head-->
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <p style="padding: 2rem; font-family: system-ui; color: #e3ece6; background: #0c1714">
-        Mohamad Liyaghi, software engineer at Zebracat. This site needs JavaScript. The résumé is at
-        <a style="color: #c8f06b" href="/cv.html">/cv.html</a>, code at
-        <a style="color: #c8f06b" href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a>
-        and essays at <a style="color: #c8f06b" href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a>.
-      </p>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <!--app-body-->
+    <script type="module" src="/src/client.ts"></script>
   </body>
 </html>

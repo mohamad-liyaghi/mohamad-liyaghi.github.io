@@ -1,38 +1,32 @@
-@import "tailwindcss";
-
 /* ============================================================================
-   Spruce and lime.
+   The Stop list.
 
-   Dark is the flagship: a deep spruce ground (green, not a tinted black) with
-   chalk text and one lime accent, the same pairing as the covers of the AI
-   Engineering series on Medium, so the site and the writing read as one hand.
-   Light is a cool mist with spruce ink. Lime can't carry text on a light
-   ground, so there `accent` (text, strokes) turns olive while `accent-fill`
-   (buttons, highlights) stays lime under dark ink in both themes.
+   Colours are sampled from the covers of the essays: paper and ink on one
+   half, spruce and lime on the other. Light is the paper, dark is the spruce.
+   Lime is a marker only: a bar, a fill, a selection, and in dark an underline
+   and the focus ring. No gradients, glows, shadows or washes anywhere.
 
-   Type is one family, Mona Sans, used across its width axis: expanded and
-   heavy for display, normal width for reading. Persian is Vazirmatn.
+   Type: Mona Sans from condensed (display) to normal width (reading), never
+   wider. Persian is Vazirmatn by weight alone, with no tracking or casing.
+
+   Every section hangs off a narrow stem column. Logical properties only, so
+   dir="rtl" mirrors the page by itself.
    ========================================================================= */
+
+@layer theme, base, components;
+@import "tailwindcss/preflight.css" layer(base);
+
+/* ------------------------------------------------------------------ fonts */
 
 @font-face {
   font-family: "Mona Sans";
   src: url("/fonts/mona-sans-latin.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
+  font-weight: 400 900;
+  font-stretch: 75% 100%;
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
     U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Mona Sans";
-  src: url("/fonts/mona-sans-latin-ext.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
-    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "Vazirmatn";
@@ -41,73 +35,98 @@
   font-display: swap;
   unicode-range:
     U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
-    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB,
-    U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EEFF;
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+/* ASCII punctuation, digits and guillemets inside Persian lines come from
+   Vazirmatn too. Latin letters are left out, so English words stay Mona Sans. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-punct.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0020-0040, U+005B-0060, U+007B-007E, U+00AB, U+00BB;
+}
+/* Metric-matched stand-in while Mona Sans loads, so swapping it in doesn't move lines. */
+@font-face {
+  font-family: "Mona Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 103%;
+  ascent-override: 92%;
+  descent-override: 24%;
 }
 
-:root,
-[data-theme="dark"] {
-  --bg: #0c1714;
-  --bg-raised: #12201c;
-  --bg-sunk: #08110e;
-  --line: #22332d;
-  --line-strong: #2f4740;
-  --text: #e3ece6;
-  --muted: #93a79d;
-  --faint: #7d9188;
-  --accent: #c8f06b;
-  --accent-fill: #c8f06b;
-  --on-accent: #0c1714;
-  --glow: rgb(200 240 107 / 0.13);
-  --shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
-  color-scheme: dark;
+/* ----------------------------------------------------------------- tokens */
+
+@layer theme {
+  :root {
+    --font-latin: "Mona Sans", "Mona Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-fa: "Vazirmatn", "Mona Sans", "Mona Fallback", ui-sans-serif, system-ui, sans-serif;
+
+    /* Paper */
+    --bg: #f5f3ee;
+    --bg-raised: #fcfbf8;
+    --ink: #0a1512;
+    --muted: #46524c;
+    --faint: #5f6a64;
+    --line: #dcd8ce;
+    --line-strong: #7d837a;
+    --mark: #cff868;
+    --on-mark: #0a1512;
+    --spruce: #0b2e20;
+    --focus: var(--ink);
+    --hover-line: var(--ink);
+    --btn-edge: var(--line-strong);
+    color-scheme: light;
+  }
+
+  /* Spruce. Repeated for the no-JavaScript case, where the OS decides. */
+  :root[data-theme="dark"] {
+    --bg: #0b2a1f;
+    --bg-raised: #11362a;
+    --ink: #f3f1ea;
+    --muted: #b4c6ba;
+    --faint: #93aa9c;
+    --line: #1d4433;
+    --line-strong: #5f8572;
+    --on-mark: #0b2a1f;
+    --focus: var(--mark);
+    --hover-line: var(--mark);
+    --btn-edge: var(--mark);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #0b2a1f;
+      --bg-raised: #11362a;
+      --ink: #f3f1ea;
+      --muted: #b4c6ba;
+      --faint: #93aa9c;
+      --line: #1d4433;
+      --line-strong: #5f8572;
+      --on-mark: #0b2a1f;
+      --focus: var(--mark);
+      --hover-line: var(--mark);
+      --btn-edge: var(--mark);
+      color-scheme: dark;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root:root,
+    :root[data-theme] {
+      --line: var(--line-strong);
+      --muted: var(--ink);
+      --faint: var(--ink);
+    }
+  }
 }
 
-[data-theme="light"] {
-  --bg: #eff3ee;
-  --bg-raised: #ffffff;
-  --bg-sunk: #e4eae5;
-  --line: #d3ddd6;
-  --line-strong: #bacac0;
-  --text: #0d1b17;
-  --muted: #4c5f57;
-  --faint: #5e7068;
-  --accent: #466f00;
-  --accent-fill: #c8f06b;
-  --on-accent: #0d1b17;
-  --glow: rgb(70 111 0 / 0.09);
-  --shadow: 0 30px 70px -40px rgb(13 27 23 / 0.35);
-  color-scheme: light;
-}
-
-:root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --radius: 14px;
-  --radius-sm: 8px;
-  --bar: 64px;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-raised: var(--bg-raised);
-  --color-sunk: var(--bg-sunk);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --color-accent: var(--accent);
-  --color-accent-fill: var(--accent-fill);
-  --color-on-accent: var(--on-accent);
-
-  --font-sans: "Mona Sans", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, monospace;
-}
+/* ------------------------------------------------------------------- base */
 
 @layer base {
   html {
-    scroll-padding-top: calc(var(--bar) + 16px);
+    background: var(--bg);
+    color: var(--ink);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -116,442 +135,917 @@
       scroll-behavior: smooth;
     }
   }
-
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
+    font-family: var(--font-latin);
     font-size: 1.0625rem;
+    font-weight: 400;
     line-height: 1.6;
-    font-feature-settings: "ss01", "ss02";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    overflow-x: clip;
   }
-
-  /* Persian: Vazirmatn wants more air between lines than a Latin face. */
-  [lang="fa"] body {
-    line-height: 1.95;
+  html[lang="fa"] body {
+    font-family: var(--font-fa);
+    line-height: 1.9;
+  }
+  :lang(en) {
+    font-feature-settings: "ss01", "ss02";
+  }
+  [lang="en"] {
+    font-family: var(--font-latin);
+  }
+  [lang="fa"] {
+    font-family: var(--font-fa);
     font-feature-settings: normal;
   }
-
   ::selection {
-    background: var(--accent-fill);
-    color: var(--on-accent);
+    background: var(--mark);
+    color: var(--on-mark);
   }
-
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 3px;
   }
-
   a {
     color: inherit;
-    text-decoration: none;
   }
-
   h1,
   h2,
   h3 {
-    color: var(--text);
     text-wrap: balance;
   }
-
   p {
     text-wrap: pretty;
   }
-
-  kbd {
-    font-family: var(--font-mono);
-  }
 }
 
+/* ------------------------------------------------------------- components */
+
 @layer components {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: -10rem;
+    z-index: 2;
+    padding: 0.5rem 1rem;
+    background: var(--mark);
+    color: var(--on-mark);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+
   .wrap {
-    width: 100%;
-    max-width: 76rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
-  @media (min-width: 640px) {
-    .wrap {
-      padding-inline: 2rem;
-    }
+
+  /* Links. Prose links are always underlined; titles and the masthead only
+     on hover and focus, so a list of titles reads as a list, not as chrome. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: currentColor;
   }
-  @media (min-width: 1024px) {
-    .wrap {
-      padding-inline: 3rem;
-    }
+  .link:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--hover-line);
+  }
+  .title a,
+  .masthead-link,
+  .name a,
+  .colophon a {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.16em;
+    transition: text-decoration-color 120ms ease-out;
+  }
+  .title a:hover,
+  .title a:focus-visible,
+  .masthead-link:hover,
+  .masthead-link:focus-visible,
+  .name a:hover,
+  .name a:focus-visible,
+  .colophon a:hover,
+  .colophon a:focus-visible {
+    text-decoration-color: var(--hover-line);
   }
 
-  /* --- type ------------------------------------------------------------- */
-
-  /* Mona Sans at its widest, heavy and tight: the one loud thing on the page. */
-  .display {
-    font-stretch: 125%;
-    font-weight: 780;
-    letter-spacing: -0.035em;
-    line-height: 0.88;
+  /* Masthead ------------------------------------------------------------ */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
   }
-  [lang="fa"] .display {
-    font-weight: 820;
-    letter-spacing: 0;
-    line-height: 0.98;
-  }
-  /* Persian descenders and dots sit lower; give the clipped rise more room. */
-  [lang="fa"] .rise-line {
-    padding-bottom: 0.2em;
-    margin-bottom: -0.14em;
-  }
-
-  .h2 {
-    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
-    font-stretch: 112%;
-    font-weight: 680;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
-  }
-  [lang="fa"] .h2 {
+  .name {
+    font-size: 1.0625rem;
     font-weight: 800;
-    letter-spacing: 0;
-    line-height: 1.35;
+    font-stretch: 87%;
+    line-height: 1.2;
+  }
+  .masthead-end,
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav {
+    display: none;
+    margin-inline-end: 0.75rem;
+  }
+  .masthead-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .theme .when-dark {
+    display: none;
+  }
+  :root[data-theme="dark"] .theme .when-light {
+    display: none;
+  }
+  :root[data-theme="dark"] .theme .when-dark {
+    display: inline;
   }
 
-  .h3 {
-    font-size: 1.25rem;
-    font-stretch: 106%;
-    font-weight: 620;
-    letter-spacing: -0.012em;
-    line-height: 1.25;
+  /* The hanging grid ---------------------------------------------------- */
+  .hang {
+    display: block;
   }
-  [lang="fa"] .h3 {
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.6;
+  .prose,
+  .lede {
+    max-width: 40rem;
+  }
+
+  .intro-block {
+    margin-block: 2.5rem;
+  }
+  .intro {
+    max-width: 40rem;
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+    font-weight: 450;
+    line-height: 1.4;
+  }
+
+  .section {
+    border-top: 1px solid var(--line);
+    padding-block: 2rem;
+  }
+  .section.essays {
+    padding-top: 0;
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stem-label {
+    margin-bottom: 1.25rem;
   }
 
   .meta {
     font-size: 0.875rem;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .after {
+    margin-top: 2rem;
+  }
+
+  /* The stem word ------------------------------------------------------- */
+  .stem-word {
+    display: inline-block;
+    font-weight: 900;
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
+  }
+  .stem-word::after {
+    content: "";
+    display: block;
+    background: var(--mark);
+  }
+  @media (forced-colors: active) {
+    .stem-word::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+
+  /* Below 1024px the stem is a bar that sticks to the top of the viewport
+     while the list passes under it. */
+  .essays .stem {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .stem-mark {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .essays .stem-word {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .essays .stem-word::after {
+    height: 0.25rem;
+    margin-top: 0.25rem;
+  }
+  .stem-count {
+    font-size: 0.875rem;
+    font-weight: 450;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
+  .stem-note {
+    display: none;
+  }
 
+  /* Rows ---------------------------------------------------------------- */
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .row + .row {
+    border-top: 1px solid var(--line);
+  }
+  .title {
+    color: var(--ink);
+  }
+
+  .lead {
+    padding-block: 1.5rem 2rem;
+  }
+  .lead .label {
+    margin-bottom: 0.5rem;
+  }
+  .t1 {
+    font-size: clamp(1.875rem, 1.25rem + 2.6vw, 3.25rem);
+    font-weight: 800;
+    font-stretch: 80%;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+  .lead .dek {
+    margin-top: 0.75rem;
+    max-width: 36rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .lead .meta {
+    margin-top: 1rem;
+  }
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--spruce);
+  }
+
+  .t2 {
+    padding-block: 1.25rem;
+  }
+  .t2-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "orig" "dek" "meta";
+  }
+  .t2-grid > .title {
+    grid-area: title;
+  }
+  .t2-grid > .meta {
+    grid-area: meta;
+    margin-top: 0.5rem;
+  }
+  .t2-grid > .dek {
+    grid-area: dek;
+  }
+  .t2-grid > .orig {
+    grid-area: orig;
+  }
+  .t2 .title,
+  .project .title,
+  .role .title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 87%;
+    line-height: 1.15;
+  }
+  .t2 .dek {
+    margin-top: 0.375rem;
+    max-width: 40rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .t3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t3 .title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    font-stretch: 92%;
+    line-height: 1.3;
+  }
+  .t3 .title a {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    padding-top: 0.625rem;
+  }
+  .t3 .sub {
+    display: none;
+  }
+  .t3 .meta {
+    padding-bottom: 0.625rem;
+  }
+
+  /* The original English title under a Persian sentence. */
+  .orig {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 450;
+    font-stretch: 100%;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: right;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lead .orig {
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
+  }
+
+  /* Work ---------------------------------------------------------------- */
+  .role + .role {
+    margin-top: 2.5rem;
+  }
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    align-items: baseline;
+    grid-template-areas: "title dates" "org org" "body body";
+  }
+  .role > .title {
+    grid-area: title;
+  }
+  .role-dates {
+    grid-area: dates;
+    display: none;
+  }
+  .role-org {
+    grid-area: org;
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .role-org .link {
+    color: var(--ink);
+  }
+  .role-dates-inline {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .role > .prose {
+    grid-area: body;
+    margin-top: 0.75rem;
+  }
+
+  .linkrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.5rem;
+    row-gap: 0.25rem;
+  }
+  .linkrow a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  .resume {
+    margin-top: 2.5rem;
+  }
+  .linkrow-label {
+    color: var(--muted);
+  }
+
+  /* Code ---------------------------------------------------------------- */
   .lede {
     color: var(--muted);
-    font-size: 1.0625rem;
-    max-width: 34rem;
+    margin-bottom: 0.5rem;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.5rem;
+  }
+  .project:last-child {
+    padding-bottom: 0.5rem;
+  }
+  .project .meta {
+    margin-top: 0.25rem;
+  }
+  .project .prose {
+    margin-top: 0.5rem;
+  }
+  .project .linkrow {
+    margin-top: 0.5rem;
+  }
+  .project .meta:lang(en) {
+    text-align: start;
   }
 
-  /* An underline that grows from the reading edge on hover and focus. */
-  .link {
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-repeat: no-repeat;
-    background-size: 0% 1.5px;
-    background-position: left 100%;
-    transition:
-      background-size 420ms var(--ease-out),
-      color 200ms;
+  /* Contact ------------------------------------------------------------- */
+  .portrait {
+    float: inline-start;
+    width: 4.5rem;
+    height: 5.625rem;
+    object-fit: cover;
+    margin-inline-end: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 6px;
+    background: var(--spruce);
   }
-  [dir="rtl"] .link {
-    background-position: right 100%;
+  .reach {
+    clear: both;
+    padding-top: 2rem;
   }
-  .link:hover,
-  .link:focus-visible {
-    background-size: 100% 1.5px;
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: 0.75rem;
+    margin-top: 0.5rem;
   }
-
-  .link-quiet {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.22em;
-    transition: text-decoration-color 200ms;
+  .email {
+    font-family: var(--font-latin);
+    font-size: 1.125rem;
+    font-weight: 650;
+    font-stretch: 92%;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
-  .link-quiet:hover {
-    text-decoration-color: var(--accent);
+  .email:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--hover-line);
   }
-
-  /* --- controls ---------------------------------------------------------- */
-
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    height: 2.875rem;
-    padding-inline: 1.15rem;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 560;
-    white-space: nowrap;
-    transition:
-      background-color 200ms,
-      border-color 200ms,
-      color 200ms,
-      transform 200ms var(--ease-out);
-  }
-  .btn:active {
-    transform: scale(0.97);
-  }
-  .btn-primary {
-    background: var(--accent-fill);
-    color: var(--on-accent);
-  }
-  .btn-primary:hover {
-    background: color-mix(in oklab, var(--accent-fill) 86%, white);
-  }
-  .btn-ghost {
-    border: 1px solid var(--line-strong);
-    color: var(--text);
-  }
-  .btn-ghost:hover {
-    border-color: var(--accent);
-  }
-
-  .icon-btn {
-    display: inline-grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    color: var(--muted);
-    transition:
-      color 200ms,
-      background-color 200ms;
-  }
-  .icon-btn:hover {
-    color: var(--text);
-    background: var(--bg-raised);
-  }
-
-  .kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.35rem;
-    height: 1.35rem;
-    padding-inline: 0.3rem;
-    border: 1px solid var(--line-strong);
-    border-bottom-width: 2px;
-    border-radius: 5px;
-    font-size: 0.7rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--btn-edge);
+    border-radius: 6px;
+    background: var(--mark);
+    color: var(--on-mark);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 550;
     line-height: 1;
-    color: var(--muted);
+    cursor: pointer;
   }
-
-  .chip {
+  .btn:hover {
+    background: var(--bg-raised);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .socials a {
     display: inline-flex;
     align-items: center;
-    height: 1.75rem;
-    padding-inline: 0.65rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    font-size: 0.8125rem;
-    color: var(--muted);
-    white-space: nowrap;
+    min-height: 2.75rem;
   }
 
-  /* --- spotlight cards -----------------------------------------------------
-     The 1px border is the card's own background showing through a padding of
-     1px; a radial gradient positioned at the pointer lights the part of the
-     border nearest the cursor, and a softer one washes the surface. Pointer
-     coordinates come from one delegated listener (useSpotlight). */
-  .spot {
-    --mx: 50%;
-    --my: -40%;
-    position: relative;
-    border-radius: var(--radius);
-    padding: 1px;
-    background:
-      radial-gradient(22rem circle at var(--mx) var(--my), var(--accent), transparent 42%),
-      var(--line);
-    isolation: isolate;
-    transition: transform 300ms var(--ease-out);
-  }
-  .spot-in {
-    position: relative;
-    height: 100%;
-    border-radius: calc(var(--radius) - 1px);
-    background:
-      radial-gradient(30rem circle at var(--mx) var(--my), var(--glow), transparent 55%),
-      var(--bg-raised);
-  }
-  @media (hover: none) {
-    .spot {
-      background: var(--line);
-    }
-  }
-
-  /* --- section frame ------------------------------------------------------ */
-
-  .section {
-    padding-block: 5.5rem;
+  /* Colophon ------------------------------------------------------------ */
+  .colophon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 2rem 3rem;
     border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
   }
-  @media (min-width: 1024px) {
-    .section {
-      padding-block: 7.5rem;
-    }
-    .section-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      gap: 4rem;
-    }
-    .section-head {
-      position: sticky;
-      top: calc(var(--bar) + 2.5rem);
-      align-self: start;
-    }
-  }
-}
-
-/* --- motion --------------------------------------------------------------- */
-
-/* The one orchestrated moment: the name rises into place, line by line, on
-   first paint. Everything else on the page only moves when you touch it. */
-@keyframes rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.rise-line {
-  display: block;
-  overflow: clip;
-  overflow-clip-margin: 0.12em;
-  padding-bottom: 0.06em;
-}
-.rise-line > span {
-  display: block;
-  animation: rise 1100ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
-.fade-in {
-  animation: fade 900ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
-
-/* Scroll-linked, no JavaScript: a progress hairline under the top bar and the
-   work timeline filling as it passes. Browsers without scroll timelines just
-   show the finished state. */
-@supports (animation-timeline: scroll()) {
-  @keyframes grow-x {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes grow-y {
-    from {
-      transform: scaleY(0);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-  .scroll-progress {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
-  .timeline-fill {
-    animation: grow-y linear both;
-    animation-timeline: view();
-    animation-range: entry 40% cover 60%;
-  }
-}
-
-/* Theme switch: the new theme opens as a circle from the toggle. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  z-index: 2;
-}
-
-@layer base {
-  /* In the base layer so utilities like bg-bg on a <dialog> still win. */
-  dialog {
-    margin: 0;
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    border: 0;
-    background: transparent;
+  .colophon a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
     color: inherit;
   }
-}
-dialog::backdrop {
-  background: rgb(4 10 8 / 0.62);
-  backdrop-filter: blur(3px);
-}
-[data-theme="light"] dialog::backdrop {
-  background: rgb(13 27 23 / 0.32);
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
+  .colophon-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-dialog[open] .pop {
-  animation: pop 220ms var(--ease-out);
-}
-dialog[open]::backdrop {
-  animation: fade 220ms var(--ease-out);
-}
 
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
+  /* 404 ----------------------------------------------------------------- */
+  .nf {
+    padding-block: 2.5rem 4rem;
   }
-  to {
-    opacity: 1;
-    transform: none;
+  .nf-block {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+    padding-block: 2.5rem;
   }
-}
-.toast {
-  animation: toast-in 320ms var(--ease-out);
-}
+  .nf-block + .nf-block {
+    border-top: 1px solid var(--line);
+  }
+  .nf .stem-word {
+    font-size: clamp(2.5rem, 1rem + 5vw, 6.5rem);
+    line-height: 0.85;
+  }
+  .nf .stem-word::after {
+    height: 0.25rem;
+    margin-top: 0.5rem;
+  }
+  .nf .dek {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .scroll-progress,
-  .timeline-fill {
-    animation: none !important;
-    transform: none !important;
-  }
-}
+  /* ---------------------------------------------------------------- ≥640 */
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+    .nav {
+      display: flex;
+    }
+    .masthead-end {
+      gap: 1.5rem;
+    }
+    .nav {
+      gap: 1.5rem;
+    }
 
-@media print {
-  .no-print {
-    display: none !important;
+    .lead-grid.has-cover {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      column-gap: 2rem;
+      align-items: start;
+    }
+    .lead-grid.has-cover .cover {
+      margin-top: 0.375rem;
+    }
+
+    .t2-grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1.5rem;
+      align-items: baseline;
+      grid-template-areas: "title meta" "orig ." "dek .";
+    }
+    .t2-grid > .meta {
+      margin-top: 0;
+    }
+    .t2 .title,
+    .project .title,
+    .role .title {
+      font-size: 1.5rem;
+    }
+
+    .t3 {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1.5rem;
+      align-items: baseline;
+    }
+    .t3 .title {
+      font-size: 1.125rem;
+    }
+    .t3 .title a {
+      display: block;
+      padding-block: 0.625rem;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .t3 .sub {
+      display: inline;
+      margin-inline-start: 0.625rem;
+      font-weight: 450;
+      color: var(--muted);
+    }
+    .t3 .meta {
+      padding-bottom: 0;
+    }
+
+    .role-dates {
+      display: block;
+    }
+    .role-dates-inline {
+      display: none;
+    }
+
+    .project {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1.5rem;
+      align-items: baseline;
+      grid-template-areas: "title meta" "desc desc" "links links";
+    }
+    .project .title {
+      grid-area: title;
+    }
+    .project .meta {
+      grid-area: meta;
+      margin-top: 0;
+    }
+    .project .prose {
+      grid-area: desc;
+    }
+    .project .linkrow {
+      grid-area: links;
+    }
+
+    .email {
+      font-size: 1.5rem;
+    }
+
+    .colophon {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      column-gap: 2rem;
+    }
+  }
+
+  /* --------------------------------------------------------------- ≥1024 */
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 3rem;
+    }
+    .masthead {
+      min-height: 4.5rem;
+    }
+
+    .hang {
+      display: grid;
+      grid-template-columns: 13rem minmax(0, 1fr);
+      column-gap: 2.5rem;
+    }
+    .hang > .body {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .hang > .stem,
+    .hang > .stem-label {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .section:not(.essays) {
+      align-items: baseline;
+    }
+    .stem-label {
+      margin-bottom: 0;
+    }
+
+    .intro-block {
+      margin-block: 4rem 4.5rem;
+    }
+
+    .section {
+      padding-block: 3rem;
+    }
+    .section.essays {
+      padding-top: 2.25rem;
+    }
+
+    /* The stem word stands beside the list and travels with it to the end. */
+    .essays .stem {
+      display: block;
+      align-self: start;
+      top: 2rem;
+      height: auto;
+      margin-top: 1.875rem;
+      border: 0;
+      background: none;
+    }
+    .essays .stem-mark {
+      display: block;
+    }
+    .essays .stem-word {
+      font-size: clamp(5rem, 2.2rem + 4.6vw, 6.5rem);
+      line-height: 0.85;
+    }
+    .essays .stem-word::after {
+      height: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .stem-count {
+      display: none;
+    }
+    .stem-note {
+      display: block;
+      max-width: 11rem;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .lead {
+      padding-top: 0;
+    }
+    .lead-grid.has-cover {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 40rem) 7rem;
+      justify-content: space-between;
+      column-gap: 2rem;
+    }
+    .portrait {
+      float: none;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 7rem;
+      height: 8.75rem;
+      margin: 0.375rem 0 0;
+    }
+    .about {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .reach {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .nf-block {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      column-gap: 2.5rem;
+    }
+    .nf .stem-word::after {
+      height: 0.5rem;
+      margin-top: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .lead-grid.has-cover {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+  }
+
+  /* ----------------------------------------------------------- Persian */
+  /* Vazirmatn has no width axis and joins break under tracking, so Persian
+     runs get weight, size and leading of their own and nothing else. */
+  :lang(fa) {
+    letter-spacing: normal;
+    font-stretch: normal;
+  }
+  .label:lang(fa) {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .intro:lang(fa) {
+    font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.8;
+  }
+  .meta:lang(fa),
+  .stem-note:lang(fa),
+  .stem-count:lang(fa),
+  .colophon:lang(fa) {
+    font-weight: 500;
+    line-height: 1.7;
+  }
+  .stem-word:lang(fa) {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+  .t1:lang(fa) {
+    font-size: clamp(1.625rem, 1.1rem + 2.1vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .t2 .title:lang(fa),
+  .project .title:lang(fa),
+  .role .title:lang(fa) {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+  .t3 .title:lang(fa) {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .masthead-link:lang(fa),
+  .btn:lang(fa) {
+    font-weight: 600;
+  }
+  .name:lang(fa) {
+    font-weight: 800;
+  }
+  /* A row whose Persian sentence isn't written yet shows the English title,
+     set as English at the tier's size. */
+  .title .fallback {
+    line-height: 1.25;
+  }
+  .t1 .fallback {
+    font-stretch: 80%;
+    line-height: 1.04;
+  }
+  .t2 .fallback {
+    font-stretch: 87%;
+  }
+  .t3 .fallback {
+    font-stretch: 92%;
+  }
+  @media (min-width: 640px) {
+    .t2 .title:lang(fa),
+    .project .title:lang(fa),
+    .role .title:lang(fa) {
+      font-size: 1.375rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .essays .stem-word:lang(fa) {
+      font-size: clamp(4rem, 1.8rem + 3.6vw, 5.25rem);
+      line-height: 1.15;
+    }
+    .nf .stem-word:lang(fa) {
+      line-height: 1.15;
+    }
+  }
+  .nf .stem-word:lang(fa) {
+    font-size: clamp(2rem, 0.8rem + 4vw, 5.25rem);
+    line-height: 1.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
   }
 }

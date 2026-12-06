@@ -1,40 +1,28 @@
 /**
- * Keeps the Writing section current without anyone touching the repo.
- *
- * On every production build this fetches the Medium RSS feed, parses the posts
- * and rewrites src/data/articles.json. That JSON is committed, so it is also
- * the fallback: if Medium is down, slow, or blocks the CI runner (it sometimes
- * does), the build logs a warning and ships the last good snapshot instead of
- * failing. A scheduled workflow rebuilds the site daily so new posts appear on
- * their own.
- *
- * No XML library: the feed is small and regular, and a dependency for it would
- * outweigh the code.
+ * Reading the Medium feed: shared by scripts/sync-medium.ts (the archive the
+ * site is built from) and scripts/refresh-cv.ts (the résumés). Pure functions,
+ * no I/O. No XML library: the feed is small and regular.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import type { Plugin } from "vite";
 
 export const FEED_URL = "https://medium.com/feed/@el_mohamad";
+export const PROFILE_PREFIX = "https://medium.com/@el_mohamad/";
+// Medium answers 403 to obviously scripted clients.
+export const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+const WORDS_PER_MINUTE = 230;
 
-export type Article = {
+export type FeedItem = {
+  /** Trailing hex id of the post URL. */
+  id: string;
   title: string;
   href: string;
-  /** ISO date, YYYY-MM-DD. */
+  /** YYYY-MM-DD */
   date: string;
   minutes: number;
+  /** Medium's own subtitle, or "" when the post has none. */
   dek: string;
-  /** Cover at 800px wide; a self-hosted /covers/ path once downloaded. */
-  image: string | null;
-  /** The same cover at 400px, for small slots. */
-  thumb: string | null;
-  tags: string[];
+  /** Medium image id of the cover, if the post has one. */
+  cover: string | null;
 };
-
-export type ArticleSnapshot = { fetchedAt: string; source: string; items: Article[] };
-
-const WORDS_PER_MINUTE = 230;
-const MAX_ITEMS = 10;
 
 const decode = (s: string) =>
   s
@@ -54,7 +42,7 @@ const tag = (xml: string, name: string) => {
   return m?.[1] ? decode(m[1]) : "";
 };
 
-/** Medium appends ?source=rss-… to every link; the reader doesn't need it. */
+/** Medium appends ?source=rss-… to every link. */
 export function cleanLink(raw: string): string {
   try {
     const url = new URL(raw);
@@ -66,158 +54,57 @@ export function cleanLink(raw: string): string {
   }
 }
 
-/** The subtitle Medium shows under a title: a leading italic paragraph or h3/h4. */
+/**
+ * The subtitle Medium shows under a title: a leading h3/h4 or italic paragraph,
+ * possibly after the cover figure. Never the first sentence of the body.
+ */
 function dekFrom(html: string): string {
-  const lead = html.match(/^\s*(?:<figure>[\s\S]*?<\/figure>\s*)?<(p><em|h3|h4)>([\s\S]*?)<\/(?:em><\/p|h3|h4)>/);
-  if (lead?.[2]) return stripTags(lead[2]);
-  const first = html.match(/<p>([\s\S]*?)<\/p>/);
-  const text = first?.[1] ? stripTags(first[1]) : "";
-  return text.length > 180 ? `${text.slice(0, 177).replace(/\s+\S*$/, "")}…` : text;
+  const lead = html.match(/^\s*(?:<figure>[\s\S]*?<\/figure>\s*)?<(?:p><em|h3|h4)>([\s\S]*?)<\/(?:em><\/p|h3|h4)>/);
+  return lead?.[1] ? stripTags(lead[1]) : "";
 }
 
-function imageFrom(html: string): string | null {
-  // The first real image; the feed also carries a 1×1 tracking pixel.
+/** Medium image id of the first real image (the feed also carries a tracking pixel). */
+function coverFrom(html: string): string | null {
   for (const m of html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
-    const src = m[1] ?? "";
-    // cdn-images-1 only redirects to miro now; go straight there and ask for
-    // a WebP at a sane width instead of the 1024px PNG in the feed.
-    const id = src.match(/(?:cdn-images-1|miro)\.medium\.com\/(?:max\/\d+|v2\/[^/]+(?:\/[^/]+)?)\/([^/?#]+)$/)?.[1];
-    if (id) return `https://miro.medium.com/v2/resize:fit:800/format:webp/${id}`;
+    const id = (m[1] ?? "").match(/(?:cdn-images-1|miro)\.medium\.com\/(?:max\/\d+|v2\/[^/]+(?:\/[^/]+)?)\/([^/?#]+)$/)?.[1];
+    if (id) return id;
   }
   return null;
 }
 
-export function parseFeed(xml: string): Article[] {
-  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1] ?? "");
-  return items
-    .map((item): Article | null => {
-      const title = tag(item, "title");
-      const link = tag(item, "link");
-      const pub = tag(item, "pubDate");
-      const html = tag(item, "content:encoded");
-      if (!title || !link || !pub) return null;
-      const date = new Date(pub);
-      if (Number.isNaN(date.getTime())) return null;
-      const words = stripTags(html).split(" ").filter(Boolean).length;
-      return {
-        title,
-        href: cleanLink(link),
-        date: date.toISOString().slice(0, 10),
-        minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
-        dek: dekFrom(html),
-        image: imageFrom(html),
-        thumb: imageFrom(html),
-        tags: [...item.matchAll(/<category>([\s\S]*?)<\/category>/g)].map((c) => decode(c[1] ?? "")),
-      };
-    })
-    .filter((a): a is Article => a !== null)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, MAX_ITEMS);
-}
-
-const UA =
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
-
-async function fetchBytes(url: string, timeoutMs: number): Promise<Buffer> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": UA } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return Buffer.from(await res.arrayBuffer());
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 /**
- * Covers are served from this site, not Medium's CDN: it sets a third-party
- * cookie on every image, and the page shouldn't hand visitors to a tracker
- * just to show a thumbnail. Files are committed with the snapshot, so they
- * survive a build that can't reach Medium. Any cover that can't be fetched
- * keeps its remote URL rather than breaking the page.
+ * Every item in the feed, plus a note for each one that fails validation
+ * (empty title, a link outside the author's profile, no post id, a bad date).
  */
-export async function localizeCovers(items: Article[], dir: string): Promise<void> {
-  mkdirSync(dir, { recursive: true });
-  const keep = new Set<string>();
-  for (const item of items) {
-    const id = item.image?.match(/^https:\/\/miro\.medium\.com\/v2\/[^/]+\/format:webp\/([^/?#]+)$/)?.[1];
-    if (!id) continue;
-    const name = id.replace(/[^A-Za-z0-9_-]/g, "_");
-    const paths: Record<number, string> = {};
-    try {
-      for (const w of [400, 800]) {
-        const file = `${name}-${w}.webp`;
-        if (!existsSync(join(dir, file))) {
-          const bytes = await fetchBytes(`https://miro.medium.com/v2/resize:fit:${w}/format:webp/${id}`, 10_000);
-          writeFileSync(join(dir, file), bytes);
-        }
-        keep.add(file);
-        paths[w] = `/covers/${file}`;
-      }
-      item.image = paths[800] ?? item.image;
-      item.thumb = paths[400] ?? item.image;
-    } catch {
-      /* leave the remote URL in place */
-    }
-  }
-  for (const file of readdirSync(dir)) {
-    if (file.endsWith(".webp") && !keep.has(file)) unlinkSync(join(dir, file));
-  }
-}
-
-async function fetchFeed(timeoutMs: number): Promise<string> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(FEED_URL, {
-      signal: ctrl.signal,
-      headers: {
-        // Medium answers 403 to obviously scripted clients.
-        "user-agent": UA,
-        accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
-      },
+export function readFeed(xml: string): { items: FeedItem[]; problems: string[] } {
+  const items: FeedItem[] = [];
+  const problems: string[] = [];
+  [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].forEach((m, i) => {
+    const item = m[1] ?? "";
+    const title = tag(item, "title");
+    const href = cleanLink(tag(item, "link"));
+    const pub = new Date(tag(item, "pubDate"));
+    const html = tag(item, "content:encoded");
+    const id = href.match(/-([0-9a-f]{10,16})$/)?.[1] ?? "";
+    if (!title) return void problems.push(`item ${i}: empty title`);
+    if (!href.startsWith(PROFILE_PREFIX)) return void problems.push(`item ${i}: unexpected link ${href}`);
+    if (!id) return void problems.push(`item ${i}: no post id in ${href}`);
+    if (Number.isNaN(pub.getTime())) return void problems.push(`item ${i}: unparseable date`);
+    const words = stripTags(html).split(" ").filter(Boolean).length;
+    items.push({
+      id,
+      title,
+      href,
+      date: pub.toISOString().slice(0, 10),
+      minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+      dek: dekFrom(html),
+      cover: coverFrom(html),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
-  } finally {
-    clearTimeout(timer);
-  }
+  });
+  return { items, problems };
 }
 
-/**
- * Vite plugin. Runs before any module is loaded, so the app imports whichever
- * snapshot is on disk once it finishes. Set MEDIUM_OFFLINE=1 to skip the fetch.
- */
-export function mediumFeed(snapshotPath: string, coversDir: string): Plugin {
-  return {
-    name: "medium-feed",
-    apply: "build",
-    async buildStart() {
-      if (process.env.MEDIUM_OFFLINE === "1") {
-        this.info("medium-feed: MEDIUM_OFFLINE=1, using the committed snapshot");
-        return;
-      }
-      try {
-        const items = parseFeed(await fetchFeed(10_000));
-        if (items.length === 0) throw new Error("feed parsed to zero posts");
-        await localizeCovers(items, coversDir);
-        const prev = JSON.parse(readFileSync(snapshotPath, "utf8")) as ArticleSnapshot;
-        if (JSON.stringify(prev.items) === JSON.stringify(items)) {
-          this.info(`medium-feed: ${items.length} posts, unchanged`);
-          return;
-        }
-        const next: ArticleSnapshot = {
-          fetchedAt: new Date().toISOString(),
-          source: FEED_URL,
-          items,
-        };
-        writeFileSync(snapshotPath, `${JSON.stringify(next, null, 2)}\n`);
-        this.info(`medium-feed: wrote ${items.length} posts, newest ${items[0]?.date}`);
-      } catch (err) {
-        // Never fail the build over this: the committed snapshot is good enough.
-        this.warn(`medium-feed: kept the committed snapshot (${(err as Error).message})`);
-      }
-    },
-  };
+/** The valid items, newest first. Malformed items are dropped. */
+export function parseFeed(xml: string): FeedItem[] {
+  return readFeed(xml).items.sort((a, b) => b.date.localeCompare(a.date));
 }
