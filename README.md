@@ -1,88 +1,100 @@
-# mohamad-liyaghi.ir
+# Mohamad Liyaghi's site
 
-My personal site, in English and Persian. Dark spruce, one lime accent, and a
-field of dots that leans toward your cursor.
+My personal site, in English and Persian. Every essay I publish on Medium has a
+title that starts with "Stop", so the home page is that list: one large word
+pinned beside the titles, newest first. Work, open source code and contact
+follow as short sections on the same grid.
 
-**Live:** [mohamad-liyaghi.ir](https://mohamad-liyaghi.ir)
+The address is set in `site.config.json`.
 
-## Stack
-
-Vite, React 19, TypeScript and Tailwind CSS v4. Runtime dependencies are React
-and React DOM, nothing else: no UI kit, no animation library, no i18n
-framework, no XML parser.
+## Commands
 
 ```bash
 npm ci
-npm run dev        # local dev server
-npm run typecheck  # tsc --noEmit
-npm run build      # typecheck + production build → dist/
+npm run dev          # dev server; serves the same HTML the build writes
+npm run typecheck    # tsc --noEmit
+npm run build        # typecheck, client bundle, prerender → dist/
+npm run sync:medium  # merge new Medium posts into src/data/articles.json
 ```
+
+Node 22 or newer.
+
+## How it is built
+
+The browser gets static HTML. React 19 renders both pages at build time and is
+never sent to the visitor.
+
+- `src/components/` are plain functions of the copy and the data. They have no
+  state, effects or event handlers.
+- `src/entry-server.tsx` turns a page id into a full HTML document: `lang` and
+  `dir`, title, description, canonical, `hreflang`, Open Graph, JSON-LD and the
+  right font preload.
+- `scripts/prerender.mjs` runs after `vite build`. It writes `/en/`, `/fa/`, `/`
+  (a copy of `/en/` that sends Persian browsers on to `/fa/`) and `404.html`,
+  plus `sitemap.xml`, `robots.txt` and `CNAME`. It inlines the stylesheet and
+  fails the build if a placeholder is left over or another domain appears.
+- `src/client.ts` is the only script on the page, about 1.4 KB. It runs the
+  theme button and the Copy button and remembers the language you pick.
+  Without JavaScript both buttons are hidden and everything else works.
+
+Dependencies are `react` and `react-dom`. Tailwind 4 supplies the reset; the
+rest of the styling is `src/styles.css`.
+
+## Writing data
+
+`src/data/articles.json` is the archive the list is built from. It is
+committed, and the build never fetches anything, so a build of a given commit
+always produces the same page.
+
+`npm run sync:medium` (`scripts/sync-medium.ts`) fetches the Medium feed and
+merges it into the archive:
+
+- Posts are matched by the id at the end of their URL. A post that has dropped
+  out of the feed (it only holds the latest ten) stays in the archive. Nothing
+  is ever removed.
+- Every feed item is validated first. If the fetch fails or anything looks
+  wrong, the files are left untouched and the script still exits 0.
+- Covers for the three newest posts are saved to `public/covers/` as
+  `<id>-400.webp` and `<id>-800.webp`. Older covers are deleted.
+- A run that finds nothing new writes nothing, so a scheduled job can commit
+  only when `git status` shows a change.
+
+The Persian page shows each essay as a Persian sentence that completes
+«دیگر», from `src/data/glosses.fa.json`, keyed by the same id. A new essay
+shows its English title on `/fa/` until someone adds its line there.
 
 ## Design
 
-- **Dark first.** Dark is the flagship theme and the default when the OS has no
-  preference; light is a cool mist with spruce ink. The page follows the OS
-  until you pick, then remembers. The theme is settled by an inline script
-  before first paint, so nothing flashes, and switching grows the new theme
-  out of the toggle with the View Transitions API (an instant swap where that
-  isn't supported or motion is reduced).
-- **One family.** Mona Sans across its width axis: expanded and heavy for the
-  name, normal width for reading. Persian is Vazirmatn. Both are self-hosted
-  and split by `unicode-range`, so the Persian font only downloads on pages
-  with Persian text.
-- **Interaction that earns its place.** The hero field is one canvas, paused
-  off screen and in background tabs, still under `prefers-reduced-motion`.
-  Cards light their border under the cursor. `⌘K` / `Ctrl+K` (or `/`) opens a
-  command palette over sections, essays, projects, both résumés, theme,
-  language and copy-email. The scroll progress line and the work timeline are
-  CSS scroll timelines, no JavaScript.
+- Colours are taken from the essay covers. Light mode uses the paper and ink
+  half (`#f5f3ee`, `#0a1512`), dark mode the spruce half (`#0b2a1f`). Lime
+  (`#cff868`) only ever appears as the bar under the stem word, the Copy
+  button, text selection, and in dark mode the hover underline and focus ring.
+- Mona Sans runs from condensed width for display down to normal width for
+  reading. Persian is set in Vazirmatn, with its own sizes and line heights and
+  no letter-spacing. A small Vazirmatn subset supplies punctuation and digits
+  inside Persian lines.
+- The page follows the OS theme until you choose one, and the theme is applied
+  before the first paint.
+- There are no animations. The motion on the page is a 120 ms underline on
+  hover and smooth scrolling for the section links, and reduced motion turns
+  both off.
 
-Design tokens live at the top of `src/styles.css`.
-
-## Writing stays current on its own
-
-`scripts/medium-feed.ts` is a Vite plugin that fetches the Medium RSS feed at
-build time, strips tracking parameters, works out reading time, downloads each
-cover into `public/covers/` (Medium's image CDN sets a third-party cookie, so
-covers are served from this site), and rewrites `src/data/articles.json`. The JSON and covers are committed
-and are also the fallback: if Medium is down or blocks the runner, the build warns and
-ships the last snapshot instead of failing. The Pages workflow runs daily, so
-new posts appear without a commit. `MEDIUM_OFFLINE=1` skips the fetch.
-
-## Both languages are real URLs
-
-`/en/` and `/fa/` are written at build time by a small Vite plugin
-(`languagePages` in `vite.config.ts`), each with its own `lang`, `dir`,
-`<title>`, description and canonical URL before any JavaScript runs. GitHub
-Pages has no server-side routing, so without this a crawler asking for `/fa/`
-would get a 404. The same plugin writes `sitemap.xml` with the build date.
-
-Persian is written as Persian rather than translated line by line, laid out
-right-to-left with CSS logical properties, with Persian numerals and the
-Persian calendar via `Intl`.
-
-## Résumé
-
-`cv/` holds the LaTeX sources for both résumés and the script that builds them.
-See [cv/README.md](cv/README.md).
-
-## Social card
-
-`public/og-cover.png` and `public/apple-touch-icon.png` are rendered from
-`scripts/og/og.html` (instructions at the top of that file).
+Fonts are trimmed by `scripts/fonts/subset.mjs` (instructions at the top of
+the file). The social card and touch icon are rendered from
+`scripts/og/og.html`.
 
 ## Layout
 
 ```
 src/
-  components/    one file per section, plus the palette, toaster, hero field
-  data/          profile.ts (facts) and articles.json (Medium snapshot)
-  i18n/          en.ts, fa.ts and the provider that swaps them
-  lib/           theme, hooks, small shared actions
-  styles.css     design tokens, fonts, motion
-scripts/         build-time Medium fetch, social card source
-cv/              LaTeX résumés (source of truth) + build.sh
-public/          fonts, favicon, social card, résumé PDFs and HTML
+  components/    Page.tsx (every section), NotFound.tsx
+  copy/          en.ts, fa.ts: every string a visitor reads, punctuation included
+  data/          profile.ts (facts), articles.json (archive), glosses.fa.json
+  lib/           title splitting, Intl date formatting, image sizes
+  entry-server.tsx, client.ts, styles.css
+scripts/         prerender, Medium sync, font subsetting, social card source
+cv/              LaTeX résumés and their build script (see cv/README.md)
+public/          fonts, covers, icons, social card, résumé PDFs and pages
 ```
 
 © Mohamad Liyaghi
