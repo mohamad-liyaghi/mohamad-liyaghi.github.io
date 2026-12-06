@@ -12,7 +12,6 @@ export const en = {
 
   nav: {
     label: "Main",
-    homeLabel: "Mohamad Liyaghi, home",
     home: "Home",
     work: "Work",
     projects: "Projects",

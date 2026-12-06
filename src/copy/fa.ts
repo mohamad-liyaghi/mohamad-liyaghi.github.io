@@ -6,7 +6,6 @@ export const fa: Copy = {
 
   nav: {
     label: "اصلی",
-    homeLabel: "محمد لیاقی، صفحهٔ اول",
     home: "خانه",
     work: "کار",
     projects: "پروژه‌ها",

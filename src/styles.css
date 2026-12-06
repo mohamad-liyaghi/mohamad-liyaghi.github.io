@@ -700,3 +700,5 @@ img.cover{filter:url(#cobalt)}
 @media (max-width:620px){.brand .brand__mark{display:grid}}
 @media (max-width:620px){.wall{overflow:visible;padding-bottom:0}.wall__grid{min-width:0}}
 [dir="rtl"] .meta,[dir="rtl"] .mono,[dir="rtl"] .orow__n,[dir="rtl"] .prog__t,[dir="rtl"] .step__t small,[dir="rtl"] .stat__l,[dir="rtl"] .reel__c--next b,[dir="rtl"] .viz__foot{font-family:var(--sans);letter-spacing:0}
+.step__t small{color:var(--muted)}
+@media (max-width:620px){.brand span:not(.brand__mark){display:inline;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}

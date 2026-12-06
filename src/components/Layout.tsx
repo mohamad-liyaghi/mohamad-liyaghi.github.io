@@ -29,7 +29,7 @@ function LangMenu() {
         aria-haspopup="true"
         aria-expanded="false"
         aria-controls="lang-menu"
-        aria-label={c.lang.button(LANG_META[lang].native)}
+        aria-label={`${code} · ${c.lang.button(LANG_META[lang].native)}`}
       >
         <Icon name="i-globe" />
         <span>{code}</span>
@@ -64,7 +64,7 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="nav__bar">
-        <a className="brand" href={to({ kind: "home" })} aria-label={c.nav.homeLabel} {...(route.kind === "home" ? { "aria-current": "page" as const } : {})}>
+        <a className="brand" href={to({ kind: "home" })}{...(route.kind === "home" ? { "aria-current": "page" as const } : {})}>
           <span className="brand__mark" aria-hidden="true">
             ML
           </span>
@@ -101,7 +101,7 @@ export function Nav() {
           <Icon name="i-sun" className="t-sun" />
           <Icon name="i-moon" className="t-moon" />
         </button>
-        <a className="btn btn--pri btn--sm" href={lang === "fa" ? RESUME.pdfFa : RESUME.pdfEn}>
+        <a className="btn btn--pri btn--sm" href={lang === "fa" ? RESUME.pdfFa : RESUME.pdfEn} aria-label={c.nav.resume}>
           <Icon name="i-download" />
           <span>{c.nav.resume}</span>
         </a>
