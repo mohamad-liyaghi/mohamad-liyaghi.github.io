@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  One icon, full window: icon.html?kind=favicon|any|full&disc=0.62&size=180.
+  build.mjs opens it in headless Chrome at size×size and screenshots it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+<script src="mark.js"></script>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const kind = q.get("kind") || "favicon";
+  document.body.innerHTML = MARK.mark({
+    tile: kind === "favicon" ? "none" : kind === "any" ? "round" : "full",
+    disc: Number(q.get("disc") || 1),
+    glow: kind !== "favicon",
+  });
+</script>
+</body>
+</html>

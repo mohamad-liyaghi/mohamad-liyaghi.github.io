@@ -1,56 +1,133 @@
 <!doctype html>
 <!--
-  Source of public/og-cover.png (1200×630) and public/apple-touch-icon.png
-  (180×180). Serve the repo root (npx vite), open /scripts/og/og.html at
-  1200×630 and screenshot; /scripts/og/og.html?icon at 180×180 for the touch
-  icon. No domain is printed, so the card never needs re-rendering for a move.
+  The share card, 1200×630: og.html?lang=en (en, fa, ar, tr, de, fr, es, ru).
+  Cobalt Stage: the two-tone headline on one side, three of his real screens
+  on a tilted stage on the other, one cobalt glow. Mirrored for fa and ar.
+  Words come from copy.js, the mark from mark.js. No domain is printed.
+  Rendered by build.mjs; open it in a browser to iterate.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script src="mark.js"></script>
+<script src="copy.js"></script>
 <style>
-  @font-face { font-family: "Mona Sans"; src: url("/public/fonts/mona-sans-latin.woff2") format("woff2"); font-weight: 400 900; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: "Vazirmatn"; src: url("fonts/vazirmatn.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+
+  :root {
+    --bg: #07080c; --surface: #10131b; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.14);
+    --text: #f3f5fa; --muted: #a3abbb; --faint: #737b8c; --accent: #3d5cff; --accent-hi: #8fa3ff; --glow: 61,92,255;
+    --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  [dir="rtl"] { --sans: "Vazirmatn", "Geist", sans-serif; }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; background: #f5f3ee; }
-  body { font-family: "Mona Sans", sans-serif; color: #0a1512; font-feature-settings: "ss01", "ss02"; -webkit-font-smoothing: antialiased; }
-  .card { display: flex; justify-content: space-between; height: 630px; padding: 64px; }
-  .left { display: flex; flex-direction: column; }
-  .who { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
-  .stop { margin-top: auto; display: inline-block; align-self: flex-start; font-size: 250px; font-weight: 900; font-stretch: 75%; line-height: 0.85; letter-spacing: -0.01em; }
-  .stop::after { content: ""; display: block; height: 18px; margin-top: 50px; background: #cff868; }
-  .line { margin-top: 30px; font-size: 30px; font-weight: 450; line-height: 1.25; color: #46524c; }
-  .panel { width: 472px; height: 502px; padding: 36px; border-radius: 20px; background: #0b2e20; color: #f3f1ea; display: flex; flex-direction: column; justify-content: space-between; }
-  .panel p { font-size: 30px; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
-  .panel hr { border: 0; border-top: 1px solid #1d4433; }
-  .icon { width: 180px; height: 180px; padding: 0; background: #0b2e20; display: grid; place-items: center; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
+  b { font-weight: 600; color: var(--text); font-family: "Geist", sans-serif; }
+
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; isolation: isolate; }
+
+  /* Light: a soft wash from the top, a beam, and a faint grid that fades out. */
+  .wash { position: absolute; inset: 0; z-index: -3;
+    background:
+      radial-gradient(70% 70% at 78% 62%, rgba(var(--glow), .42), transparent 62%),
+      radial-gradient(55% 60% at 30% -10%, rgba(var(--glow), .22), transparent 70%); }
+  [dir="rtl"] .wash { transform: scaleX(-1); }
+  .grid { position: absolute; inset: 0; z-index: -2;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; background-position: -1px -1px; opacity: .55;
+    -webkit-mask-image: radial-gradient(80% 90% at 50% 0%, #000 20%, transparent 75%); }
+
+  .copy { position: absolute; top: 60px; bottom: 58px; inset-inline-start: 72px; width: 560px; display: flex; flex-direction: column; }
+  .who { display: flex; align-items: center; gap: 16px; }
+  .who svg { width: 52px; height: 52px; flex: none; border-radius: 50%; box-shadow: 0 10px 34px -8px rgba(var(--glow), .9); }
+  .who span { font-size: 29px; font-weight: 600; letter-spacing: -.02em; }
+  [dir="rtl"] .who span { letter-spacing: 0; font-weight: 700; }
+
+  .pill { margin-top: 36px; margin-bottom: 30px; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 44px; padding-inline: 18px 20px;
+    border-radius: 999px; border: 1px solid var(--line2); background: rgba(16,19,27,.8); font-size: 20px; color: var(--muted); white-space: nowrap; }
+  .pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-hi); box-shadow: 0 0 0 5px rgba(var(--glow), .25); }
+
+  h1 { margin-top: auto; font-weight: 650; letter-spacing: -.045em; line-height: 1.02; font-size: 76px; text-wrap: balance; }
+  [dir="rtl"] h1 { letter-spacing: 0; line-height: 1.28; font-weight: 800; }
+  h1 .l1 { display: block; }
+  h1 .l2 { display: block; color: transparent; background: linear-gradient(180deg, #8d95a8, #5d6577); -webkit-background-clip: text; background-clip: text; }
+  h1 em { font-style: normal; color: transparent; background: linear-gradient(90deg, var(--accent-hi), #c9d4ff 55%, var(--accent-hi)); -webkit-background-clip: text; background-clip: text; }
+
+  .tags { margin-top: 34px; display: flex; gap: 10px; direction: ltr; justify-content: flex-start; }
+  [dir="rtl"] .tags { justify-content: flex-end; }
+  .tags span { font: 500 15px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(16,19,27,.6); }
+
+  /* The stage: three windows in perspective, bleeding off the edge. */
+  .stage { position: absolute; top: 86px; inset-inline-start: 700px; width: 760px; height: 560px; perspective: 1700px; }
+  .rig { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%;
+    transform: rotateY(-24deg) rotateX(12deg) rotateZ(3deg); }
+  [dir="rtl"] .rig { transform-origin: 100% 50%; transform: rotateY(24deg) rotateX(12deg) rotateZ(-3deg); }
+  .halo { position: absolute; inset: 12% 0 0 10%; background: radial-gradient(50% 50% at 50% 50%, rgba(var(--glow), .75), transparent 70%); filter: blur(50px); }
+  .win { position: absolute; border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--line2);
+    box-shadow: 0 50px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.08) inset; }
+  .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding-inline: 13px; background: #0d1017; border-bottom: 1px solid var(--line); direction: ltr; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2f3c; }
+  .bar span { margin-inline-start: 10px; font: 500 12.5px/1 var(--mono); color: var(--faint); letter-spacing: .02em; white-space: nowrap; }
+  .win img { display: block; width: 100%; height: calc(100% - 30px); object-fit: cover; object-position: top left; }
+  .w-back  { top: -20px; inset-inline-start: 250px; width: 520px; height: 318px; opacity: .9; }
+  .w-main  { top: 92px;  inset-inline-start: 40px;  width: 590px; height: 380px; }
+  .w-front { top: 330px; inset-inline-start: -30px; width: 330px; height: 214px; }
+  .w-back img { filter: saturate(.9) brightness(.85); }
 </style>
 </head>
 <body>
-<div class="card" id="og">
-  <div class="left">
-    <div class="who">
-      <svg viewBox="0 0 32 32" width="28" height="28"><polygon fill="#cff868" points="32,22.6 22.6,32 9.4,32 0,22.6 0,9.4 9.4,0 22.6,0 32,9.4"/></svg>
-      Mohamad Liyaghi
-    </div>
-    <div class="stop">Stop</div>
-    <p class="line">Essays on engineering habits<br />worth dropping.</p>
+<div class="card" id="card">
+  <div class="wash"></div>
+  <div class="grid"></div>
+
+  <div class="copy">
+    <div class="who"><span class="m"></span><span class="n"></span></div>
+    <div class="pill"><i></i><span class="r"></span></div>
+    <h1><span class="l1"></span><span class="l2"></span></h1>
+    <div class="tags"><span>Python</span><span>Go</span><span>Django</span><span>FastAPI</span><span>LLM</span></div>
   </div>
-  <div class="panel">
-    <p>Counting Training Examples.</p><hr />
-    <p>Treating RAG and AI Agents Like Magic.</p><hr />
-    <p>Choosing LLMs by Leaderboard Scores.</p><hr />
-    <p>Treating Prompt Engineering Like Guesswork.</p><hr />
-    <p>Being a Feature Factory.</p>
+
+  <div class="stage" aria-hidden="true">
+    <div class="halo"></div>
+    <div class="rig">
+      <div class="win w-back"><div class="bar"><i></i><i></i><i></i><span>FoodAnywhere · Grafana</span></div><img src="img/foodanywhere-grafana.jpg" alt=""></div>
+      <div class="win w-main"><div class="bar"><i></i><i></i><i></i><span>Orchestrator</span></div><img src="img/orchestrator.jpg" alt=""></div>
+      <div class="win w-front"><div class="bar"><i></i><i></i><i></i><span>Articles · 01</span></div><img src="img/cover-01.jpg" alt=""></div>
+    </div>
   </div>
 </div>
 <script>
-  if (location.search.includes("icon")) {
-    document.documentElement.style.width = document.body.style.width = "180px";
-    document.documentElement.style.height = document.body.style.height = "180px";
-    // Full-bleed spruce (iOS rounds the corners), octagon at 62% of the width.
-    document.body.innerHTML =
-      '<div class="icon"><svg viewBox="0 0 32 32" width="111.6" height="111.6"><polygon fill="#cff868" points="32,22.6 22.6,32 9.4,32 0,22.6 0,9.4 9.4,0 22.6,0 32,9.4"/></svg></div>';
-  }
+  const lang = new URLSearchParams(location.search).get("lang") || "en";
+  const c = OG_COPY[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = c.dir;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  $(".m").outerHTML = MARK.mark({ tile: "none", disc: 1 });
+  $(".n").textContent = c.name;
+  $(".r").innerHTML = c.role; // trusted, from copy.js: only <b>
+  // Never break inside a hyphenated word ("KI-Entwickler", "AI-инженер").
+  const keep = (s) => s.replace(/[^\s*]*\S-\S[^\s*]*/g, '<span style="white-space:nowrap">$&</span>');
+  $(".l1").innerHTML = keep(esc(c.line1));
+  $(".l2").innerHTML = keep(esc(c.line2)).replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+  // Largest size at which the headline fits its box in at most four lines.
+  document.fonts.ready.then(() => {
+    const h1 = $("h1");
+    const box = $(".copy");
+    const lineH = parseFloat(getComputedStyle(h1).lineHeight) / parseFloat(getComputedStyle(h1).fontSize);
+    for (let size = 80; size >= 40; size -= 1) {
+      h1.style.fontSize = size + "px";
+      const lines = Math.round(h1.getBoundingClientRect().height / (size * lineH));
+      const room = box.scrollHeight <= box.clientHeight + 1 && h1.scrollWidth <= h1.clientWidth + 1;
+      if (room && lines <= 4) break;
+    }
+    document.body.dataset.ready = "1";
+  });
 </script>
 </body>
 </html>
