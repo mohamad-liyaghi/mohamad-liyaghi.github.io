@@ -1,0 +1,8 @@
+Fonts for the HTML résumés (cv.html, cv-fa.html), the same faces the PDFs use.
+All are used under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Archivo-*.woff2        Archivo, Copyright 2016 The Archivo Project Authors
+JetBrainsMono-*.woff2  JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors
+Vazirmatn-*.woff2      Vazirmatn, Copyright 2015 The Vazirmatn Project Authors
+
+Subsets of the TTFs in cv/fonts, made with fonttools (pyftsubset --flavor=woff2).

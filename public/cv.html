@@ -6,128 +6,201 @@
     <title>Mohamad Liyaghi, résumé</title>
     <meta
       name="description"
-      content="Résumé of Mohamad Liyaghi, software engineer at Zebracat. Five years of Python, backend and AI, open-source Django and FastAPI projects."
+      content="Résumé of Mohamad Liyaghi, software engineer at Zebracat. Five years of Python, backend and AI, open-source Django and FastAPI projects, a weekly series on AI engineering."
     />
-    <meta name="theme-color" content="#eff3ee" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151918" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://mohamad-liyaghi.ir/cv.html" />
     <link rel="alternate" hreflang="en" href="https://mohamad-liyaghi.ir/cv.html" />
     <link rel="alternate" hreflang="fa" href="https://mohamad-liyaghi.ir/cv-fa.html" />
-    <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <style>
-      /* Mirrors cv/cv-en.tex, which is canonical. Colours are the site's light theme. */
-      @font-face {
-        font-family: "Mona Sans";
-        src: url("/fonts/mona-sans-latin.woff2") format("woff2");
-        font-weight: 200 900;
-        font-stretch: 75% 125%;
-        font-display: swap;
+    <link rel="alternate" hreflang="x-default" href="https://mohamad-liyaghi.ir/cv.html" />
+    <link rel="alternate" type="application/pdf" href="https://mohamad-liyaghi.ir/Mohamad_Liyaghi_CV.pdf" title="Résumé (PDF)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Mohamad Liyaghi, résumé" />
+    <meta property="og:description" content="Software engineer, backend and AI. Five years of Python (Django, FastAPI), some Go, a weekly series on AI engineering." />
+    <meta property="og:url" content="https://mohamad-liyaghi.ir/cv.html" />
+    <meta property="og:image" content="https://mohamad-liyaghi.ir/og-cover.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta property="profile:first_name" content="Mohamad" />
+    <meta property="profile:last_name" content="Liyaghi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mohamad-liyaghi.ir/og-cover.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://mohamad-liyaghi.ir/cv.html",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Mohamad Liyaghi",
+          "alternateName": "محمد لیاقی",
+          "jobTitle": "Software Engineer",
+          "worksFor": { "@type": "Organization", "name": "Zebracat", "url": "https://www.zebracat.ai" },
+          "url": "https://mohamad-liyaghi.ir",
+          "email": "mailto:liaghimohamad69@gmail.com",
+          "sameAs": [
+            "https://github.com/mohamad-liyaghi",
+            "https://www.linkedin.com/in/mohamad-liyaghi/",
+            "https://medium.com/@el_mohamad"
+          ],
+          "knowsAbout": ["Python", "Django", "FastAPI", "Go", "LLM applications", "RAG"]
+        }
       }
-      @page { size: A4; margin: 12mm 14mm; }
+    </script>
+
+    <link rel="preload" href="/cv-fonts/Archivo-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* The HTML twin of cv/cv-en.tex, which is the source of truth: same copy,
+         same faces, same colours. It prints to one A4 page. */
+      @font-face { font-family: "CV Archivo"; src: url("/cv-fonts/Archivo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "CV Archivo"; src: url("/cv-fonts/Archivo-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+      @font-face { font-family: "CV Mono"; src: url("/cv-fonts/JetBrainsMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      /* Only for the «فارسی» button. */
+      @font-face {
+        font-family: "CV Vazirmatn";
+        src: url("/cv-fonts/Vazirmatn-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+      }
+      @page { size: A4; margin: 14mm; }
       :root {
-        --ink: #0d1b17;
-        --body: #33443d;
-        --muted: #4c5f57;
-        --accent: #466f00;
-        --lime: #c8f06b;
-        --hairline: #d3ddd6;
-        --ground: #eff3ee;
+        --ink: #121614;
+        --body: #2b302d;
+        --muted: #5a625d;
+        --accent: #1f5c4e;
+        --hairline: #cdd3cf;
+        --ground: #eef0ee;
+        --sans: "CV Archivo", "CV Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+        --mono: "CV Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         background: var(--ground);
         color: var(--body);
-        font-family: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
-        font-size: 10.2pt;
-        line-height: 1.5;
-        padding: 28px 16px 64px;
+        font-family: var(--sans);
+        font-size: 10pt;
+        line-height: 1.42;
+        padding: 24px 16px 56px;
         -webkit-font-smoothing: antialiased;
       }
       .sheet {
         max-width: 210mm;
         margin: 0 auto;
         background: #fff;
-        padding: 16mm 15mm 14mm;
-        border-radius: 14px;
-        box-shadow: 0 30px 70px -40px rgb(13 27 23 / 0.35);
+        padding: 14mm;
+        border-radius: 6px;
+        box-shadow: 0 1px 2px rgb(18 22 20 / 0.06), 0 18px 48px -24px rgb(18 22 20 / 0.28);
       }
       a { color: inherit; text-decoration: none; }
-      a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+      a:hover { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 2px; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-      h1 { font-size: 27pt; font-weight: 760; font-stretch: 122%; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
-      .rule { width: 54px; height: 3px; border-radius: 2px; background: var(--lime); margin: 9px 0 9px; }
-      .title { font-size: 12pt; font-weight: 620; color: var(--ink); }
-      .contact { margin-top: 6px; font-size: 8.6pt; line-height: 1.75; color: var(--muted); }
-      .contact span { white-space: nowrap; }
-      .sep { color: var(--hairline); margin: 0 2px; }
+      h1 { font-size: 24pt; font-weight: 600; line-height: 1.12; color: var(--ink); letter-spacing: -0.01em; }
+      .title { margin-top: 2px; font-size: 11pt; color: var(--accent); }
+      .contact {
+        margin-top: 6px;
+        font-style: normal;
+        font-family: var(--mono);
+        font-size: 7.9pt;
+        line-height: 1.6;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0;
+      }
+      .contact .row { display: flex; flex-wrap: wrap; width: 100%; }
+      .contact .sep { padding: 0 0.7em; color: var(--muted); }
 
       h2 {
-        margin-top: 15px;
-        font-size: 9pt;
-        font-weight: 680;
-        font-stretch: 112%;
+        margin-top: 11px;
+        font-size: 9.6pt;
+        font-weight: 600;
+        line-height: 1.2;
         color: var(--accent);
-        padding-bottom: 3px;
-        border-bottom: 1px solid var(--hairline);
+        padding-bottom: 2px;
+        border-bottom: 0.6pt solid var(--hairline);
       }
-      h2 + * { margin-top: 8px; }
+      h2 + * { margin-top: 6px; }
 
       .role-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-      h3 { font-size: 11.5pt; font-weight: 640; color: var(--ink); }
-      .dates { font-size: 8.4pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-      .org { margin-top: 2px; color: var(--muted); }
-      .org strong { color: var(--accent); font-weight: 620; }
-
-      ul.bullets { list-style: none; margin-top: 6px; }
-      ul.bullets li { position: relative; padding-left: 15px; margin-top: 4px; }
-      ul.bullets li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.62em;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--accent);
+      h3 { font-size: 10.8pt; font-weight: 600; color: var(--ink); }
+      .dates, time {
+        font-family: var(--mono);
+        font-size: 7.6pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
       }
-      .tech { margin-top: 6px; font-size: 8.4pt; color: var(--muted); }
-      .role + .role { margin-top: 12px; }
+      .org { margin-top: 1px; color: var(--muted); }
+      .org strong { color: var(--ink); font-weight: 600; }
+      ul.bullets { list-style: none; margin-top: 4px; }
+      ul.bullets li { position: relative; padding-left: 1.1em; margin-top: 2px; }
+      ul.bullets li::before { content: "•"; position: absolute; left: 0; color: var(--muted); }
+      .tech { margin-top: 5px; font-family: var(--mono); font-size: 7.6pt; color: var(--muted); }
+      .role + .role { margin-top: 9px; }
+      code { font-family: var(--mono); font-size: 0.86em; }
 
-      .repo-meta { font-size: 8.6pt; color: var(--muted); }
-      .projects { list-style: none; margin-top: 7px; }
-      .projects li { margin-top: 4px; }
-      .projects b { color: var(--ink); font-weight: 620; }
-      .stars { font-size: 8.4pt; color: var(--muted); }
+      .meta-line { font-family: var(--mono); font-size: 7.6pt; color: var(--muted); }
+      .projects, .articles { list-style: none; }
+      .projects { margin-top: 5px; }
+      .projects li { margin-top: 2.5px; }
+      .projects b { color: var(--ink); font-weight: 600; }
+      .tag { font-family: var(--mono); font-size: 7.6pt; color: var(--muted); margin: 0 0.45em; }
 
-      dl.skills { display: grid; grid-template-columns: 108px 1fr; row-gap: 3.5px; column-gap: 12px; }
-      dl.skills dt { font-size: 8.6pt; font-weight: 600; color: var(--muted); padding-top: 1px; }
+      .articles { margin-top: 4px; }
+      .articles li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 2px; }
+      .articles a { color: var(--ink); }
 
-      .actions { max-width: 210mm; margin: 0 auto 14px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+      dl.rows { display: grid; grid-template-columns: 17% 1fr; column-gap: 1.5%; row-gap: 2px; align-items: baseline; }
+      dl.rows dt { font-weight: 600; color: var(--ink); }
+
+      .actions { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
       .actions a {
         font-size: 9.5pt;
-        font-weight: 560;
-        border: 1px solid #bacac0;
-        border-radius: 999px;
+        border: 1px solid #c3cac5;
+        border-radius: 6px;
         background: #fff;
-        padding: 7px 14px;
+        padding: 6px 12px;
         color: var(--ink);
       }
-      .actions a.primary { background: var(--lime); border-color: transparent; }
-      .actions a:hover { border-color: var(--accent); text-decoration: none; color: var(--ink); }
+      .actions a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .actions a:hover { text-decoration: none; border-color: var(--accent); }
+      .actions a[lang="fa"] { font-family: "CV Vazirmatn", var(--sans); }
+
+      @media screen and (prefers-color-scheme: dark) {
+        /* The sheet stays paper-white; only the ground and the buttons go dark. */
+        body { background: #151918; }
+        .sheet { box-shadow: 0 18px 48px -24px rgb(0 0 0 / 0.7); }
+        .actions a { background: #222826; border-color: #3a423e; color: #e6ebe8; }
+        .actions a.primary { background: #cfe3db; border-color: #cfe3db; color: #0e2a23; }
+        .actions a:focus-visible { outline-color: #9fd3c3; }
+      }
 
       @media print {
-        body { background: #fff; padding: 0; font-size: 9.4pt; line-height: 1.42; }
+        body { background: #fff; padding: 0; font-size: 9.2pt; line-height: 11.9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .sheet { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
         .actions { display: none; }
-        a { color: inherit !important; text-decoration: none !important; }
-        h2 { margin-top: 11px; }
+        a:hover { text-decoration: none; }
+        .role, .projects li, .articles li, dl.rows { break-inside: avoid; }
       }
+
       @media (max-width: 640px) {
+        body { padding: 12px 10px 40px; }
         .sheet { padding: 22px 18px 26px; }
-        .role-head { flex-direction: column; gap: 2px; }
-        dl.skills { grid-template-columns: 1fr; row-gap: 1px; }
-        dl.skills dd { margin-bottom: 6px; }
+        h1 { font-size: 21pt; }
+        .contact { gap: 2px 12px; }
+        .contact .row { display: contents; }
+        .contact .sep { display: none; }
+        .role-head { flex-direction: column; gap: 1px; }
+        .articles li { flex-direction: column; gap: 0; margin-top: 5px; }
+        dl.rows { grid-template-columns: 1fr; row-gap: 0; }
+        dl.rows dd { margin-bottom: 5px; }
       }
     </style>
   </head>
@@ -141,87 +214,101 @@
     <main class="sheet">
       <header>
         <h1>Mohamad Liyaghi</h1>
-        <div class="rule" aria-hidden="true"></div>
-        <p class="title">Software Engineer, AI</p>
-        <p class="contact">
-          <span><a href="mailto:liaghimohamad69@gmail.com">liaghimohamad69@gmail.com</a></span> <span class="sep">|</span> <span><a href="https://mohamad-liyaghi.ir">mohamad-liyaghi.ir</a></span><br />
-          <span><a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a></span> <span class="sep">|</span> <span><a href="https://www.linkedin.com/in/mohamad-liyaghi/">linkedin.com/in/mohamad-liyaghi</a></span> <span class="sep">|</span> <span><a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a></span>
-        </p>
+        <p class="title">Software Engineer, Backend and AI</p>
+        <!--email_off-->
+        <address class="contact">
+          <span class="row"><a href="mailto:liaghimohamad69@gmail.com">liaghimohamad69@gmail.com</a><span class="sep" aria-hidden="true">|</span><a href="https://mohamad-liyaghi.ir">mohamad-liyaghi.ir</a></span>
+          <span class="row"><a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a><span class="sep" aria-hidden="true">|</span><a href="https://www.linkedin.com/in/mohamad-liyaghi/">linkedin.com/in/mohamad-liyaghi</a><span class="sep" aria-hidden="true">|</span><a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a></span>
+        </address>
+        <!--/email_off-->
       </header>
 
-      <h2>Summary</h2>
-      <p>
-        Software engineer with five years of Python, mostly backend, full-stack when the work needs it. I work at
-        Zebracat, an AI video generation company, and write most weeks on Medium about AI engineering: how RAG,
-        prompts, evaluation and model choice hold up in production.
-      </p>
-
-      <h2>Experience</h2>
-      <section class="role">
-        <div class="role-head">
-          <h3>Software Engineer, AI</h3>
-          <span class="dates">Sep 2024 – Present · Remote</span>
-        </div>
-        <p class="org"><strong><a href="https://www.zebracat.ai">Zebracat</a></strong> · AI video generation platform</p>
-        <ul class="bullets">
-          <li>Ship product features end to end, from backend services to the web app people use every day.</li>
-          <li>Turn new AI capabilities into features that survive contact with real users.</li>
-          <li>Look after the boring half of the job: reliability, clear interfaces, and code the next person can change.</li>
-        </ul>
-      </section>
-      <section class="role">
-        <div class="role-head">
-          <h3>Full-Stack Developer</h3>
-          <span class="dates">Jun 2021 – Sep 2024 · Remote</span>
-        </div>
-        <p class="org"><strong>Freelance</strong> · SaaS and consumer web products</p>
-        <ul class="bullets">
-          <li>Took client products from an empty repo to production: data model, API, interface, deploy. Then stayed on for support.</li>
-          <li>Owned the parts a client can't easily check themselves: authentication, access control, and how their data is stored.</li>
-          <li>Handed over with monitoring and tests already in place, so the next developer didn't start blind.</li>
-        </ul>
-        <p class="tech">Django · DRF · FastAPI · React · PostgreSQL · Docker · Nginx</p>
+      <section aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <p>
+          Backend and AI engineer with five years of Python (Django, FastAPI), some Go, and enough React to take a
+          feature from the database to the browser. Currently at Zebracat, an AI video generation company.
+          Open-source backends on GitHub and a weekly Medium series on AI engineering.
+        </p>
       </section>
 
-      <h2>Selected open source</h2>
-      <p class="repo-meta">
-        230 stars across 24 public repositories ·
-        <a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a>
-      </p>
-      <ul class="projects">
-        <li><b><a href="https://github.com/mohamad-liyaghi/FoodAnywhere">FoodAnywhere</a></b> <span class="stars">40 stars</span> — Food delivery: nearby restaurants and orders through the kitchen. PostGIS search, Celery for slow work, tracing end to end.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/fast-commerce">Fast Commerce</a></b> <span class="stars">22 stars</span> — Async store API built for throughput, with clean boundaries, background jobs, and tests that block a bad deploy.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/AcademyMaster">AcademyMaster</a></b> <span class="stars">21 stars</span> — Courses, enrolments and roles for a teaching academy, with scheduled jobs.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/Tsuna-Streaming">Tsuna</a></b> <span class="stars">16 stars</span> — Video and music streaming, with heavy processing kept off the request path.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader">Telegram to Rubika</a></b> <span class="stars">14 stars</span> — Go tool that moves files up to 2 GB between the two platforms directly, saving VPN bandwidth.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/FastQuora">FastQuora</a></b> <span class="stars">11 stars</span> — Questions and answers, with Elasticsearch on the search path and tracing through the cache.</li>
-      </ul>
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <article class="role">
+          <div class="role-head">
+            <h3>Software Engineer, AI</h3>
+            <p class="dates"><time datetime="2024-09">Sep 2024</time> – Present · Remote</p>
+          </div>
+          <p class="org"><strong><a href="https://www.zebracat.ai">Zebracat</a></strong> · AI video generation platform</p>
+          <ul class="bullets">
+            <li>Build features for an AI video generation product across backend services, APIs and the web app.</li>
+            <li>Wrote Zebracat's open-source CLI in Go (<a href="https://github.com/zebracatai/zebracat-cli">github.com/zebracatai/zebracat-cli</a>): make, edit, translate and publish videos from a terminal or CI, with JSON output for coding agents.</li>
+            <li>Published the official Python and TypeScript SDKs (<code>zebracat</code> on PyPI, <code>@zebracat/sdk</code> on npm), generated from the API's OpenAPI spec.</li>
+            <li>Wrote the agent skills and MCP server setup that let Claude Code, Cursor, Codex and Gemini CLI plan and make videos.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <h3>Full-Stack Developer</h3>
+            <p class="dates"><time datetime="2021-06">Jun 2021</time> – <time datetime="2024-09">Sep 2024</time> · Remote</p>
+          </div>
+          <p class="org"><strong>Freelance</strong> · SaaS and consumer web products</p>
+          <ul class="bullets">
+            <li>Built client products from an empty repository to production: data model, API, interface and deployment.</li>
+            <li>Owned authentication, access control and data storage, the parts a client cannot easily review.</li>
+            <li>Handed over each project with tests and monitoring in place, then stayed on for support after launch.</li>
+          </ul>
+          <p class="tech">Django · DRF · FastAPI · React · PostgreSQL · Docker · Nginx</p>
+        </article>
+      </section>
 
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt><dd>Python, Go, TypeScript, SQL, Bash</dd>
-        <dt>Backend</dt><dd>Django, Django REST Framework, FastAPI, Celery, asyncio, REST, WebSockets</dd>
-        <dt>AI</dt><dd>LLM APIs, structured output, tool calling, RAG, vector search, evaluation</dd>
-        <dt>Data</dt><dd>PostgreSQL (incl. PostGIS), Redis, Elasticsearch, MongoDB</dd>
-        <dt>Frontend</dt><dd>React, TypeScript, Tailwind CSS</dd>
-        <dt>Infrastructure</dt><dd>Docker, Kubernetes, GitHub Actions, AWS, Nginx</dd>
-        <dt>Reliability</dt><dd>OpenTelemetry, Prometheus, Grafana, Sentry, Pytest</dd>
-      </dl>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <p class="meta-line">
+          Open source · <!-- STATS:START -->230 stars across 24 public repositories<!-- STATS:END --> ·
+          <a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a>
+        </p>
+        <ul class="projects">
+          <li><b><a href="https://github.com/mohamad-liyaghi/FoodAnywhere">FoodAnywhere</a></b><span class="tag">Python · Django</span>Food delivery backend: restaurant search on PostGIS, order jobs on Celery, tracing with OpenTelemetry and Jaeger, Kubernetes manifests.</li>
+          <li><b><a href="https://github.com/mohamad-liyaghi/fast-commerce">fast-commerce</a></b><span class="tag">Python · FastAPI</span>Store API with Celery background jobs, Redis, PostgreSQL and a test suite that runs in CI.</li>
+          <li><b><a href="https://github.com/mohamad-liyaghi/FastQuora">FastQuora</a></b><span class="tag">Python · FastAPI</span>Q&amp;A API: Elasticsearch for search, Redis for cache, OpenTelemetry and Jaeger for tracing.</li>
+          <li><b><a href="https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader">telegram-to-rubika-uploader</a></b><span class="tag">Go</span>Sends files up to 2 GB from Telegram straight to Rubika, so nobody uploads the same file twice.</li>
+          <li><b><a href="https://github.com/mohamad-liyaghi/web-orchestrator">web-orchestrator</a></b><span class="tag">TypeScript</span>Browser instrument played by hand and face tracking (MediaPipe, Tone.js), all on device. Live at <a href="https://mohamad-liyaghi.ir/web-orchestrator/">mohamad-liyaghi.ir/web-orchestrator</a>.</li>
+        </ul>
+      </section>
 
-      <h2>Writing</h2>
-      <p>
-        An AI engineering series on Medium, new posts most weeks. Recent:
-        <a href="https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209">Stop Treating RAG and AI Agents Like Magic</a> (Nov 2026),
-        <a href="https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9">Stop Treating Prompt Engineering Like Guesswork</a> (Nov 2026),
-        <a href="https://medium.com/@el_mohamad/stop-choosing-llms-by-leaderboard-scores-136ffd1dffec">Stop Choosing LLMs by Leaderboard Scores</a> (Nov 2026).
-        Archive: <a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a>
-      </p>
+      <section aria-labelledby="writing">
+        <h2 id="writing">Writing</h2>
+        <p>A weekly series on AI engineering, on Medium since October 2026. All posts: <a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a></p>
+        <ul class="articles">
+          <!-- ARTICLES:START -->
+          <li><a href="https://medium.com/@el_mohamad/stop-counting-training-examples-2341b33a56fd">Stop Counting Training Examples</a> <time datetime="2026-12-05">Dec 5, 2026</time></li>
+          <li><a href="https://medium.com/@el_mohamad/stop-fine-tuning-llms-before-you-know-what-failed-6e3a1eddb2f0">Stop Fine-Tuning LLMs Before You Know What Failed</a> <time datetime="2026-11-28">Nov 28, 2026</time></li>
+          <li><a href="https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209">Stop Treating RAG and AI Agents Like Magic</a> <time datetime="2026-11-21">Nov 21, 2026</time></li>
+          <li><a href="https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9">Stop Treating Prompt Engineering Like Guesswork</a> <time datetime="2026-11-14">Nov 14, 2026</time></li>
+          <!-- ARTICLES:END -->
+        </ul>
+      </section>
 
-      <h2>Education &amp; languages</h2>
-      <dl class="skills">
-        <dt>Education</dt><dd>B.Sc. Computer Science</dd>
-        <dt>Languages</dt><dd>Persian — native · English — professional working proficiency</dd>
-      </dl>
+      <section aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <dl class="rows">
+          <dt>Languages</dt><dd>Python, Go, TypeScript, SQL, Bash</dd>
+          <dt>Backend</dt><dd>Django, Django REST Framework, FastAPI, Celery, asyncio, REST APIs, WebSockets, Pytest</dd>
+          <dt>AI</dt><dd>LLM APIs, structured output, tool calling, RAG, vector search, evaluation, MCP</dd>
+          <dt>Data</dt><dd>PostgreSQL, PostGIS, Redis, Elasticsearch, MongoDB</dd>
+          <dt>Infrastructure</dt><dd>Docker, Kubernetes, GitHub Actions, AWS, Nginx, OpenTelemetry, Prometheus, Grafana, Sentry</dd>
+          <dt>Frontend</dt><dd>React, Tailwind CSS</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <dl class="rows">
+          <dt>Degree</dt><dd>B.Sc. Computer Science</dd>
+          <dt>Spoken languages</dt><dd>Persian (native), English (professional)</dd>
+        </dl>
+      </section>
     </main>
   </body>
 </html>

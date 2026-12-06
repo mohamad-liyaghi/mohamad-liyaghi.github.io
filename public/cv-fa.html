@@ -6,134 +6,209 @@
     <title>محمد لیاقی، رزومه</title>
     <meta
       name="description"
-      content="رزومهٔ محمد لیاقی، مهندس نرم‌افزار در Zebracat. پنج سال Python، بک‌اند و هوش مصنوعی، پروژه‌های متن‌باز Django و FastAPI."
+      content="رزومهٔ محمد لیاقی، مهندس نرم‌افزار در Zebracat. پنج سال Python، بک‌اند و هوش مصنوعی، پروژه‌های متن‌باز Django و FastAPI، و مجموعه‌ای هفتگی دربارهٔ مهندسی هوش مصنوعی."
     />
-    <meta name="theme-color" content="#eff3ee" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151918" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://mohamad-liyaghi.ir/cv-fa.html" />
     <link rel="alternate" hreflang="en" href="https://mohamad-liyaghi.ir/cv.html" />
     <link rel="alternate" hreflang="fa" href="https://mohamad-liyaghi.ir/cv-fa.html" />
-    <link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" hreflang="x-default" href="https://mohamad-liyaghi.ir/cv.html" />
+    <link rel="alternate" type="application/pdf" href="https://mohamad-liyaghi.ir/Mohamad_Liyaghi_CV_FA.pdf" title="رزومه (PDF)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="محمد لیاقی، رزومه" />
+    <meta property="og:description" content="مهندس نرم‌افزار (بک‌اند و هوش مصنوعی). پنج سال Python (Django و FastAPI)، کمی Go، و مجموعه‌ای هفتگی دربارهٔ مهندسی هوش مصنوعی." />
+    <meta property="og:url" content="https://mohamad-liyaghi.ir/cv-fa.html" />
+    <meta property="og:image" content="https://mohamad-liyaghi.ir/og-cover.png" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="profile:first_name" content="Mohamad" />
+    <meta property="profile:last_name" content="Liyaghi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mohamad-liyaghi.ir/og-cover.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://mohamad-liyaghi.ir/cv-fa.html",
+        "inLanguage": "fa",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Mohamad Liyaghi",
+          "alternateName": "محمد لیاقی",
+          "jobTitle": "Software Engineer",
+          "worksFor": { "@type": "Organization", "name": "Zebracat", "url": "https://www.zebracat.ai" },
+          "url": "https://mohamad-liyaghi.ir",
+          "email": "mailto:liaghimohamad69@gmail.com",
+          "sameAs": [
+            "https://github.com/mohamad-liyaghi",
+            "https://www.linkedin.com/in/mohamad-liyaghi/",
+            "https://medium.com/@el_mohamad"
+          ],
+          "knowsAbout": ["Python", "Django", "FastAPI", "Go", "LLM applications", "RAG"]
+        }
+      }
+    </script>
+
+    <link rel="preload" href="/cv-fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      /* Mirrors cv/cv-fa.tex, which is canonical. Colours are the site's light theme. */
+      /* The HTML twin of cv/cv-fa.tex, which is the source of truth: same copy,
+         same faces, same colours. It prints to one A4 page. */
       @font-face {
-        font-family: "Vazirmatn";
-        src: url("/fonts/vazirmatn-arabic.woff2") format("woff2");
-        font-weight: 100 900;
+        font-family: "CV Vazirmatn";
+        src: url("/cv-fonts/Vazirmatn-Regular.woff2") format("woff2");
+        font-weight: 400;
         font-display: swap;
-        unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+        unicode-range: U+0600-06FF, U+00AB, U+00BB, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
       }
       @font-face {
-        font-family: "Mona Sans";
-        src: url("/fonts/mona-sans-latin.woff2") format("woff2");
-        font-weight: 200 900;
-        font-stretch: 75% 125%;
+        font-family: "CV Vazirmatn";
+        src: url("/cv-fonts/Vazirmatn-Bold.woff2") format("woff2");
+        font-weight: 600 700;
         font-display: swap;
+        unicode-range: U+0600-06FF, U+00AB, U+00BB, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
       }
-      @page { size: A4; margin: 12mm 14mm; }
+      @font-face { font-family: "CV Archivo"; src: url("/cv-fonts/Archivo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "CV Archivo"; src: url("/cv-fonts/Archivo-SemiBold.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+      @font-face { font-family: "CV Mono"; src: url("/cv-fonts/JetBrainsMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @page { size: A4; margin: 14mm; }
       :root {
-        --ink: #0d1b17;
-        --body: #33443d;
-        --muted: #4c5f57;
-        --accent: #466f00;
-        --lime: #c8f06b;
-        --hairline: #d3ddd6;
-        --ground: #eff3ee;
+        --ink: #121614;
+        --body: #2b302d;
+        --muted: #5a625d;
+        --accent: #1f5c4e;
+        --hairline: #cdd3cf;
+        --ground: #eef0ee;
+        --sans: "CV Vazirmatn", "CV Archivo", ui-sans-serif, system-ui, sans-serif;
+        --mono: "CV Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         background: var(--ground);
         color: var(--body);
-        font-family: "Vazirmatn", "Mona Sans", ui-sans-serif, system-ui, sans-serif;
-        font-size: 10pt;
-        line-height: 1.85;
-        padding: 28px 16px 64px;
+        font-family: var(--sans);
+        font-size: 9.8pt;
+        line-height: 1.7;
+        padding: 24px 16px 56px;
         -webkit-font-smoothing: antialiased;
       }
       .sheet {
         max-width: 210mm;
         margin: 0 auto;
         background: #fff;
-        padding: 16mm 15mm 14mm;
-        border-radius: 14px;
-        box-shadow: 0 30px 70px -40px rgb(13 27 23 / 0.35);
+        padding: 14mm;
+        border-radius: 6px;
+        box-shadow: 0 1px 2px rgb(18 22 20 / 0.06), 0 18px 48px -24px rgb(18 22 20 / 0.28);
       }
       a { color: inherit; text-decoration: none; }
-      a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-      .ltr { direction: ltr; unicode-bidi: isolate; }
+      a:hover { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+      /* A Latin run inside Persian text: isolated, so digits and punctuation stay put. */
+      bdi, .ltr { unicode-bidi: isolate; direction: ltr; }
 
-      h1 { font-size: 26pt; font-weight: 820; line-height: 1.2; color: var(--ink); }
-      .rule { width: 54px; height: 3px; border-radius: 2px; background: var(--lime); margin: 8px 0 8px; }
-      .title { font-size: 12pt; font-weight: 700; color: var(--ink); }
-      .contact { margin-top: 4px; font-family: "Mona Sans", sans-serif; font-size: 8.6pt; line-height: 1.8; color: var(--muted); }
-      .contact span { white-space: nowrap; }
-      .sep { color: var(--hairline); margin: 0 2px; }
+      h1 { font-size: 24pt; font-weight: 700; line-height: 1.25; color: var(--ink); }
+      .title { font-size: 11pt; color: var(--accent); }
+      .contact {
+        margin-top: 4px;
+        font-style: normal;
+        font-family: var(--mono);
+        font-size: 7.9pt;
+        line-height: 1.6;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .contact .row { display: flex; flex-wrap: wrap; width: 100%; }
+      .contact .sep { padding: 0 0.7em; }
 
-      h2 { margin-top: 14px; font-size: 10pt; font-weight: 800; color: var(--accent); padding-bottom: 2px; border-bottom: 1px solid var(--hairline); }
-      h2 + * { margin-top: 7px; }
+      h2 {
+        margin-top: 10px;
+        font-size: 9.6pt;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--accent);
+        padding-bottom: 1px;
+        border-bottom: 0.6pt solid var(--hairline);
+      }
+      h2 + * { margin-top: 5px; }
 
       .role-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-      h3 { font-size: 11.5pt; font-weight: 750; color: var(--ink); }
-      .dates { font-size: 8.6pt; color: var(--muted); white-space: nowrap; }
+      h3 { font-size: 10.8pt; font-weight: 700; color: var(--ink); }
+      .dates { font-size: 8pt; color: var(--muted); white-space: nowrap; }
       .org { color: var(--muted); }
-      .org strong { color: var(--accent); font-weight: 700; }
+      .org strong { color: var(--ink); font-weight: 700; }
+      ul.bullets { list-style: none; margin-top: 3px; }
+      ul.bullets li { position: relative; padding-right: 1.1em; margin-top: 1px; }
+      ul.bullets li::before { content: "•"; position: absolute; right: 0; color: var(--muted); }
+      .tech { margin-top: 4px; font-family: var(--mono); font-size: 7.4pt; color: var(--muted); direction: ltr; text-align: right; }
+      .role + .role { margin-top: 8px; }
+      .mono { font-family: var(--mono); font-size: 0.86em; }
 
-      ul.bullets { list-style: none; margin-top: 4px; }
-      ul.bullets li { position: relative; padding-right: 15px; margin-top: 2px; }
-      ul.bullets li::before {
-        content: "";
-        position: absolute;
-        right: 0;
-        top: 0.8em;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
-      .tech { margin-top: 5px; font-family: "Mona Sans", sans-serif; font-size: 8.4pt; color: var(--muted); }
-      .role + .role { margin-top: 10px; }
+      .meta-line { font-size: 8pt; color: var(--muted); }
+      .meta-line a { font-family: var(--mono); font-size: 7.6pt; }
+      .projects, .articles { list-style: none; }
+      .projects { margin-top: 4px; }
+      .projects li { margin-top: 1.5px; }
+      .projects b { color: var(--ink); font-weight: 600; font-family: "CV Archivo", var(--sans); }
+      .tag { font-family: var(--mono); font-size: 7.4pt; color: var(--muted); margin: 0 0.45em; }
 
-      .repo-meta { font-size: 8.6pt; color: var(--muted); }
-      .projects { list-style: none; margin-top: 6px; }
-      .projects li { margin-top: 2px; }
-      .projects b { color: var(--ink); font-weight: 700; font-family: "Mona Sans", sans-serif; }
-      .stars { font-size: 8.4pt; color: var(--muted); }
+      .articles { margin-top: 3px; }
+      .articles li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 1px; }
+      .articles a { color: var(--ink); }
+      .articles time { font-size: 8pt; color: var(--muted); white-space: nowrap; }
 
-      dl.skills { display: grid; grid-template-columns: 96px 1fr; row-gap: 2px; column-gap: 12px; }
-      dl.skills dt { font-size: 9pt; font-weight: 700; color: var(--muted); }
-      dl.skills dd.latin { font-family: "Mona Sans", sans-serif; direction: ltr; text-align: right; }
+      dl.rows { display: grid; grid-template-columns: 17% 1fr; column-gap: 1.5%; row-gap: 1px; align-items: baseline; }
+      dl.rows dt { font-weight: 700; color: var(--ink); }
 
-      .actions { max-width: 210mm; margin: 0 auto 14px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+      .actions { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
       .actions a {
         font-size: 9.5pt;
-        font-weight: 600;
-        border: 1px solid #bacac0;
-        border-radius: 999px;
+        border: 1px solid #c3cac5;
+        border-radius: 6px;
         background: #fff;
-        padding: 6px 14px;
+        padding: 5px 12px;
         color: var(--ink);
       }
-      .actions a.primary { background: var(--lime); border-color: transparent; }
-      .actions a:hover { border-color: var(--accent); text-decoration: none; color: var(--ink); }
+      .actions a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .actions a:hover { text-decoration: none; border-color: var(--accent); }
+
+      @media screen and (prefers-color-scheme: dark) {
+        /* The sheet stays paper-white; only the ground and the buttons go dark. */
+        body { background: #151918; }
+        .sheet { box-shadow: 0 18px 48px -24px rgb(0 0 0 / 0.7); }
+        .actions a { background: #222826; border-color: #3a423e; color: #e6ebe8; }
+        .actions a.primary { background: #cfe3db; border-color: #cfe3db; color: #0e2a23; }
+        .actions a:focus-visible { outline-color: #9fd3c3; }
+      }
 
       @media print {
-        body { background: #fff; padding: 0; font-size: 9.2pt; line-height: 1.7; }
+        body { background: #fff; padding: 0; font-size: 9pt; line-height: 12.8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .sheet { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
         .actions { display: none; }
-        a { color: inherit !important; text-decoration: none !important; }
+        a:hover { text-decoration: none; }
+        .role, .projects li, .articles li, dl.rows { break-inside: avoid; }
       }
+
       @media (max-width: 640px) {
+        body { padding: 12px 10px 40px; }
         .sheet { padding: 22px 18px 26px; }
+        h1 { font-size: 21pt; }
+        .contact { gap: 2px 12px; }
+        .contact .row { display: contents; }
+        .contact .sep { display: none; }
         .role-head { flex-direction: column; gap: 0; }
-        dl.skills { grid-template-columns: 1fr; row-gap: 0; }
-        dl.skills dd { margin-bottom: 6px; }
+        .articles li { flex-direction: column; gap: 0; margin-top: 5px; }
+        dl.rows { grid-template-columns: 1fr; row-gap: 0; }
+        dl.rows dd { margin-bottom: 5px; }
       }
     </style>
   </head>
   <body>
     <nav class="actions" aria-label="رزومه">
-      <a class="primary" href="/Mohamad_Liyaghi_CV_FA.pdf" download>دریافت PDF</a>
+      <a class="primary" href="/Mohamad_Liyaghi_CV_FA.pdf" download>دریافت <bdi>PDF</bdi></a>
       <a href="/cv.html" hreflang="en" lang="en">English</a>
       <a href="/fa/">بازگشت به سایت</a>
     </nav>
@@ -141,86 +216,102 @@
     <main class="sheet">
       <header>
         <h1>محمد لیاقی</h1>
-        <div class="rule" aria-hidden="true"></div>
-        <p class="title">مهندس نرم‌افزار، هوش مصنوعی</p>
-        <p class="contact ltr" style="text-align: right">
-          <span><a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a></span> <span class="sep">|</span> <span><a href="https://www.linkedin.com/in/mohamad-liyaghi/">linkedin.com/in/mohamad-liyaghi</a></span> <span class="sep">|</span> <span><a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a></span><br />
-          <span><a href="https://mohamad-liyaghi.ir">mohamad-liyaghi.ir</a></span> <span class="sep">|</span> <span><a href="mailto:liaghimohamad69@gmail.com">liaghimohamad69@gmail.com</a></span>
-        </p>
+        <p class="title">مهندس نرم‌افزار (بک‌اند و هوش مصنوعی)</p>
+        <!--email_off-->
+        <address class="contact">
+          <span class="row"><bdi><a href="mailto:liaghimohamad69@gmail.com">liaghimohamad69@gmail.com</a></bdi><span class="sep" aria-hidden="true">|</span><bdi><a href="https://mohamad-liyaghi.ir">mohamad-liyaghi.ir</a></bdi></span>
+          <span class="row"><bdi><a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a></bdi><span class="sep" aria-hidden="true">|</span><bdi><a href="https://www.linkedin.com/in/mohamad-liyaghi/">linkedin.com/in/mohamad-liyaghi</a></bdi><span class="sep" aria-hidden="true">|</span><bdi><a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a></bdi></span>
+        </address>
+        <!--/email_off-->
       </header>
 
-      <h2>خلاصه</h2>
-      <p>
-        مهندس نرم‌افزارم با پنج سال تجربهٔ Python، بیشتر در بک‌اند، و تمام‌پشته هر جا کار لازم داشته باشد. در
-        Zebracat، شرکتی که با هوش مصنوعی ویدیو می‌سازد، کار می‌کنم و تقریباً هر هفته در Medium دربارهٔ مهندسی هوش
-        مصنوعی می‌نویسم: اینکه RAG، پرامپت، ارزیابی و انتخاب مدل در محیط واقعی چطور از پس کار برمی‌آیند.
-      </p>
-
-      <h2>تجربهٔ کاری</h2>
-      <section class="role">
-        <div class="role-head">
-          <h3>مهندس نرم‌افزار، هوش مصنوعی</h3>
-          <span class="dates">شهریور ۱۴۰۳ — اکنون · دورکاری</span>
-        </div>
-        <p class="org"><strong><a href="https://www.zebracat.ai">Zebracat</a></strong> · پلتفرم ساخت ویدیو با هوش مصنوعی</p>
-        <ul class="bullets">
-          <li>قابلیت‌های محصول را از سر تا ته می‌سازم، از سرویس‌های بک‌اند تا وب‌اپی که کاربران هر روز با آن کار می‌کنند.</li>
-          <li>توانایی‌های تازهٔ هوش مصنوعی را به قابلیت‌هایی تبدیل می‌کنم که در برخورد با کاربر واقعی هم سرپا بمانند.</li>
-          <li>نیمهٔ کم‌سروصدای کار برایم مهم است: پایداری، رابط‌های روشن، و کدی که نفر بعدی بتواند تغییرش بدهد.</li>
-        </ul>
-      </section>
-      <section class="role">
-        <div class="role-head">
-          <h3>توسعه‌دهندهٔ تمام‌پشته</h3>
-          <span class="dates">خرداد ۱۴۰۰ — شهریور ۱۴۰۳ · دورکاری</span>
-        </div>
-        <p class="org"><strong>فریلنس</strong> · محصولات وب و SaaS</p>
-        <ul class="bullets">
-          <li>محصول کارفرما را از مخزن خالی تا محیط عملیاتی بردم: مدل داده، API، رابط کاربری، استقرار؛ و بعد هم برای پشتیبانی ماندم.</li>
-          <li>مسئول بخش‌هایی بودم که کارفرما به‌راحتی نمی‌تواند خودش بررسی کند: احراز هویت، کنترل دسترسی، و نحوهٔ نگهداری داده‌ها.</li>
-          <li>پروژه را با پایش و تست آماده تحویل دادم تا توسعه‌دهندهٔ بعدی کورکورانه شروع نکند.</li>
-        </ul>
-        <p class="tech ltr" style="text-align: right">Django · DRF · FastAPI · React · PostgreSQL · Docker · Nginx</p>
+      <section aria-labelledby="summary">
+        <h2 id="summary">خلاصه</h2>
+        <p>
+          مهندس نرم‌افزار با پنج سال تجربهٔ <bdi>Python</bdi> (<bdi>Django</bdi> و <bdi>FastAPI</bdi>)، کمی <bdi>Go</bdi>، و آن‌قدر
+          <bdi>React</bdi> که یک قابلیت را از پایگاه داده تا مرورگر خودم تحویل بدهم. در حال حاضر در <bdi>Zebracat</bdi> کار
+          می‌کنم، شرکتی که با هوش مصنوعی ویدیو می‌سازد. بک‌اندهایم را متن‌باز منتشر می‌کنم و هر هفته در <bdi>Medium</bdi>
+          دربارهٔ مهندسی هوش مصنوعی می‌نویسم.
+        </p>
       </section>
 
-      <h2>پروژه‌های متن‌باز منتخب</h2>
-      <p class="repo-meta">
-        ۲۳۰ ستاره در ۲۴ مخزن عمومی ·
-        <a class="ltr" href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a>
-      </p>
-      <ul class="projects">
-        <li><b><a href="https://github.com/mohamad-liyaghi/FoodAnywhere">FoodAnywhere</a></b> <span class="stars">۴۰ ستاره</span> — سفارش غذا: رستوران‌های نزدیک و سفارش تا آشپزخانه. جست‌وجوی PostGIS، کارهای کند با Celery، ردگیری از اول تا آخر.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/fast-commerce">Fast Commerce</a></b> <span class="stars">۲۲ ستاره</span> — API فروشگاهی ناهمگام برای بار بالا، با مرزهای تمیز، کارهای پس‌زمینه، و تست‌هایی که جلوی استقرار خراب را می‌گیرند.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/AcademyMaster">AcademyMaster</a></b> <span class="stars">۲۱ ستاره</span> — دوره‌ها، ثبت‌نام‌ها و نقش‌های یک آموزشگاه، با کارهای زمان‌بندی‌شده.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/Tsuna-Streaming">Tsuna</a></b> <span class="stars">۱۶ ستاره</span> — پخش ویدیو و موسیقی، با پردازش سنگینِ بیرون از مسیر درخواست.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader">Telegram to Rubika</a></b> <span class="stars">۱۴ ستاره</span> — ابزار Go برای انتقال مستقیم فایل تا ۲ گیگابایت میان دو پلتفرم، برای صرفه‌جویی در حجم VPN.</li>
-        <li><b><a href="https://github.com/mohamad-liyaghi/FastQuora">FastQuora</a></b> <span class="stars">۱۱ ستاره</span> — پرسش و پاسخ، با Elasticsearch در مسیر جست‌وجو و ردگیری تا لایهٔ کش.</li>
-      </ul>
+      <section aria-labelledby="experience">
+        <h2 id="experience">سوابق کاری</h2>
+        <article class="role">
+          <div class="role-head">
+            <h3>مهندس نرم‌افزار (هوش مصنوعی)</h3>
+            <p class="dates"><time datetime="2024-09">شهریور ۱۴۰۳</time> تا اکنون · دورکار</p>
+          </div>
+          <p class="org"><strong><bdi><a href="https://www.zebracat.ai">Zebracat</a></bdi></strong> · پلتفرم ساخت ویدیو با هوش مصنوعی</p>
+          <ul class="bullets">
+            <li>قابلیت‌های یک محصول ساخت ویدیو با هوش مصنوعی را در سرویس‌های بک‌اند، <bdi>API</bdi> و وب‌اپلیکیشن آن می‌سازم.</li>
+            <li>ابزار خط فرمان متن‌باز <bdi>Zebracat</bdi> را با <bdi>Go</bdi> نوشتم (<bdi class="mono"><a href="https://github.com/zebracatai/zebracat-cli">github.com/zebracatai/zebracat-cli</a></bdi>): ساخت، ویرایش، ترجمه و انتشار ویدیو از ترمینال یا <bdi>CI</bdi>، با خروجی <bdi>JSON</bdi> برای ایجنت‌های کدنویسی.</li>
+            <li><bdi>SDK</bdi>‌های رسمی <bdi>Python</bdi> و <bdi>TypeScript</bdi> را منتشر کردم (<bdi class="mono">zebracat</bdi> در <bdi>PyPI</bdi> و <bdi class="mono">@zebracat/sdk</bdi> در <bdi>npm</bdi>) که از روی مشخصات <bdi>OpenAPI</bdi> همان <bdi>API</bdi> ساخته می‌شوند.</li>
+            <li>مهارت‌های ایجنت و تنظیمات سرور <bdi>MCP</bdi> را نوشتم تا <bdi>Claude Code</bdi>، <bdi>Cursor</bdi>، <bdi>Codex</bdi> و <bdi>Gemini CLI</bdi> بتوانند ویدیو طراحی کنند و بسازند.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <h3>توسعه‌دهندهٔ فول‌استک</h3>
+            <p class="dates"><time datetime="2021-06">خرداد ۱۴۰۰</time> تا <time datetime="2024-09">شهریور ۱۴۰۳</time> · دورکار</p>
+          </div>
+          <p class="org"><strong>فریلنس</strong> · محصولات وب و <bdi>SaaS</bdi></p>
+          <ul class="bullets">
+            <li>محصول کارفرما را از مخزن خالی به محیط عملیاتی رساندم: مدل داده، <bdi>API</bdi>، رابط کاربری و استقرار.</li>
+            <li>احراز هویت، کنترل دسترسی و نگهداری داده‌ها با من بود؛ بخش‌هایی که کارفرما خودش به‌راحتی نمی‌تواند بررسی کند.</li>
+            <li>هر پروژه را با تست و پایش تحویل دادم و بعد از انتشار هم برای پشتیبانی ماندم.</li>
+          </ul>
+          <p class="tech" lang="en">Django · DRF · FastAPI · React · PostgreSQL · Docker · Nginx</p>
+        </article>
+      </section>
 
-      <h2>مهارت‌ها</h2>
-      <dl class="skills">
-        <dt>زبان‌ها</dt><dd class="latin">Python, Go, TypeScript, SQL, Bash</dd>
-        <dt>بک‌اند</dt><dd class="latin">Django, Django REST Framework, FastAPI, Celery, asyncio, REST, WebSockets</dd>
-        <dt>هوش مصنوعی</dt><dd>LLM APIs، خروجی ساخت‌یافته، فراخوانی ابزار، RAG، جست‌وجوی برداری، ارزیابی</dd>
-        <dt>داده</dt><dd class="latin">PostgreSQL (PostGIS), Redis, Elasticsearch, MongoDB</dd>
-        <dt>فرانت‌اند</dt><dd class="latin">React, TypeScript, Tailwind CSS</dd>
-        <dt>زیرساخت</dt><dd class="latin">Docker, Kubernetes, GitHub Actions, AWS, Nginx</dd>
-        <dt>پایداری</dt><dd class="latin">OpenTelemetry, Prometheus, Grafana, Sentry, Pytest</dd>
-      </dl>
+      <section aria-labelledby="projects">
+        <h2 id="projects">پروژه‌های متن‌باز</h2>
+        <p class="meta-line">
+          <!-- STATS:START -->۲۳۰ ستاره در ۲۴ مخزن عمومی<!-- STATS:END --> ·
+          <bdi><a href="https://github.com/mohamad-liyaghi">github.com/mohamad-liyaghi</a></bdi>
+        </p>
+        <ul class="projects">
+          <li><b><bdi><a href="https://github.com/mohamad-liyaghi/FoodAnywhere">FoodAnywhere</a></bdi></b><bdi class="tag">Python · Django</bdi>بک‌اند سفارش غذا: جست‌وجوی رستوران‌های نزدیک با <bdi>PostGIS</bdi>، پردازش سفارش با <bdi>Celery</bdi>، <bdi>tracing</bdi> با <bdi>OpenTelemetry</bdi> و <bdi>Jaeger</bdi>، و مانیفست‌های <bdi>Kubernetes</bdi>.</li>
+          <li><b><bdi><a href="https://github.com/mohamad-liyaghi/fast-commerce">fast-commerce</a></bdi></b><bdi class="tag">Python · FastAPI</bdi><bdi>API</bdi> فروشگاه با کارهای پس‌زمینه روی <bdi>Celery</bdi>، <bdi>Redis</bdi>، <bdi>PostgreSQL</bdi>، و تست‌هایی که در <bdi>CI</bdi> اجرا می‌شوند.</li>
+          <li><b><bdi><a href="https://github.com/mohamad-liyaghi/FastQuora">FastQuora</a></bdi></b><bdi class="tag">Python · FastAPI</bdi><bdi>API</bdi> پرسش و پاسخ: جست‌وجو با <bdi>Elasticsearch</bdi>، کش با <bdi>Redis</bdi>، و <bdi>tracing</bdi> با <bdi>OpenTelemetry</bdi> و <bdi>Jaeger</bdi>.</li>
+          <li><b><bdi><a href="https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader">telegram-to-rubika-uploader</a></bdi></b><bdi class="tag">Go</bdi>فایل‌های تا ۲ گیگابایت را مستقیم از تلگرام به روبیکا می‌فرستد تا کسی یک فایل را دو بار آپلود نکند.</li>
+          <li><b><bdi><a href="https://github.com/mohamad-liyaghi/web-orchestrator">web-orchestrator</a></bdi></b><bdi class="tag">TypeScript</bdi>سازی در مرورگر که با حرکت دست و صورت نواخته می‌شود (<bdi>MediaPipe</bdi> و <bdi>Tone.js</bdi>) و همه‌چیزش روی دستگاه خود کاربر اجرا می‌شود. نسخهٔ زنده: <bdi><a href="https://mohamad-liyaghi.ir/web-orchestrator/">mohamad-liyaghi.ir/web-orchestrator</a></bdi></li>
+        </ul>
+      </section>
 
-      <h2>نوشته‌ها</h2>
-      <p>
-        مجموعه‌ای دربارهٔ مهندسی هوش مصنوعی در Medium (به انگلیسی)، تقریباً هر هفته یک نوشتهٔ تازه. تازه‌ترین‌ها:
-        <a class="ltr" lang="en" href="https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209">Stop Treating RAG and AI Agents Like Magic</a> (آبان ۱۴۰۵)،
-        <a class="ltr" lang="en" href="https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9">Stop Treating Prompt Engineering Like Guesswork</a> (آبان ۱۴۰۵).
-        آرشیو کامل: <a class="ltr" href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a>
-      </p>
+      <section aria-labelledby="writing">
+        <h2 id="writing">نوشته‌ها</h2>
+        <p>مجموعه‌ای هفتگی دربارهٔ مهندسی هوش مصنوعی در <bdi>Medium</bdi>، به انگلیسی، از مهر ۱۴۰۵. همهٔ نوشته‌ها: <bdi><a href="https://medium.com/@el_mohamad">medium.com/@el_mohamad</a></bdi></p>
+        <ul class="articles">
+          <!-- ARTICLES:START -->
+          <li><a href="https://medium.com/@el_mohamad/stop-counting-training-examples-2341b33a56fd" lang="en" dir="ltr">Stop Counting Training Examples</a> <time datetime="2026-12-05">۱۴ آذر ۱۴۰۵</time></li>
+          <li><a href="https://medium.com/@el_mohamad/stop-fine-tuning-llms-before-you-know-what-failed-6e3a1eddb2f0" lang="en" dir="ltr">Stop Fine-Tuning LLMs Before You Know What Failed</a> <time datetime="2026-11-28">۷ آذر ۱۴۰۵</time></li>
+          <li><a href="https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209" lang="en" dir="ltr">Stop Treating RAG and AI Agents Like Magic</a> <time datetime="2026-11-21">۳۰ آبان ۱۴۰۵</time></li>
+          <li><a href="https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9" lang="en" dir="ltr">Stop Treating Prompt Engineering Like Guesswork</a> <time datetime="2026-11-14">۲۳ آبان ۱۴۰۵</time></li>
+          <!-- ARTICLES:END -->
+        </ul>
+      </section>
 
-      <h2>تحصیلات و زبان</h2>
-      <dl class="skills">
-        <dt>تحصیلات</dt><dd>کارشناسی علوم کامپیوتر</dd>
-        <dt>زبان</dt><dd>فارسی — زبان مادری · انگلیسی — در حد کار حرفه‌ای</dd>
-      </dl>
+      <section aria-labelledby="skills">
+        <h2 id="skills">مهارت‌ها</h2>
+        <dl class="rows">
+          <dt>زبان برنامه‌نویسی</dt><dd><bdi>Python, Go, TypeScript, SQL, Bash</bdi></dd>
+          <dt>بک‌اند</dt><dd><bdi>Django, Django REST Framework, FastAPI, Celery, asyncio, REST APIs, WebSockets, Pytest</bdi></dd>
+          <dt>هوش مصنوعی</dt><dd><bdi>LLM APIs, structured output, tool calling, RAG, vector search, evaluation, MCP</bdi></dd>
+          <dt>داده</dt><dd><bdi>PostgreSQL, PostGIS, Redis, Elasticsearch, MongoDB</bdi></dd>
+          <dt>زیرساخت</dt><dd><bdi>Docker, Kubernetes, GitHub Actions, AWS, Nginx, OpenTelemetry, Prometheus, Grafana, Sentry</bdi></dd>
+          <dt>فرانت‌اند</dt><dd><bdi>React, Tailwind CSS</bdi></dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="education">
+        <h2 id="education">تحصیلات</h2>
+        <dl class="rows">
+          <dt>مدرک</dt><dd>کارشناسی علوم کامپیوتر</dd>
+          <dt>زبان‌ها</dt><dd>فارسی (زبان مادری)، انگلیسی (مسلط در محیط کاری)</dd>
+        </dl>
+      </section>
     </main>
   </body>
 </html>
