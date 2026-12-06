@@ -224,7 +224,7 @@ $("[data-lang]").forEach((box) => {
   btn.addEventListener("click", () => {
     const o = btn.getAttribute("aria-expanded") !== "true";
     set(o);
-    if (o) (box.querySelector<HTMLElement>("[aria-current]") ?? items[0])?.focus();
+    if (o) setTimeout(() => (box.querySelector<HTMLElement>("[aria-current]") ?? items[0])?.focus(), 40);
   });
   box.addEventListener("keydown", (e) => {
     const i = items.indexOf(doc.activeElement as HTMLAnchorElement);

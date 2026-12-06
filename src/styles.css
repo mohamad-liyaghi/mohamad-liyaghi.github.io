@@ -695,3 +695,6 @@ img.cover{filter:url(#cobalt)}
 [dir="rtl"] .soc b,[dir="rtl"] .pr b{font-family:var(--sans)}
 .art__frame,.art__body{max-width:none}
 .pd__dia .dia{max-width:820px;margin-inline:auto}
+.dia__wrap--big{padding:clamp(12px,3vw,40px)}
+.dia__wrap--big .dia{max-width:880px}
+@media (max-width:620px){.brand .brand__mark{display:grid}}
