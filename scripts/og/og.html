@@ -42,7 +42,7 @@
 
   .copy { position: absolute; top: 60px; bottom: 58px; inset-inline-start: 72px; width: 560px; display: flex; flex-direction: column; }
   .who { display: flex; align-items: center; gap: 16px; }
-  .who svg { width: 52px; height: 52px; flex: none; border-radius: 50%; box-shadow: 0 10px 34px -8px rgba(var(--glow), .9); }
+  .who svg { width: 52px; height: 52px; flex: none; filter: drop-shadow(0 6px 18px rgba(var(--glow), .75)); }
   .who span { font-size: 29px; font-weight: 600; letter-spacing: -.02em; }
   [dir="rtl"] .who span { letter-spacing: 0; font-weight: 700; }
 
@@ -107,7 +107,7 @@
   document.documentElement.dir = c.dir;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  $(".m").outerHTML = MARK.mark({ tile: "none", disc: 1 });
+  $(".m").outerHTML = MARK.mark();
   $(".n").textContent = c.name;
   $(".r").innerHTML = c.role; // trusted, from copy.js: only <b>
   // Never break inside a hyphenated word ("KI-Entwickler", "AI-инженер").

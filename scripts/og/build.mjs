@@ -3,12 +3,12 @@
   Renders every icon and share image the site ships, from mark.js, copy.js,
   og.html and icon.html in this folder:
 
-    public/favicon.svg            the mark, vector (disc fills the square)
-    public/favicon.ico            16 and 32 px PNGs in one ICO
+    public/favicon.svg            the mark cut for 16 px, light/dark aware
+    public/favicon.ico            16 (small cut) and 32 (master) px PNGs in one ICO
     public/apple-touch-icon.png   180, near-black full bleed (iOS rounds it)
     public/icon-192.png           rounded tile, transparent corners
     public/icon-512.png           rounded tile, transparent corners
-    public/icon-maskable-512.png  full bleed, the disc inside the safe circle
+    public/icon-maskable-512.png  full bleed, the butterfly inside the safe circle
     public/site.webmanifest
     public/og/og-<lang>.png       1200×630 share card per language
 
@@ -89,22 +89,26 @@ mkdirSync(OUT, { recursive: true });
 
 if (only !== "og") {
   const svg = join(OUT, "favicon.svg");
-  writeFileSync(svg, mark({ tile: "none", disc: 1 }) + "\n");
+  writeFileSync(svg, mark({ palette: "auto", drawing: "small" }) + "\n");
   log(svg);
 
   const tmp = mkdtempSync(join(tmpdir(), "og-icons-"));
-  const small = [16, 32].map((size) => ({ size, data: shoot("icon.html", "kind=favicon", size, size, join(tmp, `${size}.png`)) }));
+  const small = [
+    [16, "kind=favicon&palette=tab&drawing=small"],
+    [32, "kind=favicon&palette=tab&drawing=master"],
+  ].map(([size, query]) => ({ size, data: shoot("icon.html", query, size, size, join(tmp, `${size}.png`)) }));
   writeFileSync(join(OUT, "favicon.ico"), ico(small));
   log(join(OUT, "favicon.ico"));
   rmSync(tmp, { recursive: true, force: true });
 
-  // Disc at 62% of a full-bleed tile: inside the maskable safe circle (80%)
-  // and clear of iOS's rounded corners. The rounded tile can carry a bigger disc.
+  // The butterfly at 60% of a full-bleed tile: its corners stay inside the
+  // maskable safe circle (80%) and clear of iOS's rounded corners. The rounded
+  // tile can carry a bigger one.
   const icons = [
-    ["apple-touch-icon.png", "kind=full&disc=0.62", 180],
-    ["icon-192.png", "kind=any&disc=0.7", 192],
-    ["icon-512.png", "kind=any&disc=0.7", 512],
-    ["icon-maskable-512.png", "kind=full&disc=0.62", 512],
+    ["apple-touch-icon.png", "kind=full&size=0.6", 180],
+    ["icon-192.png", "kind=any&size=0.66", 192],
+    ["icon-512.png", "kind=any&size=0.66", 512],
+    ["icon-maskable-512.png", "kind=full&size=0.6", 512],
   ];
   for (const [name, query, size] of icons) {
     shoot("icon.html", query, size, size, join(OUT, name));
