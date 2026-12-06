@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cv:refresh": "node scripts/refresh-cv.ts"
   },
   "dependencies": {
     "react": "^19.0.0",
