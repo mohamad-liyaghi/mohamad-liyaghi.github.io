@@ -396,7 +396,7 @@ export function Tools({ n: num, title, id = "oss" }: { n?: number; title?: { a: 
                 {c.oss.prs(n(TOOL_PRS.opened))}
               </span>
               <span>
-                <b>{n(TOOL_PRS.merged)}</b> {c.oss.merged("").trim()}
+                <b>{n(TOOL_PRS.merged)}</b> {c.oss.merged(n(TOOL_PRS.merged)).replace(n(TOOL_PRS.merged), "").trim()}
               </span>
             </p>
           </div>
@@ -576,7 +576,7 @@ export function Activity({ n: num }: { n: number }) {
       <div className="card act__wall" data-reveal>
         <div className="act__h">
           <b>
-            <span data-count={gh.total}>{n(gh.total)}</span> {c.activity.total("").trim()}
+            <span data-count={gh.total}>{n(gh.total)}</span> {c.activity.total(n(gh.total)).replace(n(gh.total), "").trim()}
           </b>
           <span>{c.activity.sub(n(ACTIVE_DAYS))}</span>
         </div>
