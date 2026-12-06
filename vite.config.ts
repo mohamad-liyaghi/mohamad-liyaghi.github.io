@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -9,6 +10,15 @@ import { resolve } from "node:path";
  * client). Production pages are written by scripts/prerender.mjs after
  * `vite build`.
  */
+/** The footer's build id in development: the checked-out commit, marked as a dev build. */
+function devSha(): string {
+  try {
+    return `${execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim()}-dev`;
+  } catch {
+    return "dev";
+  }
+}
+
 function devPages(): Plugin {
   return {
     name: "dev-pages",
@@ -28,7 +38,7 @@ function devPages(): Plugin {
           const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as typeof import("./src/entry-server");
           const routes = (await server.ssrLoadModule("/src/routes.ts")) as typeof import("./src/routes");
           const hit = path === "/" ? "root" : routes.parsePath(path);
-          const build = { sha: "dev", year: String(new Date().getFullYear()) };
+          const build = { sha: devSha(), year: String(new Date().getFullYear()) };
           res.setHeader("content-type", "text/html; charset=utf-8");
           if (!hit) res.statusCode = 404;
           res.end(mod.renderDocument(hit ?? "404", shell, build));
