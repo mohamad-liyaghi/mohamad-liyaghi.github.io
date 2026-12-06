@@ -5,14 +5,15 @@
  */
 import type { CSSProperties } from "react";
 import gh from "../data/github.json";
-import { PROFILE, RESUME, ROLES, SOCIALS, STACK, TOOLS, TOOL_PRS, UPSTREAM, type RoleId } from "../data/profile";
-import { art } from "../data/art";
+import { AGENT_ARTICLES, PROFILE, RESUME, ROLES, SOCIALS, STACK, TOOLS, TOOL_PRS, UPSTREAM, type RoleId } from "../data/profile";
+import { art, artAlt } from "../data/art";
 import { PROJECTS, type Project } from "../data/projects";
 import { ARTICLES, EARLIER, LATEST, SERIES, SERIES_LENGTH, TOTAL_MINUTES, type Article } from "../lib/articles";
 import { month, monthsBetween, today } from "../lib/format";
 import { usePage } from "./ctx";
 import { Icon } from "./Icon";
-import { Art, Btn, Cover, Eyebrow, Meta, MetaItem, SecHead, Split, Tag, Win } from "./ui";
+import type { IconName } from "./icons";
+import { Art, Btn, Cover, Eyebrow, Meta, MetaItem, SecHead, Split, Tag } from "./ui";
 import { ACTIVE_DAYS, Wall } from "./Wall";
 
 const YEARS = Math.floor(monthsBetween(`${PROFILE.since}-06`, today().slice(0, 7)) / 12);
@@ -22,7 +23,6 @@ const i = (k: number) => ({ "--i": k }) as CSSProperties;
 
 export function Hero() {
   const { c, to, n, lang } = usePage();
-  const latestCover = LATEST.cover ?? SERIES.find((a) => a.cover)?.cover;
   return (
     <section className="hero" data-hero data-scroll="leave">
       <div className="hero__copy">
@@ -62,78 +62,171 @@ export function Hero() {
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         </p>
       </div>
-      <div className="stage" role="img" aria-label={c.hero.stageLabel}>
-        <div className="stage__glow" />
-        <div className="stage__rig">
-          <Win className="win--l" bar="github.com/mohamad-liyaghi/FoodAnywhere">
-            <Art main={art("foodanywhere", "stage")} phone={art("foodanywhere", "wide")} sizes="(max-width: 1280px) 38vw, 456px" phoneSizes="52vw" alt="" />
-          </Win>
-          <Win className="win--r" bar="medium.com/@el_mohamad">
-            {latestCover ? <img className="cover" src={latestCover.thumb} srcSet={latestCover.srcSet} sizes="(max-width: 620px) 48vw, 440px" alt="" width="400" height="225" loading="lazy" decoding="async" /> : null}
-          </Win>
-          <Win className="win--main" bar="elmohamad.dev/web-orchestrator">
-            <Art main={art("orchestrator", "stage")} phone={art("orchestrator", "wide")} sizes="(max-width: 1280px) 58vw, 696px" phoneSizes="92vw" alt="" eager />
-          </Win>
-          <div className="chip chip--1">
-            <span className="chip__ic">
-              <Icon name="i-star" />
-            </span>
-            <span>
-              <b>{c.hero.chipStars(n(gh.stars))}</b>
-              {c.hero.chipStarsSub(n(gh.repos))}
-            </span>
-          </div>
-          <div className="chip chip--2">
-            <span className="chip__ic">
-              <Icon name="s-go" />
-            </span>
-            <span dir="ltr">
-              <b>zebracat-cli</b>
-              {TOOL_PRS.cliVersion} · Go
-            </span>
-          </div>
-          <div className="chip chip--3">
-            <span className="chip__ic">
-              <Icon name="i-activity" />
-            </span>
-            <span>
-              <b>{n(gh.total)}</b>
-              {c.hero.chipContribSub}
-            </span>
-          </div>
-        </div>
-      </div>
+      <Showcase />
     </section>
   );
 }
 
-export function Proof() {
-  const { c } = usePage();
-  const items = [
-    { icon: "s-github" as const, t: "github.com/mohamad-liyaghi" },
-    { icon: "s-pypi" as const, t: c.proof.pypi },
-    { icon: "s-npm" as const, t: c.proof.npm },
-    { icon: "s-medium" as const, t: "medium.com/@el_mohamad" },
-    { icon: "s-go" as const, t: c.proof.releases },
-    { icon: "s-github" as const, t: "github.com/zebracatai" },
-    { icon: "s-linkedin" as const, t: "linkedin.com/in/mohamad-liyaghi" },
-  ];
-  const set = (hidden: boolean) => (
-    <ul className="marquee__set" aria-hidden={hidden || undefined}>
-      {items.map((it, k) => (
-        <li key={k}>
-          <Icon name={it.icon} />
-          <bdi>{it.t}</bdi>
-        </li>
-      ))}
-    </ul>
-  );
+/* -------------------------------------------------------- hero showcase */
+
+const CAPS: { id: "backend" | "ai" | "data" | "ship"; icon: IconName; tech: { name: string; icon: IconName | null }[] }[] = [
+  { id: "backend", icon: "i-server", tech: [{ name: "Python", icon: "s-python" }, { name: "Go", icon: "s-go" }, { name: "Django", icon: "s-django" }, { name: "FastAPI", icon: "s-fastapi" }] },
+  { id: "ai", icon: "i-sparkles", tech: [{ name: "RAG", icon: null }, { name: "Tool calling", icon: null }, { name: "MCP", icon: null }] },
+  { id: "data", icon: "i-database", tech: [{ name: "PostgreSQL", icon: "s-postgresql" }, { name: "Redis", icon: "s-redis" }, { name: "Elasticsearch", icon: "s-elasticsearch" }, { name: "Celery", icon: "s-celery" }] },
+  { id: "ship", icon: "i-cloud", tech: [{ name: "Docker", icon: "s-docker" }, { name: "Kubernetes", icon: "s-kubernetes" }, { name: "GitHub Actions", icon: "s-githubactions" }, { name: "OpenTelemetry", icon: "s-opentelemetry" }] },
+];
+
+/** What a visitor should know and open first: what he does, his strongest work, his newest article. */
+export function Showcase() {
+  const { c, to, n, lang } = usePage();
+  const h = c.hero.show;
+  const orch = PROJECTS[0]!;
+  const more = PROJECTS.slice(1, 3);
+  const a = LATEST;
   return (
-    <div className="proof" role="region" aria-label={c.proof.label}>
-      <div className="marquee__track">
-        {set(false)}
-        {set(true)}
-      </div>
+    <div className="show wrap" role="region" aria-label={h.label}>
+      <div className="show__glow" aria-hidden="true" />
+      <article className="tile t-feat" style={i(0)}>
+        <div className="t-feat__img tile__img">
+          <Art main={art(orch.slug, "wide")} sizes="(max-width: 860px) 92vw, 680px" alt={artAlt(lang, orch.slug)} eager />
+        </div>
+        <div className="t-feat__body">
+          <p className="tile__k">
+            <Icon name="i-star" />
+            {h.featured}
+          </p>
+          <h2 className="tile__t">
+            <a className="tile__link" href={to({ kind: "project", slug: orch.slug })}>
+              {orch.name}
+            </a>
+          </h2>
+          <p className="tile__p">{c.projects.items.orchestrator.tagline}</p>
+          <div className="row tile__cta">
+            {orch.live ? (
+              <Btn href={orch.live} small icon="i-play">
+                {c.projects.play}
+              </Btn>
+            ) : null}
+            <Btn href={orch.repo} small kind="sec" icon="s-github" external>
+              {c.common.source}
+            </Btn>
+          </div>
+        </div>
+      </article>
+
+      <section className="tile t-do" style={i(1)} aria-labelledby="show-do">
+        <p className="tile__k" id="show-do">
+          <Icon name="i-zap" />
+          {h.doH}
+        </p>
+        <ul className="caps">
+          {CAPS.map((cap) => (
+            <li className="cap" key={cap.id}>
+              <span className="cap__ic">
+                <Icon name={cap.icon} />
+              </span>
+              <span className="cap__b">
+                <b>{h.do[cap.id].t}</b>
+                <span>{h.do[cap.id].d}</span>
+                <span className="cap__tech" dir="ltr">
+                  {cap.tech.map((t) =>
+                    t.icon ? (
+                      <span key={t.name} title={t.name}>
+                        <Icon name={t.icon} />
+                        <span className="sr">{t.name}</span>
+                      </span>
+                    ) : (
+                      <em key={t.name}>{t.name}</em>
+                    ),
+                  )}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <a className="t-do__foot" href={PROFILE.github} rel="noopener">
+          <Icon name="s-github" />
+          <span>
+            <b>{h.stars(n(gh.stars), n(gh.repos))}</b>
+            {c.common.sep}
+            {h.contrib(n(gh.total))}
+          </span>
+          <Icon name="i-arrow-up-right" className="ic--go" />
+        </a>
+      </section>
+
+      <article className="tile t-art" style={i(2)}>
+        <div className="t-art__img tile__img">
+          <Cover a={a} wide sizes="(max-width: 620px) 92vw, 300px" alt={c.articles.detail.coverAlt(a.title)} />
+        </div>
+        <div className="t-art__body">
+          <p className="tile__k">
+            <Icon name="i-pen-line" />
+            {h.latest}
+          </p>
+          <h2 className="tile__t tile__t--sm" lang="en" dir="ltr">
+            <a className="tile__link" href={to({ kind: "article", slug: a.slug })}>
+              {a.title}
+            </a>
+          </h2>
+          <p className="tile__p t-art__p">{(c.articles.summaries as Record<string, string | undefined>)[a.id] ?? a.dek}</p>
+          <ArticleMeta a={a} short />
+          <p className="tile__n">{h.articles(n(ARTICLES.length))}</p>
+        </div>
+      </article>
+
+      {more.map((p, k) => (
+        <article className={`tile t-proj t-proj--${k}`} key={p.slug} style={i(3 + k)}>
+          <div className="t-proj__img tile__img">
+            <Art main={art(p.slug, "card")} sizes="(max-width: 620px) 46vw, 290px" alt="" />
+          </div>
+          <div className="t-proj__body">
+            <h2 className="tile__t tile__t--sm">
+              <a className="tile__link" href={to({ kind: "project", slug: p.slug })}>
+                {p.name}
+              </a>
+            </h2>
+            <p className="tile__p">{c.projects.items[p.slug as keyof typeof c.projects.items].tagline}</p>
+            <p className="t-proj__foot">
+              <Stars p={p} />
+            </p>
+          </div>
+        </article>
+      ))}
+
+      <section className="tile t-oss" style={i(5)} aria-labelledby="show-oss">
+        <div className="t-oss__h">
+          <div>
+            <p className="tile__k" id="show-oss">
+              <Icon name="i-bot" />
+              {h.oss}
+            </p>
+            <h2 className="tile__t tile__t--sm">{h.ossH}</h2>
+          </div>
+          <p className="tile__n">
+            <Icon name="i-git-pull-request" />
+            {h.prs(n(TOOL_PRS.opened), n(TOOL_PRS.merged))}
+          </p>
+        </div>
+        <ul className="t-oss__list">
+          {TOOLS.map((tool) => (
+            <li key={tool.id}>
+              <a className="tool" href="#oss">
+                <span className="tool__ic">
+                  <Icon name={tool.icon} />
+                </span>
+                <span className="tool__b">
+                  <b dir="ltr">{tool.name}</b>
+                  <span dir="ltr">
+                    {tool.version} · {tool.where.split(" · ")[1]}
+                  </span>
+                </span>
+                <Icon name="i-arrow-down" className="tool__go" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
@@ -302,8 +395,32 @@ export function WorkPreview({ n: num }: { n: number }) {
 
 export function Tools({ n: num, title, id = "oss" }: { n?: number; title?: { a: string; b: string }; id?: string }) {
   const { c, n } = usePage();
+  const o = c.oss;
+  const agents = TOOLS.find((t) => t.agents)?.agents?.length ?? 0;
+  const proof = [
+    { icon: "i-git-branch" as const, v: TOOL_PRS.cliReleases, l: o.proof.releases(n(TOOL_PRS.cliReleases)) },
+    { icon: "i-git-pull-request" as const, v: TOOL_PRS.opened, l: o.proof.prs(n(TOOL_PRS.opened), n(TOOL_PRS.merged)) },
+    { icon: "i-bot" as const, v: agents, l: o.proof.agents(n(agents)) },
+    { icon: "i-braces" as const, v: TOOL_PRS.sdkOps, l: o.proof.ops(n(TOOL_PRS.sdkOps)) },
+  ];
   return (
     <section className="sec" id={id}>
+      <div className="wrap">
+        <SecHead eyebrow={o.eyebrow} n={num} title={title ?? o.h2} lede={o.lede} />
+        <ul className="stats stats--4" data-reveal>
+          {proof.map((r) => (
+            <li className="stat" key={r.icon}>
+              <div className="stat__n" data-count={r.v}>
+                {n(r.v)}
+              </div>
+              <div className="stat__l">
+                <Icon name={r.icon} />
+                {r.l}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="wrap pin" data-scroll="pin" data-steps={TOOLS.length}>
         <div className="pin__sticky">
           <div className="viz" aria-hidden="true">
@@ -349,7 +466,7 @@ export function Tools({ n: num, title, id = "oss" }: { n?: number; title?: { a: 
                     </ul>
                   </div>
                   <div className="viz__foot">
-                    <span>{tool.id === "cli" ? `${TOOL_PRS.cliVersion}` : tool.where.split(" · ")[1]}</span>
+                    <span>{tool.version} · {tool.where.split(" · ")[1]}</span>
                     <span className="arrow">
                       GitHub
                       <Icon name="i-arrow-up-right" />
@@ -360,10 +477,6 @@ export function Tools({ n: num, title, id = "oss" }: { n?: number; title?: { a: 
             })}
           </div>
           <div>
-            <div className="pin__head">
-              <Eyebrow n={num}>{c.oss.eyebrow}</Eyebrow>
-              <Split text={title ?? c.oss.h2} />
-            </div>
             <ol className="steps">
               {TOOLS.map((tool, k) => (
                 <li key={tool.id}>
@@ -390,19 +503,65 @@ export function Tools({ n: num, title, id = "oss" }: { n?: number; title?: { a: 
             <div className="pin__rail">
               <i />
             </div>
-            <p className="prs">
-              <span>
-                <Icon name="i-git-pull-request" />
-                {c.oss.prs(n(TOOL_PRS.opened))}
-              </span>
-              <span>
-                <b>{n(TOOL_PRS.merged)}</b> {c.oss.merged(n(TOOL_PRS.merged)).replace(n(TOOL_PRS.merged), "").trim()}
-              </span>
-            </p>
           </div>
         </div>
       </div>
+      <div className="wrap">
+        <AgentFirst />
+      </div>
     </section>
+  );
+}
+
+/** How he works: with coding agents, backed by his own articles and his upstream pull requests. */
+function AgentFirst() {
+  const { c, to, d } = usePage();
+  const h = c.oss.how;
+  const posts = AGENT_ARTICLES.map((id) => ARTICLES.find((a) => a.id === id)).filter((a): a is Article => !!a);
+  return (
+    <div className="card agent" data-reveal>
+      <div className="agent__t">
+        <span className="agent__ic">
+          <Icon name="i-bot" />
+        </span>
+        <h3>{h.h}</h3>
+        <p>{h.p}</p>
+        <div className="agent__up">
+          <span className="mono">{h.upstream}</span>
+          {UPSTREAM.map((pr) => (
+            <a className="pr" key={pr.href} href={pr.href} rel="noopener">
+              <Icon name="i-git-pull-request" />
+              <span>
+                <b dir="ltr">{pr.title}</b>
+                <span>
+                  <bdi>{pr.repo}</bdi>
+                  {c.common.sep}
+                  {pr.state === "open" ? c.activity.upstream.open : c.activity.upstream.merged}
+                  {c.common.sep}
+                  {d(pr.date)}
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="agent__arts">
+        <span className="mono acc">{h.read}</span>
+        {posts.map((a) => (
+          <a className="agent__a" key={a.id} href={to({ kind: "article", slug: a.slug })}>
+            <span className="agent__img">
+              <Cover a={a} sizes="(max-width: 620px) 40vw, 200px" />
+            </span>
+            <span className="agent__b">
+              <b lang="en" dir="ltr">
+                {a.title}
+              </b>
+              <ArticleMeta a={a} short />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 

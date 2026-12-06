@@ -5,7 +5,6 @@
  *   card    28:15  project cards              public/img/projects/<slug>-card-{640,1280}.webp
  *   wide    16:10  featured card, phone hero   public/img/projects/<slug>-wide-{800,1600}.webp
  *   banner  21:9   project page hero          public/img/projects/<slug>-banner-{1200,2400}.webp
- *   stage   7:6    hero stage windows          public/img/projects/<slug>-stage-{760,1520}.webp
  *   band    21:9   developer-tools panels      public/img/tools/<id>-band-{640,1280}.webp
  *
  *   node scripts/art/cut.mjs <masters-dir>
@@ -29,13 +28,12 @@ const CUTS = {
   card: { ratio: 28 / 15, widths: [640, 1280], zoom: 1.45 },
   wide: { ratio: 16 / 10, widths: [800, 1600], zoom: 1.12 },
   banner: { ratio: 21 / 9, widths: [1200, 2400], zoom: 1.08 },
-  stage: { ratio: 7 / 6, widths: [760, 1520], zoom: 1.15 },
   band: { ratio: 21 / 9, widths: [640, 1280], zoom: 1.3 },
 };
 const PROJECT = ["card", "wide", "banner"];
 const JOBS = [
-  { slug: "orchestrator", dir: "projects", cuts: [...PROJECT, "stage"], y: 0.56 },
-  { slug: "foodanywhere", dir: "projects", cuts: [...PROJECT, "stage"], y: 0.55, zoom: { card: 1.28 } },
+  { slug: "orchestrator", dir: "projects", cuts: PROJECT, y: 0.56 },
+  { slug: "foodanywhere", dir: "projects", cuts: PROJECT, y: 0.55, zoom: { card: 1.28 } },
   { slug: "fast-commerce", dir: "projects", cuts: PROJECT, y: 0.47, zoom: { card: 1.22 } },
   { slug: "academymaster", dir: "projects", cuts: PROJECT, y: 0.53 },
   { slug: "tsuna-streaming", dir: "projects", cuts: PROJECT, y: 0.47 },

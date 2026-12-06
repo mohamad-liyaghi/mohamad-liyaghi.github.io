@@ -203,8 +203,8 @@ function jsonLd(lang: Lang, c: Copy, r: Route, seo: Seo): string {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 }
 
-const stageMain = art("orchestrator", "stage");
-const stagePhone = art("orchestrator", "wide");
+/** The first image of the home showcase, the only one worth a preload. */
+const showMain = art("orchestrator", "wide");
 
 function pageHead(lang: Lang, c: Copy, r: Route, root: boolean): string {
   const seo = seoFor(lang, c, r);
@@ -213,8 +213,7 @@ function pageHead(lang: Lang, c: Copy, r: Route, root: boolean): string {
   const preloads = preloadsFor(lang);
   if (r.kind === "home")
     preloads.push(
-      `<link rel="preload" as="image" href="${stageMain.src}" imagesrcset="${stageMain.srcSet}" imagesizes="(max-width: 1280px) 58vw, 696px" media="(min-width: 621px)" fetchpriority="high">`,
-      `<link rel="preload" as="image" href="${stagePhone.src}" imagesrcset="${stagePhone.srcSet}" imagesizes="92vw" media="(max-width: 620px)" fetchpriority="high">`,
+      `<link rel="preload" as="image" href="${showMain.src}" imagesrcset="${showMain.srcSet}" imagesizes="(max-width: 860px) 92vw, 680px" fetchpriority="high">`,
     );
   if (r.kind === "project") {
     const banner = art(r.slug, "banner"), phone = art(r.slug, "wide");

@@ -62,18 +62,24 @@ export const tr: Copy = {
     ctaArticles: "Makaleleri oku",
     note: (years: string) => `${years} yıldır Python ve Go`,
     resumePdf: "Özgeçmiş (PDF)",
-    stageLabel:
-      "Çalışmalarından üç örnek: tarayıcıda çalışan Orchestrator enstrümanı, FoodAnywhere’in Grafana panosu ve son makalenin kapağı.",
-    chipStars: (n: string) => `${n} yıldız`,
-    chipStarsSub: (n: string) => `${n} depoda toplam`,
-    chipContribSub: "bu yılki katkı",
-  },
-
-  proof: {
-    label: "Çalışmaların herkese açık olduğu yerler",
-    pypi: "PyPI’da zebracat",
-    npm: "npm’de @zebracat/sdk",
-    releases: "zebracat-cli sürümleri",
+    show: {
+      label: "Nereden başlamalı: ne yaptığım ve önce bakılacak işler",
+      featured: "Öne çıkan açık kaynak",
+      doH: "Ne yapıyorum",
+      do: {
+        backend: { t: "Backend API’leri", d: "Python ve Go ile, Django ve FastAPI üzerinde servisler ve API’ler." },
+        ai: { t: "Yapay zekâ özellikleri", d: "Canlı ortamda ayakta kalan LLM özellikleri: retrieval, araç çağırma, yapılandırılmış çıktı ve değerlendirme." },
+        data: { t: "Arama, arka plan işleri ve veri", d: "PostgreSQL, Redis ve Elasticsearch; yavaş işleri Celery yürütür." },
+        ship: { t: "Canlıya almak", d: "Docker, Kubernetes ve CI; çalışırken izlemek için tracing ve dashboard’lar." },
+      },
+      stars: (stars: string, repos: string) => `${repos} depoda ${stars} yıldız`,
+      contrib: (n: string) => `son bir yılda ${n} katkı`,
+      latest: "Son makale",
+      articles: (n: string) => `${n} makale yayımlandı`,
+      oss: "İşte açık kaynak",
+      ossH: "Zebracat’in herkese açık geliştirici araçları, kodlama ajanları için yapıldı",
+      prs: (opened: string, merged: string) => `${opened} pull request, ${merged} tanesi merge edildi`,
+    },
   },
 
   stats: {
@@ -125,32 +131,38 @@ export const tr: Copy = {
 
   oss: {
     eyebrow: "İşte açık kaynak",
-    h2: { a: "Zebracat’in geliştirici araçları", b: "herkese açık ve bakımını ben yapıyorum." },
+    h2: { a: "Kodlama ajanları için yapıldı,", b: "onlarla birlikte yapıldı." },
+    lede: "Zebracat’in herkese açık geliştirici araçlarını ben yazdım ve bakımını yapıyorum; ilk kullanıcıları ajanlar: her CLI komutu JSON ile yanıt verebiliyor, iki SDK da API spesifikasyonundan üretiliyor ve skill’ler dört kodlama ajanına takılıyor.",
+    proof: {
+      releases: (_n: string) => "Haziran 2026’dan beri CLI sürümü",
+      prs: (_n: string, merged: string) => `dört depoya pull request, ${merged} tanesi merge edildi`,
+      agents: (_n: string) => "skill’lerin çalıştığı kodlama ajanı",
+      ops: (_n: string) => "üretilen her SDK’daki API işlemi",
+    },
     tools: {
       cli: {
-        summary: "Terminalden ya da CI’dan video oluşturun, düzenleyin, çevirin ve yayınlayın; kodlama ajanları için JSON çıktısıyla.",
-        facts: [
-          "Terminalde, CI’da ya da bir kodlama ajanının içinde çalışır",
-          "Girişte JSON, çıkışta JSON, tutarlı çıkış kodlarıyla",
-          "Kurulum betiği her indirmeyi sürümün checksum’larıyla doğrular",
-        ],
+        summary: "Terminalden, CI’dan ya da bir kodlama ajanının içinden video oluşturun, düzenleyin, çevirin ve yayımlayın. Her komut JSON ile yanıt verebilir.",
+        facts: ["Her komutta --json ve sabit çıkış kodları", "Script’ler ve ajanlar hiçbir zaman bir soruya takılmaz", "curl ya da npm ile kurulur ve her indirmeyi sürümün checksum’larıyla doğrular"],
       },
       python: {
         summary: "API’nin OpenAPI şemasından üretilen ve PyPI’da yayımlanan resmî Python SDK’sı.",
-        facts: ["API’nin OpenAPI şemasından üretilir", "PyPI’da zebracat adıyla"],
+        facts: ["OpenAPI spesifikasyonundan, işlem işlem üretildi", "PyPI’da zebracat adıyla"],
       },
       node: {
         summary: "Aynı şemadan üretilen ve npm’de yayımlanan resmî TypeScript ve Node SDK’sı.",
         facts: ["Aynı OpenAPI şemasından üretilir", "npm’de @zebracat/sdk adıyla", "CI’dan npm trusted publishing ile yayımlanır"],
       },
       skills: {
-        summary: "Claude Code, Cursor, Codex ve Gemini CLI video planlayıp oluşturabilsin diye ajan skill’leri ve MCP sunucusu ayarları.",
-        facts: ["Önce videoyu planlayan, sonra oluşturan skill’ler", "MCP sunucusu yapılandırması dâhil"],
+        summary: "Claude Code, Cursor, Codex ve Gemini CLI bir videoyu planlayıp sonra üretebilsin diye ajan skill’leri ve MCP sunucu kurulumu.",
+        facts: ["Bir videoyu planlayıp sonra üreten yedi skill", "MCP sunucu ayarları ve MCP Registry için bir server.json", "Claude Code eklentisi ya da Gemini CLI uzantısı olarak kurulur"],
       },
     },
-    prs: (opened: string) => `Bu dört depoya ${opened} pull request`,
-    merged: (n: string) => `${n} birleştirildi`,
-    prsShort: (n: string) => `${n} pull request`,
+    how: {
+      h: "Her gün kodlama ajanlarıyla geliştiriyorum.",
+      p: "Kodu ajanlar yazıyor. Spesifikasyonu, kontrolleri ve incelemeyi ben yazıyorum ve neyin yayına gireceğine ben karar veriyorum. Bunun nasıl işlediğini de yazıyorum; yani alışkanlıklar da herkese açık.",
+      upstream: "Upstream: MCP sunucusu, ajanların baktığı yerlerde",
+      read: "Nasıl çalıştığımı anlatan iki makale",
+    },
   },
 
   projects: {

@@ -76,6 +76,8 @@ export const TOOLS: {
   icon: IconName;
   where: string;
   href: string;
+  /** Latest published version (GitHub tags, 2026-12-06). */
+  version: string;
   install: string[];
   agents?: string[];
 }[] = [
@@ -85,6 +87,7 @@ export const TOOLS: {
     icon: "s-go",
     where: "Go · GitHub Releases",
     href: "https://github.com/zebracatai/zebracat-cli",
+    version: "v0.7.0",
     install: ["curl -fsSL https://cli.zebracat.ai | bash", 'zebracat create "a 20-second video on why cats knock things off tables"'],
   },
   {
@@ -93,6 +96,7 @@ export const TOOLS: {
     icon: "s-python",
     where: "Python · PyPI",
     href: "https://github.com/zebracatai/zebracat-python",
+    version: "v0.1.0",
     install: ["pip install zebracat"],
   },
   {
@@ -101,6 +105,7 @@ export const TOOLS: {
     icon: "s-typescript",
     where: "TypeScript · npm",
     href: "https://github.com/zebracatai/zebracat-node",
+    version: "v0.1.1",
     install: ["npm install @zebracat/sdk"],
   },
   {
@@ -109,12 +114,20 @@ export const TOOLS: {
     icon: "s-gnubash",
     where: "Agent skills · MCP",
     href: "https://github.com/zebracatai/skills",
+    version: "v1.3.1",
     install: [],
     agents: ["Claude Code", "Cursor", "Codex", "Gemini CLI"],
   },
 ];
-/** Pull requests he opened on the four tool repositories (GitHub search, 2026-12-06). */
-export const TOOL_PRS = { opened: 40, merged: 31, cliVersion: "v0.7.0" } as const;
+/**
+ * Public numbers behind the tools (GitHub API, 2026-12-06): pull requests he
+ * opened on the four repositories, CLI releases since the first one in June
+ * 2026, and the API operations both generated SDKs cover.
+ */
+export const TOOL_PRS = { opened: 40, merged: 31, cliReleases: 17, sdkOps: 104 } as const;
+
+/** His articles on working with coding agents, by Medium id. */
+export const AGENT_ARTICLES = ["4f65530837b7", "9fb50db04d74"] as const;
 
 /** Recent pull requests to other people's projects. */
 export const UPSTREAM: { title: string; repo: string; href: string; date: string; state: "open" | "merged" }[] = [

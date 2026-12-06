@@ -3,8 +3,8 @@
  * fal.ai from one shared style prompt (scripts/art/prompts.json), cropped by
  * scripts/art/cut.mjs into the exact shape of each slot at 1x and 2x.
  *
- *   card   28:15  project cards               wide   16:10  featured card, phone hero
- *   banner 21:9   project page hero           stage  7:6    hero stage windows
+ *   card   28:15  project cards               wide   16:10  featured cards, home showcase
+ *   banner 21:9   project page hero
  *   band   21:9   developer-tools panels
  *
  * Alt text lives here rather than in src/copy so the image set and its words
@@ -13,14 +13,13 @@
  */
 import type { Lang } from "../i18n";
 
-export type Cut = "card" | "wide" | "banner" | "stage" | "band";
+export type Cut = "card" | "wide" | "banner" | "band";
 export type Source = { src: string; srcSet: string; width: number; height: number };
 
 const SHAPES: Record<Cut, { w: [number, number]; ratio: [number, number] }> = {
   card: { w: [640, 1280], ratio: [28, 15] },
   wide: { w: [800, 1600], ratio: [16, 10] },
   banner: { w: [1200, 2400], ratio: [21, 9] },
-  stage: { w: [760, 1520], ratio: [7, 6] },
   band: { w: [640, 1280], ratio: [21, 9] },
 };
 

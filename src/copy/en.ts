@@ -66,18 +66,24 @@ export const en = {
     ctaArticles: "Read the articles",
     note: (years: string) => `${years} years of Python, some Go`,
     resumePdf: "Résumé (PDF)",
-    stageLabel:
-      "Three pieces of my work: the Orchestrator browser instrument, the FoodAnywhere Grafana dashboard and the latest article cover.",
-    chipStars: (n: string) => `${n} stars`,
-    chipStarsSub: (n: string) => `across ${n} repositories`,
-    chipContribSub: "contributions this year",
-  },
-
-  proof: {
-    label: "Where the work is public",
-    pypi: "zebracat on PyPI",
-    npm: "@zebracat/sdk on npm",
-    releases: "zebracat-cli releases",
+    show: {
+      label: "Where to start: what I do, and the work to see first",
+      featured: "Featured open source",
+      doH: "What I do",
+      do: {
+        backend: { t: "Backend APIs", d: "Services and APIs in Python and Go, built with Django and FastAPI." },
+        ai: { t: "AI features", d: "LLM features that hold up in production: retrieval, tool calling, structured output and evaluation." },
+        data: { t: "Search, jobs and data", d: "PostgreSQL, Redis and Elasticsearch, with Celery running the slow work." },
+        ship: { t: "Shipping it", d: "Docker, Kubernetes and CI, with tracing and dashboards to watch it run." },
+      },
+      stars: (stars: string, repos: string) => `${stars} stars across ${repos} repositories`,
+      contrib: (n: string) => `${n} contributions in the last year`,
+      latest: "Latest article",
+      articles: (n: string) => `${n} articles published`,
+      oss: "Open source at work",
+      ossH: "Zebracat’s public developer tools, built for coding agents",
+      prs: (opened: string, merged: string) => `${opened} pull requests, ${merged} merged`,
+    },
   },
 
   stats: {
@@ -129,32 +135,42 @@ export const en = {
 
   oss: {
     eyebrow: "Open source at work",
-    h2: { a: "Zebracat’s developer tools", b: "are public, and I maintain them." } as Two,
+    h2: { a: "Built for coding agents,", b: "and built with them." } as Two,
+    lede: "I wrote and maintain Zebracat’s public developer tools, and their first users are agents: every CLI command can answer in JSON, both SDKs are generated from the API spec, and the skills plug into four coding agents.",
+    proof: {
+      releases: (_n: string) => "CLI releases since June 2026",
+      prs: (_n: string, merged: string) => `pull requests to the four repos, ${merged} merged`,
+      agents: (_n: string) => "coding agents the skills work with",
+      ops: (_n: string) => "API operations in each generated SDK",
+    },
     tools: {
       cli: {
-        summary: "Make, edit, translate and publish videos from a terminal or CI, with JSON output for coding agents.",
+        summary: "Make, edit, translate and publish videos from a terminal, from CI or from inside a coding agent. Every command can answer in JSON.",
         facts: [
-          "Runs in a terminal, in CI or inside a coding agent",
-          "JSON in, JSON out, with stable exit codes",
-          "The installer checks every download against the release checksums",
+          "--json on every command, with stable exit codes",
+          "Scripts and agents never hit a prompt",
+          "Installs with curl or npm and checks every download against the release checksums",
         ],
       },
       python: {
         summary: "The official Python SDK, generated from the API’s OpenAPI spec and published on PyPI.",
-        facts: ["Generated from the API’s OpenAPI spec", "Published on PyPI as zebracat"],
+        facts: ["Generated from the OpenAPI spec, operation for operation", "Published on PyPI as zebracat"],
       },
       node: {
         summary: "The official TypeScript and Node SDK, generated from the same spec and published on npm.",
         facts: ["Generated from the same OpenAPI spec", "Published on npm as @zebracat/sdk", "Released from CI with npm trusted publishing"],
       },
       skills: {
-        summary: "Agent skills and MCP server setup, so Claude Code, Cursor, Codex and Gemini CLI can plan and make videos.",
-        facts: ["Skills that plan a video and then make it", "MCP server config included"],
+        summary: "Agent skills and MCP server setup, so Claude Code, Cursor, Codex and Gemini CLI can plan a video and then make it.",
+        facts: ["Seven skills that plan a video, then make it", "MCP server config, with a server.json for the MCP Registry", "Installs as a Claude Code plugin or a Gemini CLI extension"],
       },
     },
-    prs: (opened: string) => `${opened} pull requests to these four repos`,
-    merged: (n: string) => `${n} merged`,
-    prsShort: (n: string) => `${n} pull requests`,
+    how: {
+      h: "I build with coding agents every day.",
+      p: "Agents write the code. I write the spec, the checks and the review, and I decide what ships. I write about how that works, so the habits are public too.",
+      upstream: "Upstream: the MCP server, listed where agents look",
+      read: "Two articles on how I work",
+    },
   },
 
   projects: {

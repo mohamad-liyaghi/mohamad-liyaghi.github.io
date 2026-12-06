@@ -61,18 +61,24 @@ export const de: Copy = {
     ctaArticles: "Artikel lesen",
     note: (years: string) => `${years} Jahre Python und Go`,
     resumePdf: "Lebenslauf (PDF)",
-    stageLabel:
-      "Drei Beispiele seiner Arbeit: das Browser-Instrument Orchestrator, das Grafana-Dashboard von FoodAnywhere und das Cover des neuesten Artikels.",
-    chipStars: (n: string) => pl(n, "# Stern", "# Sterne"),
-    chipStarsSub: (n: string) => pl(n, "in # Repository", "in # Repositorys"),
-    chipContribSub: "Beiträge in diesem Jahr",
-  },
-
-  proof: {
-    label: "Wo die Arbeit öffentlich ist",
-    pypi: "zebracat auf PyPI",
-    npm: "@zebracat/sdk auf npm",
-    releases: "zebracat-cli-Releases",
+    show: {
+      label: "Wo anfangen: was ich mache und welche Arbeit man zuerst ansehen sollte",
+      featured: "Open Source im Fokus",
+      doH: "Was ich mache",
+      do: {
+        backend: { t: "Backend-APIs", d: "Services und APIs in Python und Go, gebaut mit Django und FastAPI." },
+        ai: { t: "KI-Funktionen", d: "LLM-Funktionen, die im Betrieb halten: Retrieval, Tool Calling, strukturierte Ausgabe und Evaluation." },
+        data: { t: "Suche, Jobs und Daten", d: "PostgreSQL, Redis und Elasticsearch, dazu Celery für die langsame Arbeit." },
+        ship: { t: "Ausliefern", d: "Docker, Kubernetes und CI, mit Tracing und Dashboards, um den Betrieb zu sehen." },
+      },
+      stars: (stars: string, repos: string) => `${pl(stars, "# Stern", "# Sterne")} in ${pl(repos, "# Repository", "# Repositorys")}`,
+      contrib: (n: string) => `${pl(n, "# Beitrag", "# Beiträge")} im letzten Jahr`,
+      latest: "Neuester Artikel",
+      articles: (n: string) => `${n} Artikel veröffentlicht`,
+      oss: "Open Source im Job",
+      ossH: "Die öffentlichen Entwicklertools von Zebracat, gebaut für Coding-Agents",
+      prs: (opened: string, merged: string) => `${pl(opened, "# Pull Request", "# Pull Requests")}, ${merged} gemergt`,
+    },
   },
 
   stats: {
@@ -124,32 +130,38 @@ export const de: Copy = {
 
   oss: {
     eyebrow: "Open Source im Job",
-    h2: { a: "Die Entwicklertools von Zebracat", b: "sind öffentlich, und ich betreue sie." },
+    h2: { a: "Gebaut für Coding-Agents,", b: "und mit ihnen gebaut." },
+    lede: "Ich habe die öffentlichen Entwicklertools von Zebracat geschrieben und betreue sie, und ihre ersten Nutzer sind Agents: Jeder CLI-Befehl kann in JSON antworten, beide SDKs werden aus der API-Spezifikation generiert, und die Skills laufen in vier Coding-Agents.",
+    proof: {
+      releases: (n: string) => pl(n, "CLI-Release seit Juni 2026", "CLI-Releases seit Juni 2026"),
+      prs: (n: string, merged: string) => `${pl(n, "Pull Request", "Pull Requests")} an die vier Repositorys, ${merged} gemergt`,
+      agents: (n: string) => pl(n, "Coding-Agent, in dem die Skills laufen", "Coding-Agents, in denen die Skills laufen"),
+      ops: (n: string) => pl(n, "API-Operation in jedem generierten SDK", "API-Operationen in jedem generierten SDK"),
+    },
     tools: {
       cli: {
-        summary: "Videos im Terminal oder in der CI erstellen, bearbeiten, übersetzen und veröffentlichen, mit JSON-Ausgabe für Coding-Agents.",
-        facts: [
-          "Läuft im Terminal, in der CI oder in einem Coding-Agent",
-          "JSON rein, JSON raus, mit stabilen Exit-Codes",
-          "Der Installer prüft jeden Download gegen die Release-Prüfsummen",
-        ],
+        summary: "Videos im Terminal, in der CI oder direkt aus einem Coding-Agent erstellen, bearbeiten, übersetzen und veröffentlichen. Jeder Befehl kann in JSON antworten.",
+        facts: ["--json bei jedem Befehl, mit stabilen Exit-Codes", "Skripte und Agents landen nie in einer Rückfrage", "Installation per curl oder npm; jeder Download wird gegen die Release-Prüfsummen geprüft"],
       },
       python: {
         summary: "Das offizielle Python-SDK, generiert aus der OpenAPI-Spezifikation der API und auf PyPI veröffentlicht.",
-        facts: ["Generiert aus der OpenAPI-Spezifikation der API", "Auf PyPI als zebracat"],
+        facts: ["Aus der OpenAPI-Spezifikation generiert, Operation für Operation", "Auf PyPI als zebracat"],
       },
       node: {
         summary: "Das offizielle SDK für TypeScript und Node, aus derselben Spezifikation generiert und auf npm veröffentlicht.",
         facts: ["Aus derselben OpenAPI-Spezifikation generiert", "Auf npm als @zebracat/sdk", "Aus der CI veröffentlicht, mit npm Trusted Publishing"],
       },
       skills: {
-        summary: "Agent-Skills und MCP-Server-Konfiguration, damit Claude Code, Cursor, Codex und Gemini CLI Videos planen und erstellen können.",
-        facts: ["Skills, die ein Video planen und dann erstellen", "MCP-Server-Konfiguration inklusive"],
+        summary: "Agent-Skills und MCP-Server-Konfiguration, damit Claude Code, Cursor, Codex und Gemini CLI ein Video planen und dann erstellen können.",
+        facts: ["Sieben Skills, die ein Video planen und dann erstellen", "MCP-Server-Konfiguration mit einer server.json für die MCP Registry", "Installierbar als Claude-Code-Plugin oder Gemini-CLI-Erweiterung"],
       },
     },
-    prs: (opened: string) => `${opened} Pull Requests an diese vier Repositorys`,
-    merged: (n: string) => `${n} gemergt`,
-    prsShort: (n: string) => pl(n, "# Pull Request", "# Pull Requests"),
+    how: {
+      h: "Ich arbeite jeden Tag mit Coding-Agents.",
+      p: "Den Code schreiben Agents. Ich schreibe die Spezifikation, die Checks und das Review und entscheide, was live geht. Wie das funktioniert, schreibe ich in Artikeln auf, damit auch die Arbeitsweise öffentlich ist.",
+      upstream: "Upstream: der MCP-Server, gelistet, wo Agents suchen",
+      read: "Zwei Artikel über meine Arbeitsweise",
+    },
   },
 
   projects: {

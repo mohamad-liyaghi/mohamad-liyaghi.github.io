@@ -2,8 +2,8 @@
 
 My personal site, in eight languages: English, فارسی, العربية, Türkçe,
 Deutsch, Français, Español and Русский. Dark first, cobalt on near-black,
-with my real screens on a tilted stage, my GitHub year as a wall of lit
-windows, and a page for every project and article.
+with a showcase of what I do and what to see first under the headline, my
+GitHub year as a wall of lit windows, and a page for every project and article.
 
 The address is set in `site.config.json`.
 
@@ -28,7 +28,7 @@ and Arabic are right to left.
 
 | Path | What it is |
 |---|---|
-| `/<lang>/` | Home: hero stage, work, open source tools, projects, activity wall, articles, stack, about, contact |
+| `/<lang>/` | Home: hero showcase, work, open source tools, projects, activity wall, articles, stack, about, contact |
 | `/<lang>/work/` | Experience timeline, the four public tools, stack, about, résumé downloads |
 | `/<lang>/projects/` and `/<lang>/projects/<slug>/` | Project index with a stack filter; a page per project with screenshots or an architecture drawing |
 | `/<lang>/articles/` and `/<lang>/articles/<slug>/` | The AI Engineering series chapter by chapter and every article; a page per article with a short summary and a link to Medium |
@@ -59,7 +59,7 @@ is never sent to the visitor.
   build if a title is over 60 characters, a description over 155, a page has
   more or less than one `<h1>`, or another domain appears.
 - `src/client.ts` is the only script (about 8 KB): the motion kit (word
-  reveals, scroll-triggered sections, count-ups, the scroll-driven stage and
+  reveals, scroll-triggered sections, count-ups, the hero's fade and the
   pinned scene), the theme button, the language menu, the contribution wall's
   tooltips and the index filters. Page transitions use the View Transitions
   API from CSS. Under `prefers-reduced-motion` everything is static, and
@@ -72,7 +72,8 @@ is never sent to the visitor.
   `npm run sync:medium` (`scripts/sync-medium.ts`) merges the feed into it:
   posts are matched by id, nothing is removed, and every post's real cover is
   saved to `public/covers/<id>-{400,800,1600}.webp`, shown exactly as
-  published. A post with no cover gets a type-only cover drawn in CSS.
+  published and never cropped: a slot of another shape is filled with a
+  blurred copy of the same cover. A post with no cover gets a type-only cover drawn in CSS.
 - `public/img/` is the project and tool art: illustrations drawn with Nano
   Banana Pro on fal.ai from one shared style prompt (`scripts/art/prompts.json`),
   then cropped to each slot's exact shape at 1x and 2x. To redraw:

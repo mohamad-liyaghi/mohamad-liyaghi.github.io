@@ -11,8 +11,6 @@ const pl = (n: string, one: string, few: string, many = one) =>
   plural("ar", n, { zero: `# ${one}`, one: `# ${one}`, two: `# ${one}`, few: `# ${few}`, many: `# ${many}`, other: `# ${one}` });
 /** Left-to-right mark: keeps a leading "@" or "$" on the left of a Latin name inside Arabic text. */
 const LRM = "\u200E";
-/** Right-to-left mark: the proof strip sets each item in <bdi>, which would otherwise read a line that starts with a Latin name as left to right. */
-const RLM = "\u200F";
 
 export const ar: Copy = {
   name: "Mohamad Liyaghi",
@@ -77,18 +75,24 @@ export const ar: Copy = {
     ctaArticles: "اقرأ المقالات",
     note: (years: string) => `${pl(years, "سنة", "سنوات")} مع Python وGo`,
     resumePdf: "السيرة الذاتية (PDF)",
-    stageLabel:
-      "ثلاثة نماذج من أعماله: آلة Orchestrator الموسيقية في المتصفح، ولوحة Grafana لمشروع FoodAnywhere، وغلاف أحدث مقالة.",
-    chipStars: (n: string) => pl(n, "نجمة", "نجوم"),
-    chipStarsSub: (n: string) => `في ${pl(n, "مستودع", "مستودعات", "مستودعًا")}`,
-    chipContribSub: "مساهمة هذا العام",
-  },
-
-  proof: {
-    label: "أين يظهر العمل للعلن",
-    pypi: `${RLM}zebracat على PyPI`,
-    npm: `${RLM}${LRM}@zebracat/sdk على npm`,
-    releases: "إصدارات zebracat-cli",
+    show: {
+      label: "من أين تبدأ: ما أعمله، والأعمال التي تستحق النظر أولًا",
+      featured: "مشروع مفتوح المصدر مختار",
+      doH: "ما أعمله",
+      do: {
+        backend: { t: "واجهات API للخلفية", d: "خدمات وواجهات API بلغتي Python وGo، مبنية على Django وFastAPI." },
+        ai: { t: "ميزات الذكاء الاصطناعي", d: "ميزات تعتمد على النماذج اللغوية وتصمد في بيئة الإنتاج: الاسترجاع، واستدعاء الأدوات، والمخرجات المنظمة، والتقييم." },
+        data: { t: "البحث والمهام الخلفية والبيانات", d: "PostgreSQL وRedis وElasticsearch، مع Celery للأعمال البطيئة." },
+        ship: { t: "الإطلاق والتشغيل", d: "Docker وKubernetes وCI، مع التتبع ولوحات المتابعة لمراقبة التشغيل." },
+      },
+      stars: (stars: string, repos: string) => `${pl(stars, "نجمة", "نجوم")} في ${pl(repos, "مستودع", "مستودعات", "مستودعًا")}`,
+      contrib: (n: string) => `${pl(n, "مساهمة", "مساهمات")} في العام الأخير`,
+      latest: "أحدث مقالة",
+      articles: (n: string) => pl(n, "مقالة منشورة", "مقالات منشورة"),
+      oss: "المصدر المفتوح في العمل",
+      ossH: "أدوات المطورين العامة من Zebracat، مصممة لوكلاء البرمجة",
+      prs: (opened: string, merged: string) => `${pl(opened, "طلب دمج", "طلبات دمج")}، ${merged} منها مدموجة`,
+    },
   },
 
   stats: {
@@ -140,32 +144,38 @@ export const ar: Copy = {
 
   oss: {
     eyebrow: "المصدر المفتوح في العمل",
-    h2: { a: "أدوات المطورين من Zebracat", b: "متاحة للعموم، وأنا من يتولى صيانتها." },
+    h2: { a: "مصممة لوكلاء البرمجة،", b: "ومبنية بمساعدتهم." },
+    lede: "كتبتُ أدوات المطورين العامة من Zebracat وأتولى صيانتها، وأول مستخدميها هم الوكلاء: كل أمر في CLI يمكنه الرد بصيغة JSON، وحزمتا SDK مولّدتان من مواصفة الـ API، والمهارات تعمل داخل أربعة وكلاء برمجة.",
+    proof: {
+      releases: (n: string) => plural("ar", n, { few: "إصدارات من CLI منذ يونيو 2026", many: "إصدارًا من CLI منذ يونيو 2026", other: "إصدار من CLI منذ يونيو 2026" }),
+      prs: (n: string, merged: string) => `${plural("ar", n, { few: "طلبات دمج", many: "طلبَ دمج", other: "طلب دمج" })} إلى المستودعات الأربعة، ${merged} منها مدموجة`,
+      agents: (n: string) => plural("ar", n, { few: "وكلاء برمجة تعمل فيها المهارات", many: "وكيلَ برمجة تعمل فيها المهارات", other: "وكيل برمجة تعمل فيه المهارات" }),
+      ops: (n: string) => plural("ar", n, { few: "عمليات API في كل حزمة SDK مولّدة", many: "عمليةً من API في كل حزمة SDK مولّدة", other: "عملية API في كل حزمة SDK مولّدة" }),
+    },
     tools: {
       cli: {
-        summary: "إنشاء الفيديو وتحريره وترجمته ونشره من الطرفية أو من CI، مع مخرجات JSON لوكلاء البرمجة.",
-        facts: [
-          "يعمل في الطرفية أو في CI أو داخل وكيل برمجة",
-          "مدخلات JSON ومخرجات JSON، مع رموز خروج ثابتة",
-          "يتحقق المثبّت من كل تنزيل بمقارنته بمجاميع التحقق الخاصة بالإصدار",
-        ],
+        summary: "إنشاء الفيديو وتحريره وترجمته ونشره من الطرفية أو من CI أو من داخل وكيل برمجة. كل أمر يمكنه الرد بصيغة JSON.",
+        facts: [`كل أمر يقبل ${LRM}--json، مع رموز خروج ثابتة`, "السكربتات والوكلاء لا يتوقفون أبدًا عند سؤال", "يُثبَّت عبر curl أو npm، ويتحقق من كل تنزيل بمقارنته بمجاميع التحقق الخاصة بالإصدار"],
       },
       python: {
         summary: "حزمة SDK الرسمية للغة Python، مولّدة من مواصفة OpenAPI الخاصة بالـ API ومنشورة على PyPI.",
-        facts: ["مولّدة من مواصفة OpenAPI الخاصة بالـ API", "منشورة على PyPI باسم zebracat"],
+        facts: ["مولّدة من مواصفة OpenAPI، عملية بعملية", "منشورة على PyPI باسم zebracat"],
       },
       node: {
         summary: "حزمة SDK الرسمية لـ TypeScript وNode، مولّدة من المواصفة نفسها ومنشورة على npm.",
         facts: ["مولّدة من مواصفة OpenAPI نفسها", `منشورة على npm باسم ${LRM}@zebracat/sdk`, "تُصدر من CI عبر npm trusted publishing"],
       },
       skills: {
-        summary: "مهارات للوكلاء وإعداد خادم MCP، لكي تتمكن Claude Code وCursor وCodex وGemini CLI من تخطيط الفيديو وإنشائه.",
-        facts: ["مهارات تخطط للفيديو ثم تنشئه", "إعدادات خادم MCP مرفقة"],
+        summary: "مهارات للوكلاء وإعداد خادم MCP، لكي تتمكن Claude Code وCursor وCodex وGemini CLI من تخطيط الفيديو ثم إنشائه.",
+        facts: ["سبع مهارات تخطط للفيديو ثم تنشئه", "إعدادات خادم MCP مع ملف server.json لسجل MCP Registry", "تُثبَّت كإضافة لـ Claude Code أو امتداد لـ Gemini CLI"],
       },
     },
-    prs: (opened: string) => `${pl(opened, "طلب دمج", "طلبات دمج")} إلى هذه المستودعات الأربعة`,
-    merged: (n: string) => `${n} منها مدموجة`,
-    prsShort: (n: string) => pl(n, "طلب دمج", "طلبات دمج"),
+    how: {
+      h: "أبني مع وكلاء البرمجة كل يوم.",
+      p: "الوكلاء يكتبون الكود. وأنا أكتب المواصفة والفحوص والمراجعة، وأقرر ما يُطلق. وأكتب عن طريقة العمل هذه، فتكون العادات نفسها متاحة للجميع.",
+      upstream: "في مشاريع أخرى: خادم MCP مُدرج حيث يبحث الوكلاء",
+      read: "مقالتان عن طريقة عملي",
+    },
   },
 
   projects: {

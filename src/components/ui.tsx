@@ -176,20 +176,23 @@ export function Art({
   );
 }
 
-/** A Medium cover exactly as published; articles without one get a type-only cover. */
+/** A Medium cover exactly as published, never cropped; articles without one get a type-only cover. */
 export function Cover({ a, alt = "", eager, wide, vt, sizes }: { a: Article; alt?: string; eager?: boolean; wide?: boolean; vt?: boolean; sizes?: string }) {
   const name = vt ? `cover-${a.id}` : undefined;
   if (a.cover) {
+    // Shown whole at its own ratio; a blurred copy of the cover fills any slot of another shape.
     return (
-      <Img
-        className="cover"
-        src={wide ? a.cover.src : a.cover.thumb}
-        srcSet={a.cover.srcSet}
-        sizes={sizes ?? (wide ? "(max-width: 860px) 100vw, 640px" : "(max-width: 620px) 80vw, 360px")}
-        alt={alt}
-        eager={eager}
-        vt={name}
-      />
+      <span className="cvf" style={{ "--cv": `url(${a.cover.thumb})` } as CSSProperties}>
+        <Img
+          className="cover"
+          src={wide ? a.cover.src : a.cover.thumb}
+          srcSet={a.cover.srcSet}
+          sizes={sizes ?? (wide ? "(max-width: 860px) 100vw, 640px" : "(max-width: 620px) 80vw, 360px")}
+          alt={alt}
+          eager={eager}
+          vt={name}
+        />
+      </span>
     );
   }
   const rest = a.main.replace(/^Stop\s+/, "");
@@ -235,21 +238,6 @@ export function Diagram({ data, label }: { data: DiagramData; label: string }) {
         {data.note}
       </text>
     </svg>
-  );
-}
-
-/** The window chrome around a screenshot on the hero stage. */
-export function Win({ className, bar, children }: { className: string; bar: string; children: ReactNode }) {
-  return (
-    <div className={`win ${className}`}>
-      <div className="win__bar">
-        <i />
-        <i />
-        <i />
-        <span dir="ltr">{bar}</span>
-      </div>
-      {children}
-    </div>
   );
 }
 

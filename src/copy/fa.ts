@@ -67,18 +67,24 @@ export const fa: Copy = {
     ctaArticles: "مقاله‌ها را بخوانید",
     note: (years: string) => `${years} سال Python، کمی هم Go`,
     resumePdf: "رزومه (PDF)",
-    stageLabel: "سه نمونه از کارهایم: ساز Orchestrator در مرورگر، داشبورد Grafana پروژهٔ FoodAnywhere و کاور جدیدترین مقاله.",
-    chipStars: (n: string) => `${n} ستاره`,
-    chipStarsSub: (n: string) => `در ${n} ریپو`,
-    chipContribSub: "مشارکت در یک سال اخیر",
-  },
-
-  proof: {
-    label: "جاهایی که کارهایم را می‌شود دید",
-    // The strip sets each item in <bdi>: the RLM makes it read right to left, the LRM keeps "@" on the left of the name.
-    pypi: "\u200Fzebracat در PyPI",
-    npm: "\u200F\u200E@zebracat/sdk در npm",
-    releases: "ریلیزهای zebracat-cli",
+    show: {
+      label: "از کجا شروع کنید: کاری که می‌کنم و کارهایی که اول ارزش دیدن دارند",
+      featured: "پروژهٔ متن‌باز منتخب",
+      doH: "کاری که می‌کنم",
+      do: {
+        backend: { t: "بک‌اند و API", d: "سرویس و API با Python و Go، روی Django و FastAPI." },
+        ai: { t: "قابلیت‌های هوش مصنوعی", d: "قابلیت‌های LLM که در پروداکشن دوام می‌آورند: retrieval، فراخوانی ابزار، خروجی ساختاریافته و ارزیابی." },
+        data: { t: "جست‌وجو، کارهای پس‌زمینه و داده", d: "PostgreSQL،\u200F Redis و Elasticsearch، و Celery برای کارهای سنگین و کند." },
+        ship: { t: "دیپلوی و مانیتورینگ", d: "Docker،\u200F Kubernetes و CI، با tracing و داشبورد تا ببینید سرویس چطور کار می‌کند." },
+      },
+      stars: (stars: string, repos: string) => `${stars} ستاره در ${repos} ریپو`,
+      contrib: (n: string) => `${n} مشارکت در یک سال اخیر`,
+      latest: "جدیدترین مقاله",
+      articles: (n: string) => `${n} مقالهٔ منتشرشده`,
+      oss: "متن‌باز در Zebracat",
+      ossH: "ابزارهای متن‌باز Zebracat برای توسعه‌دهنده‌ها، ساخته‌شده برای ایجنت‌های کدنویسی",
+      prs: (opened: string, merged: string) => `${opened} پول‌ریکوئست، ${merged} تا مرج‌شده`,
+    },
   },
 
   stats: {
@@ -130,32 +136,42 @@ export const fa: Copy = {
 
   oss: {
     eyebrow: "متن‌باز در Zebracat",
-    h2: { a: "ابزارهای Zebracat برای توسعه‌دهنده‌ها", b: "متن‌بازند و نگه‌داری‌شان با من است." },
+    h2: { a: "ساخته‌شده برای ایجنت‌های کدنویسی،", b: "و ساخته‌شده با خودشان." },
+    lede: "ابزارهای متن‌باز Zebracat برای توسعه‌دهنده‌ها را خودم نوشته‌ام و نگه‌داری‌شان با من است. اولین کاربرانشان ایجنت‌ها هستند: هر فرمان CLI می‌تواند جوابش را JSON بدهد، هر دو SDK از روی مشخصات API ساخته می‌شوند و مهارت‌ها به چهار ایجنت کدنویسی وصل می‌شوند.",
+    proof: {
+      releases: (_n: string) => "ریلیز CLI از تیر ۱۴۰۵",
+      prs: (_n: string, merged: string) => `پول‌ریکوئست روی این چهار ریپو، ${merged} تا مرج‌شده`,
+      agents: (_n: string) => "ایجنت کدنویسی که مهارت‌ها رویشان کار می‌کنند",
+      ops: (_n: string) => "عملیات API در هر SDK",
+    },
     tools: {
       cli: {
-        summary: "ساخت، ویرایش، ترجمه و انتشار ویدیو از ترمینال یا CI. خروجی‌اش JSON است تا ایجنت‌های کدنویسی هم بتوانند با آن کار کنند.",
+        summary: "ساخت، ویرایش، ترجمه و انتشار ویدیو از ترمینال، از CI یا از داخل یک ایجنت کدنویسی. هر فرمان می‌تواند خروجی JSON بدهد.",
         facts: [
-          "در ترمینال، در CI یا داخل ایجنت کدنویسی اجرا می‌شود",
-          "ورودی و خروجی JSON، با exit code ثابت",
-          "اسکریپت نصب، هر فایل را با checksum همان ریلیز چک می‌کند",
+          "هر فرمان \u200E--json دارد، با exit code ثابت",
+          "اسکریپت‌ها و ایجنت‌ها هیچ‌وقت پشت یک سؤال گیر نمی‌کنند",
+          "با curl یا npm نصب می‌شود و هر فایل را با checksum همان ریلیز چک می‌کند",
         ],
       },
       python: {
         summary: "SDK رسمی Python. از روی مشخصات OpenAPI همان API ساخته می‌شود و روی PyPI منتشر شده.",
-        facts: ["از روی مشخصات OpenAPI ساخته می‌شود", "روی PyPI با نام zebracat"],
+        facts: ["از روی مشخصات OpenAPI ساخته می‌شود، عملیات به عملیات", "روی PyPI با نام zebracat"],
       },
       node: {
         summary: "SDK رسمی TypeScript و Node. از همان مشخصات OpenAPI ساخته می‌شود و روی npm منتشر شده.",
         facts: ["از همان مشخصات OpenAPI ساخته می‌شود", "روی npm با نام \u200E@zebracat/sdk", "انتشار از داخل CI، با npm trusted publishing"],
       },
       skills: {
-        summary: "مهارت‌های ایجنت (Agent Skills) و تنظیمات سرور MCP. با این‌ها Claude Code،\u200F Cursor،\u200F Codex و Gemini CLI می‌توانند ویدیو را طراحی کنند و بسازند.",
-        facts: ["مهارت‌هایی که اول ویدیو را طراحی می‌کنند و بعد می‌سازند", "تنظیمات سرور MCP هم کنارش هست"],
+        summary: "مهارت‌های ایجنت (Agent Skills) و تنظیمات سرور MCP. با این‌ها Claude Code،\u200F Cursor،\u200F Codex و Gemini CLI می‌توانند ویدیو را طراحی کنند و بعد بسازند.",
+        facts: ["هفت مهارت که اول ویدیو را طراحی می‌کنند و بعد می‌سازند", "تنظیمات سرور MCP، با یک server.json برای MCP Registry", "به‌صورت پلاگین Claude Code یا افزونهٔ Gemini CLI نصب می‌شود"],
       },
     },
-    prs: (opened: string) => `${opened} پول‌ریکوئست روی این چهار ریپو`,
-    merged: (n: string) => `${n} مرج‌شده`,
-    prsShort: (n: string) => `${n} پول‌ریکوئست`,
+    how: {
+      h: "هر روز با ایجنت‌های کدنویسی کار می‌کنم.",
+      p: "کد را ایجنت‌ها می‌نویسند. مشخصات، تست‌ها و بازبینی با من است و تصمیم اینکه چه چیزی منتشر شود هم با من. دربارهٔ همین شیوهٔ کار مقاله می‌نویسم، تا عادت‌هایش هم عمومی باشد.",
+      upstream: "در پروژه‌های دیگران: سرور MCP، همان‌جا که ایجنت‌ها دنبالش می‌گردند",
+      read: "دو مقاله دربارهٔ شیوهٔ کارم",
+    },
   },
 
   projects: {

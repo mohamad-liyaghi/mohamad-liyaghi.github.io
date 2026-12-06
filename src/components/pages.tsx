@@ -21,7 +21,6 @@ import {
   MoreCard,
   ProjectCard,
   ProjectsPreview,
-  Proof,
   ReelCard,
   ResumeCard,
   SeriesProgress,
@@ -41,7 +40,6 @@ export function Home() {
   return (
     <Shell>
       <Hero />
-      <Proof />
       <Stats />
       <WorkHome />
       <Tools n={2} />

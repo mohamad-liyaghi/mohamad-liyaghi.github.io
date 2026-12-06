@@ -61,18 +61,24 @@ export const fr: Copy = {
     ctaArticles: "Lire les articles",
     note: (years: string) => `${years} ans de Python et de Go`,
     resumePdf: "CV (PDF)",
-    stageLabel:
-      "Trois exemples de son travail : l’instrument Orchestrator dans le navigateur, le tableau de bord Grafana de FoodAnywhere et la couverture du dernier article.",
-    chipStars: (n: string) => pl(n, "# étoile", "# étoiles"),
-    chipStarsSub: (n: string) => pl(n, "sur # dépôt", "sur # dépôts"),
-    chipContribSub: "contributions cette année",
-  },
-
-  proof: {
-    label: "Où le travail est public",
-    pypi: "zebracat sur PyPI",
-    npm: "@zebracat/sdk sur npm",
-    releases: "versions de zebracat-cli",
+    show: {
+      label: "Par où commencer : ce que je fais, et le travail à voir en premier",
+      featured: "Open source à la une",
+      doH: "Ce que je fais",
+      do: {
+        backend: { t: "API backend", d: "Services et API en Python et en Go, avec Django et FastAPI." },
+        ai: { t: "Fonctionnalités IA", d: "Des fonctionnalités LLM qui tiennent en production : récupération (RAG), appels d’outils, sorties structurées et évaluation." },
+        data: { t: "Recherche, tâches et données", d: "PostgreSQL, Redis et Elasticsearch, avec Celery pour le travail lent." },
+        ship: { t: "Mise en production", d: "Docker, Kubernetes et CI, avec du tracing et des tableaux de bord pour voir tout tourner." },
+      },
+      stars: (stars: string, repos: string) => `${pl(stars, "# étoile", "# étoiles")} sur ${pl(repos, "# dépôt", "# dépôts")}`,
+      contrib: (n: string) => `${pl(n, "# contribution", "# contributions")} sur la dernière année`,
+      latest: "Dernier article",
+      articles: (n: string) => pl(n, "# article publié", "# articles publiés"),
+      oss: "L’open source au travail",
+      ossH: "Les outils publics de Zebracat pour les développeurs, conçus pour les agents de code",
+      prs: (opened: string, merged: string) => `${pl(opened, "# pull request", "# pull requests")}, dont ${merged} fusionnées`,
+    },
   },
 
   stats: {
@@ -124,32 +130,38 @@ export const fr: Copy = {
 
   oss: {
     eyebrow: "L’open source au travail",
-    h2: { a: "Les outils pour développeurs de Zebracat", b: "sont publics, et je les maintiens." },
+    h2: { a: "Conçus pour les agents de code,", b: "et construits avec eux." },
+    lede: "J’ai écrit les outils publics de Zebracat pour les développeurs et je les maintiens, et leurs premiers utilisateurs sont des agents : chaque commande de la CLI peut répondre en JSON, les deux SDK sont générés depuis la spécification de l’API, et les skills se branchent sur quatre agents de code.",
+    proof: {
+      releases: (n: string) => pl(n, "version de la CLI depuis juin 2026", "versions de la CLI depuis juin 2026"),
+      prs: (n: string, merged: string) => `${pl(n, "pull request", "pull requests")} sur les quatre dépôts, dont ${merged} fusionnées`,
+      agents: (n: string) => pl(n, "agent de code compatible avec les skills", "agents de code compatibles avec les skills"),
+      ops: (n: string) => pl(n, "opération d’API dans chaque SDK généré", "opérations d’API dans chaque SDK généré"),
+    },
     tools: {
       cli: {
-        summary: "Créer, modifier, traduire et publier des vidéos depuis un terminal ou la CI, avec une sortie JSON pour les agents de code.",
-        facts: [
-          "Fonctionne dans un terminal, en CI ou dans un agent de code",
-          "JSON en entrée, JSON en sortie, avec des codes de sortie stables",
-          "L’installateur vérifie chaque téléchargement avec les sommes de contrôle de la version",
-        ],
+        summary: "Créer, monter, traduire et publier des vidéos depuis un terminal, depuis la CI ou depuis un agent de code. Chaque commande peut répondre en JSON.",
+        facts: ["--json sur chaque commande, avec des codes de sortie stables", "Les scripts et les agents ne tombent jamais sur une question", "S’installe avec curl ou npm et vérifie chaque téléchargement avec les sommes de contrôle de la version"],
       },
       python: {
         summary: "Le SDK Python officiel, généré à partir de la spécification OpenAPI de l’API et publié sur PyPI.",
-        facts: ["Généré à partir de la spécification OpenAPI de l’API", "Publié sur PyPI sous le nom zebracat"],
+        facts: ["Généré depuis la spécification OpenAPI, opération par opération", "Publié sur PyPI sous le nom zebracat"],
       },
       node: {
         summary: "Le SDK officiel pour TypeScript et Node, généré à partir de la même spécification et publié sur npm.",
         facts: ["Généré à partir de la même spécification OpenAPI", "Publié sur npm sous le nom @zebracat/sdk", "Publié depuis la CI avec npm trusted publishing"],
       },
       skills: {
-        summary: "Des skills pour agents et la configuration d’un serveur MCP, pour que Claude Code, Cursor, Codex et Gemini CLI puissent planifier et créer des vidéos.",
-        facts: ["Des skills qui planifient une vidéo, puis la créent", "Configuration du serveur MCP incluse"],
+        summary: "Des skills pour agents et la configuration du serveur MCP, pour que Claude Code, Cursor, Codex et Gemini CLI puissent planifier une vidéo, puis la créer.",
+        facts: ["Sept skills qui planifient une vidéo, puis la créent", "Configuration du serveur MCP, avec un server.json pour le MCP Registry", "S’installe comme plugin Claude Code ou extension Gemini CLI"],
       },
     },
-    prs: (opened: string) => `${opened} pull requests sur ces quatre dépôts`,
-    merged: (n: string) => pl(n, "# fusionnée", "# fusionnées"),
-    prsShort: (n: string) => pl(n, "# pull request", "# pull requests"),
+    how: {
+      h: "Je développe avec des agents de code tous les jours.",
+      p: "Les agents écrivent le code. J’écris la spécification, les vérifications et la revue, et je décide de ce qui part en production. J’écris aussi sur cette façon de travailler, pour que les habitudes soient publiques elles aussi.",
+      upstream: "En amont : le serveur MCP, référencé là où les agents cherchent",
+      read: "Deux articles sur ma façon de travailler",
+    },
   },
 
   projects: {
