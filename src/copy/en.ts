@@ -60,14 +60,14 @@ export const en = {
     sub: {
       before: "I’m ",
       after:
-        ". I work on the backend and AI features of Zebracat, an AI video product, maintain its open-source developer tools, and publish an article most weeks about one habit engineers should drop.",
+        ". At Zebracat, an AI video product, I work on the backend and the AI features, and I maintain its open-source developer tools. Most weeks I also publish an article about a habit engineers should drop.",
     },
     ctaWork: "See the work",
     ctaArticles: "Read the articles",
-    note: (years: string) => `${years} years of Python and Go`,
+    note: (years: string) => `${years} years of Python, some Go`,
     resumePdf: "Résumé (PDF)",
     stageLabel:
-      "Three pieces of his work: the Orchestrator browser instrument, the FoodAnywhere Grafana dashboard and the latest article cover.",
+      "Three pieces of my work: the Orchestrator browser instrument, the FoodAnywhere Grafana dashboard and the latest article cover.",
     chipStars: (n: string) => `${n} stars`,
     chipStarsSub: (n: string) => `across ${n} repositories`,
     chipContribSub: "contributions this year",
@@ -91,7 +91,7 @@ export const en = {
   work: {
     eyebrow: "Work",
     h2: { a: "Five years,", b: "two chapters." } as Two,
-    lede: "A product company now, three years of client work before it. Both taught me to own a feature from the data model to the deploy.",
+    lede: "Three years of client work, then a product company. Both taught me to own a feature from the data model to the deploy.",
     roles: {
       zebracat: {
         role: "Software Engineer, AI",
@@ -102,7 +102,7 @@ export const en = {
       freelance: {
         role: "Full-stack developer",
         org: "Freelance · SaaS and consumer web products",
-        body: "Client work on SaaS and consumer web products, mostly Django or FastAPI behind React. I usually took a product from the first commit to production, owned authentication and data storage, and then stayed to maintain it.",
+        body: "I built SaaS and consumer web products for clients, mostly Django or FastAPI behind React. I usually took a product from the first commit to production and then stayed to maintain it. Authentication and data storage were mine.",
         chips: [] as string[],
       },
     },
@@ -118,11 +118,11 @@ export const en = {
     page: {
       eyebrow: "Work and about",
       h1: { a: "Backend and AI engineer,", b: "five years in." } as Two,
-      lede: "I build backends in Python and Go, wire AI features into real products, and keep the open-source tools around them in good shape. This page is the long version of my résumé.",
+      lede: "I write backends in Python and Go and put AI features into products people use. I also maintain the open-source tools around them. This page is the long version of my résumé.",
       timelineH: "Experience",
       toolsH: { a: "Open source at work.", b: "Four public tools I maintain." } as Two,
       toolsLede: "Zebracat’s developer tools are public on GitHub. I wrote them and I review and release every change.",
-      stackH: { a: "Stack.", b: "What I reach for when the job is real." } as Two,
+      stackH: { a: "Stack.", b: "What I’ve shipped with." } as Two,
       aboutH: { a: "About.", b: "Started with Django, stayed for the hard parts." } as Two,
     },
   },
@@ -197,7 +197,7 @@ export const en = {
       foodanywhere: {
         tagline: "A food delivery backend with tracing and dashboards",
         summary:
-          "A food delivery backend. PostGIS finds restaurants near the customer, Celery runs the slow jobs, and the repo ships with Jaeger traces and Grafana dashboards for Kubernetes.",
+          "A food delivery backend. PostGIS finds restaurants near the customer and Celery runs the slow jobs. The repo also ships with Jaeger tracing and Grafana dashboards for Kubernetes.",
         body: [
           "Vendors register restaurants and manage their menus; customers find restaurants near them, fill a cart and place an order. The app is split into users, active sessions, locations, restaurants, products, carts, orders and transactions.",
           "It runs on Docker and Kubernetes. Node Exporter, Promtail and Loki feed Grafana, and OpenTelemetry traces go to Jaeger, so you can see why a request was slow.",
@@ -224,7 +224,7 @@ export const en = {
       "fast-commerce": {
         tagline: "A marketplace API in FastAPI",
         summary:
-          "A marketplace API where vendors list products and customers order and pay. SQLAlchemy and Alembic for the data, Celery and Redis for background work.",
+          "A marketplace API where vendors list products and customers order and pay. SQLAlchemy and Alembic handle the data; Celery and Redis run the background work.",
         body: [
           "Users sign up and can apply to become vendors. Approved vendors add products, and customers place orders and pay for them. Each part (auth, users, vendors, products, orders, payments) is its own module.",
           "The backend uses FastAPI with SQLAlchemy and Alembic on PostgreSQL, Celery and Redis for background work, and runs with Docker or Kubernetes. A React frontend sits in the same repository.",
@@ -246,7 +246,7 @@ export const en = {
       academymaster: {
         tagline: "An academy management API in Django REST",
         summary:
-          "An academy management API: courses, teachers, enrolments and student activity, with access levels per role. Elasticsearch for search, Celery for scheduled work.",
+          "An API for running an academy. It handles courses, teachers, enrolments and student activity, and each role gets its own access level. Elasticsearch does the search and Celery the scheduled work.",
         body: [
           "AcademyMaster manages an academic institution’s courses, teachers, enrolments and student activity, with different access levels for admins, teachers and students.",
           "It is built with Django and Django REST Framework on PostgreSQL, with Redis, Celery and Celery beat for scheduled jobs and Elasticsearch for search, all in Docker.",
@@ -268,7 +268,7 @@ export const en = {
       "tsuna-streaming": {
         tagline: "A streaming backend for video and music",
         summary:
-          "A streaming backend for video and music: channels with admins and permissions, premium accounts, and view and vote counters that live in the cache and sync to the database.",
+          "A streaming backend for video and music. Channel owners add admins with their own permissions, and premium accounts get higher limits. View and vote counts sit in the cache before they sync to the database.",
         body: [
           "Users create channels, upload videos and music, follow channels, vote and comment. Channel owners can add admins with specific permissions, and premium accounts get more channels and larger uploads.",
           "Views and votes are counted in Redis first and synced to PostgreSQL by Celery on a schedule, so busy content doesn’t hammer the database.",
@@ -378,7 +378,7 @@ export const en = {
     page: {
       eyebrow: "Articles",
       h1: { a: "Articles on AI engineering,", b: "and the habits worth dropping." } as Two,
-      lede: "I write in English on Medium, most weeks. Every title starts with “Stop”: each article takes something engineers do by default and shows what to do instead.",
+      lede: "I write on Medium most weeks. Every title starts with “Stop” because each article is about something engineers do by default, and what I’d do instead.",
       filterLabel: "Show",
       filters: { all: "All", series: "AI Engineering series", earlier: "Earlier" },
       chaptersH: "The series, chapter by chapter",
@@ -402,39 +402,39 @@ export const en = {
     /** A short original summary per article, keyed by the Medium id. New articles fall back to their Medium subtitle. */
     summaries: {
       "2341b33a56fd":
-        "A refund assistant trained on 10,000 resolved tickets still promises money that never moves. The article shows how to find the cases your data is missing, collect disagreements before more labels, and generate the variation you need.",
+        "A refund assistant trained on 10,000 resolved tickets still promises money that never moves. The article is about coverage: finding the cases your data is missing, collecting disagreements before you add more labels, and generating the variation you lack.",
       "6e3a1eddb2f0":
-        "Before you fine-tune, read the failed request. This piece walks through deciding what the model should actually learn, why a model that fits on your GPU can still run out of memory, what LoRA trains, and the experiment worth running first.",
+        "Before you fine-tune, read the request that failed. The article works out what the model needs to learn, explains why a model that fits on your GPU can still run out of memory and what LoRA trains, and picks the experiment to run first.",
       "0882a234d209":
-        "Connecting an LLM to your documents is the start, not the system. A long guide to indexing and querying, keyword versus semantic search, chunking, reranking and query rewriting, and how tools, planning and memory turn RAG into an agent.",
+        "Connecting an LLM to your documents is only the start. This long guide covers indexing and querying, keyword and semantic search, chunking, reranking and query rewriting. It also shows how tools, planning and memory turn RAG into an agent.",
       "777c617782c9":
-        "Better prompts don’t come from magic words. How in-context learning, system prompts and context length really behave, why clear instructions beat clever tricks, and how to version, test and defend prompts in production.",
+        "Better prompts don’t come from magic words. I go through how in-context learning, system prompts and context length behave, and why a clear instruction beats a clever trick. It also covers prompts in production: how to version them, test them and defend them.",
       "136ffd1dffec":
-        "The top model on a leaderboard can still be wrong for your product. How to build an evaluation funnel that checks factuality, safety, instruction following, cost and latency, and when to use an API, open weights or self-hosting.",
+        "The top model on a leaderboard can still be the wrong one for your product. The article builds an evaluation funnel that checks factuality, safety, instruction following, cost and latency, and covers when to use an API, open weights or your own hosting.",
       "29408c043349":
-        "Perplexity, pass@k, similarity scores, AI judges and pairwise rankings each measure something different. What each one tells you, where it misleads you, and why the polished answer is not always the correct one.",
+        "Perplexity, pass@k, similarity scores, AI judges and pairwise rankings each measure something different. For each one I explain what it tells you and where it misleads you. The polished answer is not always the correct one.",
       "d23b7bad6bf6":
-        "Same prompt, different answer. Why training data, model size, post-training and sampling decide what an LLM writes, and what temperature, top-k and top-p actually change.",
+        "Same prompt, different answer. Training data, model size, post-training and sampling decide what an LLM writes. The article explains each of them, and what temperature, top-k and top-p change.",
       "21b200d65fec":
-        "A demo that answers ten questions is not a product. How foundation models, evaluation, prompts, RAG, fine-tuning and infrastructure fit together, and why the last 10% is most of the work.",
+        "A demo that answers ten questions is not a product. It shows how foundation models, evaluation, prompts, RAG, fine-tuning and infrastructure fit together, and why the last 10% is most of the work.",
       fe52fd14ed22:
-        "Workers are no longer just scripts in front of a server. How bindings and service bindings turn Cloudflare into an application platform, when running at the edge makes things slower, and a checklist before production.",
+        "Workers used to be scripts in front of a server. With bindings and service bindings, Cloudflare is now a platform you can build a whole application on. The article also covers when running at the edge makes things slower, and has a checklist to run before production.",
       f95653b9c3ff:
-        "Revenue is a system engineers can read too. Why more features don’t mean more money, how activation and errors show up in the numbers, and the four metrics worth keeping in view.",
+        "Engineers can read revenue the way they read any other system. More features don’t mean more money. The article shows where activation and errors appear in the numbers and picks four metrics to keep in view.",
       "9fb50db04d74":
         "When coding agents write most of the code, the engineer’s job moves to review, direction and judgment. A short piece on not becoming the slowest step in your own team.",
       "4f65530837b7":
-        "Fifteen habits for working with coding agents as an engineer rather than a spectator: how to give context, set limits, check the output and keep the codebase yours.",
+        "Fifteen habits for working with coding agents as an engineer and not a spectator. They cover giving context, setting limits, checking the output and keeping the codebase yours.",
       "3891150cbc97":
-        "Open models are not a step down by default. How model routing works, when a smaller open model is the right call, and how to send each request to the model that fits it.",
+        "An open model is not a step down by default. The article explains how model routing works and when a smaller open model is the right call, so that each request goes to a model that fits it.",
       c7a5240723cb:
-        "Embeddings place text in a vector space; they don’t understand it. What similarity really measures, why it fails in predictable ways, and how to use vector search without trusting it blindly.",
+        "Embeddings place text in a vector space. They don’t understand it. The article explains what similarity measures and why it fails in predictable ways, so you can use vector search without trusting it blindly.",
     },
   },
 
   stack: {
     eyebrow: "Stack",
-    h2: { a: "What I reach for", b: "when the job is real." } as Two,
+    h2: { a: "The stack", b: "I’ve shipped with." } as Two,
     groups: { languages: "Languages", backend: "Backend", ai: "AI", data: "Data", infra: "Infrastructure", frontend: "Frontend" },
   },
 
@@ -462,7 +462,7 @@ export const en = {
     socials: { github: "GitHub", linkedin: "LinkedIn", medium: "Medium", telegram: "Telegram" },
     page: {
       h1: { a: "Get in touch.", b: "Email is the best way." } as Two,
-      lede: "Questions about something I built or wrote, or work you think I’d be right for: send an email. I read everything and usually reply within a few days.",
+      lede: "If you have a question about something I built or wrote, or work you think I’d be right for, send an email. I read everything and usually reply within a few days.",
       elsewhereH: "Elsewhere",
       cvH: "Résumé",
       cvP: "One page, in English and Persian, as PDF or a web page.",
@@ -493,7 +493,7 @@ export const en = {
     work: {
       title: "Work and résumé · Mohamad Liyaghi, backend engineer",
       description:
-        "Five years of backend work in Python and Go: AI features at Zebracat, its open-source CLI and SDKs, and three years of Django and FastAPI client work.",
+        "Five years of backend work, mostly in Python: AI features at Zebracat, its open-source CLI and SDKs, and three years of Django and FastAPI client work.",
     },
     projects: {
       title: "Open source Django and FastAPI projects · Mohamad Liyaghi",
