@@ -37,7 +37,7 @@ export const ROLES: { id: RoleId; href: string | null; from: string; to: string 
   { id: "freelance", href: null, from: "2021-06", to: "2024-09" },
 ];
 
-export type ProjectId = "orchestrator" | "rubika" | "survival" | "fastquora" | "foodanywhere" | "fastcommerce";
+export type ProjectId = "orchestrator" | "rubika" | "fastquora" | "foodanywhere" | "fastcommerce";
 /**
  * Newest first, by the year the repository was created. Names, years and
  * tech stay in Latin script on both pages. `play` is a path on this site.
@@ -57,13 +57,6 @@ export const PROJECTS: { id: ProjectId; name: string; year: string; tech: string
     year: "2026",
     tech: "Go",
     source: "https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader",
-  },
-  {
-    id: "survival",
-    name: "Iran Survival Pack",
-    year: "2026",
-    tech: "Shell, Docker",
-    source: "https://github.com/mohamad-liyaghi/iran-survival-pack",
   },
   {
     id: "fastquora",

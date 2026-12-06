@@ -78,9 +78,7 @@ export const en: Copy = {
       orchestrator:
         "A browser instrument you play with your hands and your mouth. Hand tracking turns finger positions into chords and notes, and your open mouth works like a breath controller. Tracking and audio run on your device and nothing is uploaded.",
       rubika:
-        "Takes files of up to 2 GB from a Telegram bot and sends them to everyone who has started your Rubika bot. I built it for people in Iran, so nobody spends VPN traffic downloading a file and uploading it again.",
-      survival:
-        "Video calls, team chat, file sharing, Git hosting and a container registry that you run on one server inside Iran. It installs from Iranian mirrors, so setup doesn’t depend on services that are blocked.",
+        "Takes files of up to 2 GB from a Telegram bot and sends them to everyone who has started your Rubika bot, so nobody has to download a file and upload it again.",
       fastquora:
         "A question and answer API. Elasticsearch handles search. Votes go to Redis first and a background task writes them to Postgres.",
       foodanywhere:
