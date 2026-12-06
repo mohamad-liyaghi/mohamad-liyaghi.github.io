@@ -15,6 +15,7 @@ npm run dev          # dev server; serves the same HTML the build writes
 npm run typecheck    # tsc --noEmit
 npm run build        # typecheck, client bundle, prerender → dist/
 npm run sync:medium  # merge new Medium posts into src/data/articles.json
+npm run articles     # sync:medium, then copy the newest posts into both résumés
 ```
 
 Node 22 or newer.
@@ -58,6 +59,24 @@ merges it into the archive:
   `<id>-400.webp` and `<id>-800.webp`. Older covers are deleted.
 - A run that finds nothing new writes nothing, so a scheduled job can commit
   only when `git status` shows a change.
+
+## How articles stay current
+
+Every Monday at 06:00 UTC `.github/workflows/articles.yml` runs
+`npm run articles`: the sync above, then `scripts/refresh-cv.ts`, which copies
+the four newest essays from the archive into both résumés (see
+`cv/README.md`). The archive is the only place the Medium feed lands, so the
+site, the résumés and the GitHub profile README (refreshed at 06:10 from this
+file) always list the same posts.
+
+If a résumé source changed, the job rebuilds both PDFs with XeLaTeX and fails
+before committing if either one grew past a page or lost the newest title.
+Then it commits as Mohamad Liyaghi (`Sync essays from Medium (YYYY-MM-DD)`),
+pushes to `main`, and deploys that commit by calling `deploy.yml` (a push made
+with the workflow's own token starts no other workflow). No change means no
+commit and no deploy. If Medium is unreachable the job changes nothing and
+still succeeds. Run it by hand from the Actions tab; tick "Deploy even if
+nothing changed" to redeploy anyway.
 
 The Persian page shows each essay as a Persian sentence that completes
 «دیگر», from `src/data/glosses.fa.json`, keyed by the same id. A new essay

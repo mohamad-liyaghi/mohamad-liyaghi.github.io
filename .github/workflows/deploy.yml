@@ -1,13 +1,24 @@
 name: Deploy to GitHub Pages
 
+# Builds the site from a commit and publishes it. Runs on every push to main,
+# by hand, and as the last step of articles.yml: that workflow pushes the
+# Monday essay sync with the default token, and such a push starts no other
+# workflow, so it calls this one directly with the commit it made.
+#
+# The build never touches the network: the essay list comes from the
+# committed src/data/articles.json, so there is no schedule here.
+
 on:
   push:
     branches: [main]
-  # Rebuild daily so new Medium posts show up without a commit. The build
-  # fetches the feed; if Medium is unreachable it ships the committed snapshot.
-  schedule:
-    - cron: "17 5 * * *"
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build. Empty means the commit that started the run.
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -21,15 +32,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          # Full history: the sitemap's lastmod is the date of the last
+          # commit that touched the content.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -41,4 +58,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

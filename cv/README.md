@@ -62,40 +62,55 @@ files:
 
 | What | Markers (`.tex`) | Markers (`.html`) | Source |
 | --- | --- | --- | --- |
-| The four newest posts | `% ARTICLES:START` / `% ARTICLES:END` | `<!-- ARTICLES:START -->` / `<!-- ARTICLES:END -->` | Medium feed |
+| The four newest posts | `% ARTICLES:START` / `% ARTICLES:END` | `<!-- ARTICLES:START -->` / `<!-- ARTICLES:END -->` | `src/data/articles.json` |
 | Stars and repositories | `% STATS:START` / `% STATS:END` | `<!-- STATS:START -->` / `<!-- STATS:END -->` | GitHub API (non-fork repos) |
-| The site's host | anywhere | anywhere | `site.config.json`, else the default in the script |
+| The site's host | anywhere | anywhere | `site.config.json` → `origin` |
 
 ```bash
-npm run cv:refresh                                  # feed and GitHub over the network
-npm run cv:refresh -- --feed path/or/url/feed.xml   # a saved feed
+npm run articles                                    # sync the archive from Medium, then this
+npm run cv:refresh                                  # archive on disk, GitHub over the network
+npm run cv:refresh -- --archive other/articles.json # another archive file
 npm run cv:refresh -- --repos path/to/repos.json    # a saved GitHub answer
 npm run cv:refresh -- --check                       # exit 1 if a file is out of date
 ```
 
+The posts come from the site's archive, never from Medium directly: only
+`scripts/sync-medium.ts` reads the feed, so the site and both résumés cannot
+disagree about which essays are newest.
+
 In `.tex` a marker must be a line of its own. The script fails, and writes
-nothing, if a marker pair is missing or doubled. If the feed is down or yields
-fewer than four usable posts it leaves the articles alone and exits 0; the same
+nothing, if a marker pair is missing or doubled. If the archive yields fewer
+than four usable posts it leaves the articles alone and exits 0; the same
 for the stats when GitHub fails. Running it twice changes nothing.
 
-Feed titles are untrusted: a post is used only if its link matches
+Titles come from the feed and are untrusted: a post is used only if its link matches
 `https://medium.com/@el_mohamad/<slug>`; titles lose emoji and control
 characters, are cut at the first `": "` when longer than 72 characters, and are
 escaped for TeX and HTML. A title in Arabic script is skipped (the English fonts
 have no Arabic glyphs). English dates read `Dec 5, 2026`; Persian dates are
 Solar Hijri with Persian digits, `۱۴ آذر ۱۴۰۵`.
 
-After a change that touches a `.tex`, rebuild the PDFs and run the checker. When
-this runs on a schedule, the commit is authored by Mohamad Liyaghi
-<liaghimohamad69@gmail.com>, as the profile README refresh is.
+After a change that touches a `.tex`, rebuild the PDFs and run the checker.
+
+## How articles stay current
+
+Every Monday at 06:00 UTC the site's `.github/workflows/articles.yml` runs
+`npm run articles`. When a new essay (or a new star count) changes a `.tex`,
+it rebuilds both PDFs in the `texlive/texlive:latest` image with `build.sh`,
+then checks them with `pdfinfo`, `pdftotext` and `check_pdf.py`: one page
+each, the newest title in the text layer. A PDF that grew a page fails the job
+before anything is committed; cut copy as in "Page budget" below and run it
+again from the Actions tab. Otherwise the job commits the four files and both
+PDFs as Mohamad Liyaghi <liaghimohamad69@gmail.com>, pushes to `main` and
+deploys.
 
 ## Changing the domain
 
 The host lives in one place per file: `\newcommand{\sitehost}{…}` at the top of
 each `.tex`, and the absolute URLs in the HTML heads. Do not edit them by hand.
-Set the new URL in `site.config.json` (`{ "url": "https://…" }`, or the default
-in `scripts/refresh-cv.ts`), make sure the host is in `KNOWN_HOSTS` there, run
-`npm run cv:refresh`, then `./cv/build.sh`. Every known host that is not the
+Set the new address in `site.config.json` (`{ "origin": "https://…" }`, the
+same constant the site build reads), make sure the host is in `KNOWN_HOSTS` in
+`scripts/refresh-cv.ts`, run `npm run cv:refresh`, then `./cv/build.sh`. Every known host that is not the
 current one is replaced in all four files.
 
 ## The Persian file

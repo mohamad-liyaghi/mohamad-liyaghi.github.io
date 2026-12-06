@@ -1,0 +1,146 @@
+name: Sync essays
+
+# Every Monday at 06:00 UTC (he publishes at the weekend), and by hand from
+# the Actions tab:
+#
+#   1. `npm run articles` merges new Medium posts into src/data/articles.json
+#      (the site's archive, the one source of truth) and copies the newest
+#      four into both résumés (cv/*.tex, public/cv*.html). If Medium cannot
+#      be reached or the feed looks wrong, it changes nothing and exits 0.
+#   2. If a résumé source changed, both PDFs are rebuilt with XeLaTeX and
+#      checked: still one page each, newest title in the text layer.
+#   3. The change is committed as Mohamad Liyaghi and pushed.
+#   4. The site is deployed from that commit by calling deploy.yml (a push
+#      made with the default token starts no workflow by itself).
+#
+# No change, no commit, no deploy. The profile README (mohamad-liyaghi/
+# mohamad-liyaghi) refreshes at 06:10 from the archive this job writes.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: articles
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      deploy_ref: ${{ steps.commit.outputs.deploy_ref }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Merge new essays into the archive and the résumés
+        run: npm run articles
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: See what changed
+        id: diff
+        run: |
+          git status --short
+          if git diff --quiet -- cv/cv-en.tex cv/cv-fa.tex; then
+            echo "tex=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "tex=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild both PDFs
+        if: steps.diff.outputs.tex == 'true'
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work -w /work \
+            texlive/texlive:latest bash cv/build.sh
+
+      - name: Check both PDFs
+        if: steps.diff.outputs.tex == 'true'
+        run: |
+          command -v pdftotext > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+          python3 -m venv /tmp/pdfcheck
+          /tmp/pdfcheck/bin/pip install -q pymupdf pypdfium2 pdfminer.six
+          # The newest title the résumés list, as the HTML twin has it.
+          newest=$(node -e '
+            const html = require("fs").readFileSync("public/cv.html", "utf8");
+            const block = html.split("<!-- ARTICLES:START -->")[1] ?? "";
+            const m = block.match(/<a href="[^"]+">([^<]+)<\/a>/);
+            if (!m) process.exit(1);
+            console.log(m[1].replace(/&quot;/g, "\"").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
+          ')
+          echo "newest essay: $newest"
+          status=0
+          for pair in en:public/Mohamad_Liyaghi_CV.pdf fa:public/Mohamad_Liyaghi_CV_FA.pdf; do
+            lang=${pair%%:*} pdf=${pair#*:}
+            pages=$(pdfinfo "$pdf" | awk '/^Pages:/ { print $2 }')
+            if [ "$pages" != "1" ]; then
+              echo "::error::$pdf has $pages pages; the budget is one (see cv/README.md, Page budget)"
+              status=1
+            fi
+            if ! pdftotext -enc UTF-8 "$pdf" - | tr -s '[:space:]' ' ' | grep -qF "$newest"; then
+              echo "::error::$pdf does not contain \"$newest\""
+              status=1
+            fi
+            report=$(/tmp/pdfcheck/bin/python cv/check_pdf.py "$lang" "$pdf") || status=1
+            grep -v '^ok' <<< "$report" || true
+          done
+          exit $status
+
+      - name: Commit and push
+        id: commit
+        env:
+          FORCE_DEPLOY: ${{ inputs.deploy }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "Mohamad Liyaghi"
+          git config user.email "liaghimohamad69@gmail.com"
+          git add -- src/data/articles.json public/covers \
+            cv/cv-en.tex cv/cv-fa.tex public/cv.html public/cv-fa.html \
+            public/Mohamad_Liyaghi_CV.pdf public/Mohamad_Liyaghi_CV_FA.pdf
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            if [ "$FORCE_DEPLOY" = "true" ]; then echo "deploy_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
+          if git diff --cached --quiet -- src/data/articles.json; then
+            message="Refresh the résumé stats ($(date -u +%F))"
+          else
+            message="Sync essays from Medium ($(date -u +%F))"
+          fi
+          git commit -q -m "$message"
+          git log -1 --stat
+          # main may have moved while this ran; rebase once and retry.
+          if ! git push origin "HEAD:$BRANCH"; then
+            git pull -q --rebase origin "$BRANCH"
+            git push origin "HEAD:$BRANCH"
+          fi
+          echo "deploy_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.deploy_ref != '' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.sync.outputs.deploy_ref }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
