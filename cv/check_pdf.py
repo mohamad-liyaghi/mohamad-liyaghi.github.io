@@ -40,8 +40,8 @@ texts = {
     "pdfium": "\n".join(p.get_textpage().get_text_range() for p in pypdfium2.PdfDocument(path)),
     "pdfminer": extract_text(path),
 }
-EN = ["Mohamad Liyaghi", "Summary", "Experience", "Projects", "Writing", "Skills", "Education", "Zebracat", "liaghimohamad69@gmail.com"]
-FA = ["محمد لیاقی", "خلاصه", "سوابق کاری", "پروژه‌های متن‌باز", "نوشته‌ها", "مهارت‌ها", "تحصیلات", "نرم‌افزار", "Zebracat", "liaghimohamad69@gmail.com"]
+EN = ["Mohamad Liyaghi", "Summary", "Experience", "Projects", "Articles", "Skills", "Education", "Zebracat", "liaghimohamad69@gmail.com"]
+FA = ["محمد لیاقی", "خلاصه", "سوابق کاری", "پروژه‌های متن‌باز", "مقاله‌ها", "مهارت‌ها", "تحصیلات", "نرم‌افزار", "Zebracat", "liaghimohamad69@gmail.com"]
 for name, raw in texts.items():
     t = unicodedata.normalize("NFKC", raw)
     if lang == "en":

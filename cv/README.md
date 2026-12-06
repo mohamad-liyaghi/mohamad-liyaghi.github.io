@@ -9,7 +9,7 @@ them; the HTML pages mirror them by hand, except for the generated blocks.
 | فارسی | `cv-fa.tex` | `public/Mohamad_Liyaghi_CV_FA.pdf` | `public/cv-fa.html` |
 
 Each is one A4 page, single column, 14 mm margins, real text and real links,
-standard headings (Summary, Experience, Projects, Writing, Skills, Education).
+standard headings (Summary, Experience, Projects, Articles, Skills, Education).
 
 ## Build
 
@@ -76,7 +76,7 @@ npm run cv:refresh -- --check                       # exit 1 if a file is out of
 
 The posts come from the site's archive, never from Medium directly: only
 `scripts/sync-medium.ts` reads the feed, so the site and both résumés cannot
-disagree about which essays are newest.
+disagree about which articles are newest.
 
 In `.tex` a marker must be a line of its own. The script fails, and writes
 nothing, if a marker pair is missing or doubled. If the archive yields fewer
@@ -95,7 +95,7 @@ After a change that touches a `.tex`, rebuild the PDFs and run the checker.
 ## How articles stay current
 
 Every Monday at 06:00 UTC the site's `.github/workflows/articles.yml` runs
-`npm run articles`. When a new essay (or a new star count) changes a `.tex`,
+`npm run articles`. When a new article (or a new star count) changes a `.tex`,
 it rebuilds both PDFs in the `texlive/texlive:latest` image with `build.sh`,
 then checks them with `pdfinfo`, `pdftotext` and `check_pdf.py`: one page
 each, the newest title in the text layer. A PDF that grew a page fails the job
